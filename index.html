@@ -277,6 +277,15 @@ body.picking .stage::before{content:"Pipette : touchez une zone grise ou blanche
 @media (min-width:900px){ .subtabs.scroll{flex-wrap:wrap;overflow:visible} .subtabs.scroll button{flex:1 0 auto;padding:0 8px} }
 .row-btns .btn.wide{flex:none}
 
+/* v1.4 : flou d'objectif */
+.shapes{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
+.shape{display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 2px 6px;border-radius:11px;background:var(--panel2);color:var(--mut);min-width:0}
+.shape svg{width:24px;height:24px}
+.shape span{font-size:10.5px;line-height:1.15;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.shape.on{background:var(--acc);color:var(--acc-ink)}
+.shapes.dimmed{opacity:.45}
+#blurPre{margin-bottom:4px}
+body.focusing #view{cursor:crosshair}
 </style>
 </head>
 <body>
@@ -1166,13 +1175,13 @@ const ADJ0 = {
   exp: 0, con: 0, hi: 0, sh: 0, wh: 0, bl: 0, temp: 0, tint: 0, vib: 0, sat: 0,
   clar: 0, dehaze: 0, sharp: 0, glow: 0, fade: 0, vig: 0, vigSize: 50, vigFeather: 50, grain: 0, grainSize: 25,
   tex: 0, nrl: 0, nrc: 0, skinProt: false, curves: null,
-  lsExp: 0, lsTemp: 0, lbExp: 0, lbSat: 0, lbTemp: 0, lbBlur: 0, lzExp: 0, lzSat: 0, lzTemp: 0, locFx: false,
+  lsExp: 0, lsTemp: 0, lbExp: 0, lbSat: 0, lbTemp: 0, lzExp: 0, lzSat: 0, lzTemp: 0, locFx: false, blur: null,
   bw: false, amount: 100, hsl: [[0, 0, 0], [0, 0, 0], [0, 0, 0], [0, 0, 0], [0, 0, 0], [0, 0, 0], [0, 0, 0], [0, 0, 0]],
   grade: { sh: [210, 0, 0], mid: [40, 0, 0], hi: [45, 0, 0], bal: 0 }, fxId: '',
 };
 const ADJ_NUM = ['exp', 'con', 'hi', 'sh', 'wh', 'bl', 'temp', 'tint', 'vib', 'sat', 'clar', 'dehaze', 'sharp', 'glow', 'fade', 'vig', 'grain', 'tex', 'nrl', 'nrc'];
-const LOC_KEYS = ['lsExp', 'lsTemp', 'lbExp', 'lbSat', 'lbTemp', 'lbBlur', 'lzExp', 'lzSat', 'lzTemp'];
-const SUB_KEYS = LOC_KEYS.slice(0, 6), ZONE_KEYS = LOC_KEYS.slice(6);
+const LOC_KEYS = ['lsExp', 'lsTemp', 'lbExp', 'lbSat', 'lbTemp', 'lzExp', 'lzSat', 'lzTemp'];
+const SUB_KEYS = LOC_KEYS.slice(0, 5), ZONE_KEYS = LOC_KEYS.slice(5);
 const locKey = A => LOC_KEYS.map(k => +A[k] || 0).join(',');
 const locOn = A => !!A && LOC_KEYS.some(k => +A[k]);
 const cloneAdj = a => JSON.parse(JSON.stringify(a || ADJ0));
@@ -1181,6 +1190,7 @@ function normAdj(a) { // complète un objet partiel / ancien
   o.hsl = Array.from({ length: 8 }, (_, i) => (a && a.hsl && a.hsl[i] ? a.hsl[i].slice(0, 3) : [0, 0, 0]));
   o.grade = { ...cloneAdj(ADJ0.grade), ...((a && a.grade) || {}) };
   o.curves = normCurves(o.curves);
+  o.blur = normBlur(a && a.blur, a && +a.lbBlur); delete o.lbBlur; // ancien « flou du fond » → flou d'objectif
   return o;
 }
 function isNeutral(A) {
@@ -1813,26 +1823,27 @@ const RT0 = {
   teeth: 0, lipA: 0, lipC: '#b3264d', gloss: 0, lipSize: 0, smile: 0, mouthW: 0,
   noseW: 0, noseSize: 0, noseTip: 0, slim: 0, jaw: 0, chin: 0, cheeks: 0, forehead: 0,
   hairA: 0, hairC: '#7a3b1e', hairL: 0, ombre: false, ombreC: '#d8a35c', ombreP: 55, ombreS: 30, hairSm: 0, shine: 0, hairTol: 50, hairExt: 50,
-  wig: '', wigC: '#2e1d14', wigSize: 100, wigY: 0, wigX: 0, wigHi: 30, eyeS: 0, redEye: 0,
-  off: { skin: false, eyes: false, teeth: false, lips: false, shape: false, hair: false, wig: false }, auto: '', autoAmt: 100,
+  eyeS: 0, redEye: 0,
+  off: { skin: false, eyes: false, teeth: false, lips: false, shape: false, hair: false }, auto: '', autoAmt: 100,
 };
 const RT_GROUPS = { skin: ['smooth', 'tone', 'bright', 'skinT', 'matte'], eyes: ['eyeSize', 'eyeDist', 'eyeW', 'eyeB', 'dark', 'irisA', 'eyeS', 'redEye'], teeth: ['teeth'],
   lips: ['lipA', 'gloss', 'lipSize', 'smile', 'mouthW'], shape: ['noseW', 'noseSize', 'noseTip', 'slim', 'jaw', 'chin', 'cheeks', 'forehead'], hair: ['hairA', 'hairL', 'hairSm', 'shine'] };
-function rtEff(r) { const o = { ...r }, off = r.off || {}; Object.keys(RT_GROUPS).forEach(g => { if (off[g]) RT_GROUPS[g].forEach(k => { o[k] = 0; }); }); if (off.wig) o.wig = ''; return o; }
-const normRt = r => ({ ...RT0, ...(r || {}), off: { ...RT0.off, ...((r && r.off) || {}) } });
+function rtEff(r) { const o = { ...r }, off = r.off || {}; Object.keys(RT_GROUPS).forEach(g => { if (off[g]) RT_GROUPS[g].forEach(k => { o[k] = 0; }); }); return o; }
+const RT_OLD = ['wig', 'wigC', 'wigSize', 'wigY', 'wigX', 'wigHi']; // perruques (retirées en v1.4)
+const normRt = r => { const o = { ...RT0, ...(r || {}), off: { ...RT0.off, ...((r && r.off) || {}) } }; RT_OLD.forEach(k => { delete o[k]; }); delete o.off.wig; return o; };
 const RT_WARP = ['eyeSize', 'eyeDist', 'noseW', 'noseSize', 'noseTip', 'slim', 'jaw', 'chin', 'cheeks', 'forehead', 'lipSize', 'smile', 'mouthW'];
 const RT_LOCAL = ['smooth', 'tone', 'bright', 'skinT', 'matte', 'eyeW', 'eyeB', 'dark', 'irisA', 'teeth', 'lipA', 'gloss', 'hairA', 'hairL', 'hairSm', 'shine', 'eyeS', 'redEye'];
 const rtWarpOn = r => RT_WARP.some(k => +r[k]);
 const rtLocalOn = r => RT_LOCAL.some(k => +r[k]);
-const rtOn = (r, ph) => { const e = rtEff(r); return rtWarpOn(e) || rtLocalOn(e) || !!e.wig || locOn(S.adj) || !!(ph && ph.spots && ph.spots.length && !(r.off || {}).skin); };
+const rtOn = (r, ph) => { const e = rtEff(r); return rtWarpOn(e) || rtLocalOn(e) || locOn(S.adj) || !!(ph && ph.spots && ph.spots.length && !(r.off || {}).skin); };
 // Clé de cache de la retouche d'une photo (réglages, points, pinceaux, détection, masques locaux)
 const rtKeyOf = ph => JSON.stringify(S.rt) + '|' + JSON.stringify(ph.spots || []) + '|' + (ph.hairEditsV || 0) + '|' + (ph.face ? ph.face.faces.length + (ph.face.pm ? 'p' : '') : -1)
   + '|' + locKey(S.adj) + '|' + (ph.subEditsV || 0) + '|' + (ph.zoneEditsV || 0);
 
 const RT_FS = `precision highp float;
 varying vec2 vUv;
-uniform sampler2D uImg, uM1, uM2, uDisp, uPM, uBok, uZone;
-uniform float uHasPM, uLsExp, uLsTemp, uLbExp, uLbSat, uLbTemp, uLbBlur, uEyeS, uRedEye, uSkTex, uHasZone, uLzExp, uLzSat, uLzTemp;
+uniform sampler2D uImg, uM1, uM2, uDisp, uPM, uZone;
+uniform float uHasPM, uLsExp, uLsTemp, uLbExp, uLbSat, uLbTemp, uEyeS, uRedEye, uSkTex, uHasZone, uLzExp, uLzSat, uLzTemp;
 uniform vec2 uSize, uHairY;
 uniform vec4 uMR, uDR;
 uniform float uDispK, uHasDisp, uHasMask;
@@ -1909,7 +1920,6 @@ void main(){
   if (uHasPM > 0.5) { // réglages locaux : sujet / arrière-plan (lumière, couleur, flou de fond)
     float sub = texture2D(uPM, uv).a;
     vec3 cs = expo(c, uLsExp) + vec3(0.045, 0.01, -0.045) * uLsTemp, cb = c;
-    if (uLbBlur > 0.0) cb = mix(cb, texture2D(uBok, uv).rgb, clamp(uLbBlur * 4.0, 0.0, 1.0));
     cb = expo(cb, uLbExp); cb = mix(vec3(luma(cb)), cb, 1.0 + uLbSat); cb += vec3(0.045, 0.01, -0.045) * uLbTemp;
     c = mix(cb, cs, sub);
   }
@@ -1925,7 +1935,7 @@ const RT = (() => {
   let cv = null, gl = null, loc = {}, T = {}, last = {}, failed = false, maxVp = [4096, 4096], maxTex = 4096;
   const UN = ['uImg', 'uM1', 'uM2', 'uDisp', 'uSize', 'uHairY', 'uMR', 'uDR', 'uDispK', 'uHasDisp', 'uHasMask', 'uSmooth', 'uSmR', 'uTone', 'uBright', 'uSkinT', 'uMatte', 'uTeeth',
     'uEyeW', 'uEyeB', 'uDark', 'uIrisA', 'uLipA', 'uGloss', 'uHairA', 'uHairL', 'uOmbre', 'uOmbreP', 'uOmbreS', 'uHairSm', 'uHairR', 'uShine', 'uIrisC', 'uLipC', 'uHairC', 'uOmbreC',
-    'uPM', 'uBok', 'uHasPM', 'uLsExp', 'uLsTemp', 'uLbExp', 'uLbSat', 'uLbTemp', 'uLbBlur', 'uEyeS', 'uRedEye', 'uSkTex', 'uZone', 'uHasZone', 'uLzExp', 'uLzSat', 'uLzTemp'];
+    'uPM', 'uHasPM', 'uLsExp', 'uLsTemp', 'uLbExp', 'uLbSat', 'uLbTemp', 'uEyeS', 'uRedEye', 'uSkTex', 'uZone', 'uHasZone', 'uLzExp', 'uLzSat', 'uLzTemp'];
   function init() {
     if (gl && !gl.isContextLost()) return true; if (failed) return false;
     try {
@@ -1939,10 +1949,10 @@ const RT = (() => {
       gl.useProgram(pr); gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
       const ap = gl.getAttribLocation(pr, 'aPos'); gl.enableVertexAttribArray(ap); gl.vertexAttribPointer(ap, 2, gl.FLOAT, false, 0, 0);
       UN.forEach(n => { loc[n] = gl.getUniformLocation(pr, n); });
-      ['img', 'm1', 'm2', 'disp', 'pm', 'bok', 'zone'].forEach((k, i) => { const t = gl.createTexture(); gl.activeTexture(gl.TEXTURE0 + i); gl.bindTexture(gl.TEXTURE_2D, t);
+      ['img', 'm1', 'm2', 'disp', 'pm', 'zone'].forEach((k, i) => { const t = gl.createTexture(); gl.activeTexture(gl.TEXTURE0 + i); gl.bindTexture(gl.TEXTURE_2D, t);
         [[gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE], [gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR]].forEach(([a, b]) => gl.texParameteri(gl.TEXTURE_2D, a, b));
         gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array([0, 0, 0, 0])); T[k] = [t, i]; });
-      gl.uniform1i(loc.uImg, 0); gl.uniform1i(loc.uM1, 1); gl.uniform1i(loc.uM2, 2); gl.uniform1i(loc.uDisp, 3); gl.uniform1i(loc.uPM, 4); gl.uniform1i(loc.uBok, 5); gl.uniform1i(loc.uZone, 6);
+      gl.uniform1i(loc.uImg, 0); gl.uniform1i(loc.uM1, 1); gl.uniform1i(loc.uM2, 2); gl.uniform1i(loc.uDisp, 3); gl.uniform1i(loc.uPM, 4); gl.uniform1i(loc.uZone, 5);
       maxVp = gl.getParameter(gl.MAX_VIEWPORT_DIMS) || maxVp; maxTex = gl.getParameter(gl.MAX_TEXTURE_SIZE) || maxTex;
       return true;
     } catch (e) { console.warn('Retouche indisponible :', e); failed = true; gl = null; return false; }
@@ -1958,10 +1968,10 @@ const RT = (() => {
     let w = src.width, h = src.height; if (w > maxVp[0] || h > maxVp[1] || w > maxTex || h > maxTex) return null;
     try {
       up('img', src);
-      if (mk) { up('m1', mk.m1); up('m2', mk.m2); } if (dp) up('disp', dp.cv); if (lc && lc.pm) up('pm', lc.pm); if (lc && lc.bok) up('bok', lc.bok); if (lc && lc.zone) up('zone', lc.zone);
+      if (mk) { up('m1', mk.m1); up('m2', mk.m2); } if (dp) up('disp', dp.cv); if (lc && lc.pm) up('pm', lc.pm); if (lc && lc.zone) up('zone', lc.zone);
       const A = lc ? lc.A : null; f2('uHasPM', lc && lc.pm ? 1 : 0); f2('uLsExp', A ? (+A.lsExp || 0) / 50 : 0); f2('uLsTemp', A ? (+A.lsTemp || 0) / 100 : 0);
       f2('uHasZone', lc && lc.zone ? 1 : 0); f2('uLzExp', A ? (+A.lzExp || 0) / 50 : 0); f2('uLzSat', A ? (+A.lzSat || 0) / 100 : 0); f2('uLzTemp', A ? (+A.lzTemp || 0) / 100 : 0);
-      f2('uLbExp', A ? (+A.lbExp || 0) / 50 : 0); f2('uLbSat', A ? (+A.lbSat || 0) / 100 : 0); f2('uLbTemp', A ? (+A.lbTemp || 0) / 100 : 0); f2('uLbBlur', A && lc.bok ? (+A.lbBlur || 0) / 100 : 0);
+      f2('uLbExp', A ? (+A.lbExp || 0) / 50 : 0); f2('uLbSat', A ? (+A.lbSat || 0) / 100 : 0); f2('uLbTemp', A ? (+A.lbTemp || 0) / 100 : 0);
       if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; }
       gl.viewport(0, 0, w, h);
       const f = (k, v) => gl.uniform1f(loc[k], v), n = v => (+v || 0) / 100, R = mk ? mk.rect : [0, 0, 1, 1], D = dp ? dp.rect : [0, 0, 1, 1];
@@ -2016,21 +2026,6 @@ function zoneMask(ph) {
   drawStrokes(c, ed); blurCanvas(c, Math.max(1, Math.min(...ed.map(e => e.r)) * 1024 * 0.45));
   if (ph.zoneM) freeCanvas(ph.zoneM); ph.zoneM = c; ph.zoneMKey = key; ph.maskOv = null; return c;
 }
-// Flou d'arrière-plan sans halo du sujet : convolution normalisée flou(image × fond) / flou(fond)
-function bokehOf(ph, src, v) {
-  const m = subMask(ph); if (!m || !v) return null;
-  const key = v + '|' + (ph.subEditsV || 0) + '|' + src.width; if (ph.bok && ph.bokKey === key) return ph.bok;
-  const n = 640, k = n / Math.max(src.width, src.height), w = Math.max(2, Math.round(src.width * k)), h = Math.max(2, Math.round(src.height * k));
-  const a = mkCanvas(w, h), ag = a.getContext('2d', { willReadFrequently: true }); ag.drawImage(src, 0, 0, w, h); const d = ag.getImageData(0, 0, w, h).data;
-  ag.clearRect(0, 0, w, h); ag.drawImage(m, 0, 0, w, h); const md = ag.getImageData(0, 0, w, h).data;
-  const F = new Float32Array(w * h * 4), T = new Float32Array(w * h * 4);
-  for (let i = 0; i < w * h; i++) { const b = 1 - md[i * 4 + 3] / 255; F[i * 4] = d[i * 4] * b; F[i * 4 + 1] = d[i * 4 + 1] * b; F[i * 4 + 2] = d[i * 4 + 2] * b; F[i * 4 + 3] = b * 255; }
-  const r = Math.max(1, Math.round((0.004 + 0.028 * v / 100) * n));
-  for (let p = 0; p < 3; p++) { blurPass(F, T, w, h, r, true); blurPass(T, F, w, h, r, false); }
-  const id = ag.createImageData(w, h), o = id.data;
-  for (let i = 0; i < w * h; i++) { const wt = Math.max(F[i * 4 + 3] / 255, 1e-3); o[i * 4] = F[i * 4] / wt; o[i * 4 + 1] = F[i * 4 + 1] / wt; o[i * 4 + 2] = F[i * 4 + 2] / wt; o[i * 4 + 3] = 255; }
-  ag.putImageData(id, 0, 0); ph.bok = a; ph.bokKey = key; return a;
-}
 function rtApply(ph, base, maskSrc, out) {
   const r = rtEff(S.rt), w = base.width, h = base.height;
   let src = (S.rt.off || {}).skin ? base : healSpots(base, ph.spots);
@@ -2039,137 +2034,272 @@ function rtApply(ph, base, maskSrc, out) {
   if ((has && (rtWarpOn(r) || rtLocalOn(r))) || loc) {
     const mk = has && rtLocalOn(r) ? rtMasks(ph, maskSrc || base) : null, dp = has && rtWarpOn(r) ? dispMap(ph.face, r, w, h) : null;
     const fw = has ? faceFrame(ph.face.faces[0], w, h).W : Math.min(w, h) * 0.3;
-    const lc = loc ? { pm: subOn ? subMask(ph) : null, bok: subOn ? bokehOf(ph, maskSrc || base, +S.adj.lbBlur || 0) : null, zone: zoneOn ? zoneMask(ph) : null, A: S.adj } : null;
+    const lc = loc ? { pm: subOn ? subMask(ph) : null, zone: zoneOn ? zoneMask(ph) : null, A: S.adj } : null;
     const res = RT.render(src, mk, dp, r, fw, out && out !== base ? out : null, lc);
     if (res) { if (src !== base && src !== res) freeCanvas(src); src = res; }
   }
-  if (has && r.wig) { if (src === base) { const c = mkCanvas(w, h); c.getContext('2d').drawImage(base, 0, 0); src = c; } ph.face.faces.forEach(f => drawWig(src.getContext('2d'), f, r, w, h)); }
   return src;
 }
 
-// ===================== wigs.js (perruques dessinées, placées sur la tête grâce aux points du visage) =====================
-const WIGS = [['bob', 'Carré'], ['long', 'Long lisse'], ['wavy', 'Ondulé'], ['curly', 'Bouclé'], ['afro', 'Afro'], ['pixie', 'Court'], ['bun', 'Chignon']];
-// Demi-silhouette gauche (sommet → bas), en largeurs (u) et hauteurs (v) de visage, origine : haut du front
-const WIG_DEF = {
-  bob: { half: [[0, -0.52], [-0.24, -0.5], [-0.44, -0.41], [-0.58, -0.24], [-0.66, 0.02], [-0.69, 0.35], [-0.68, 0.72], [-0.62, 1.04]], fringe: 0.27, n: 1500 },
-  long: { half: [[0, -0.52], [-0.24, -0.5], [-0.44, -0.41], [-0.57, -0.23], [-0.63, 0.05], [-0.66, 0.45], [-0.68, 1.0], [-0.69, 1.6], [-0.63, 2.1]], n: 1900 },
-  wavy: { half: [[0, -0.54], [-0.26, -0.52], [-0.47, -0.43], [-0.62, -0.24], [-0.71, 0.05], [-0.76, 0.45], [-0.77, 0.95], [-0.7, 1.55]], wave: 0.035, fringe: 0.2, n: 1800 },
-  curly: { half: [[0, -0.66], [-0.35, -0.62], [-0.64, -0.45], [-0.82, -0.12], [-0.9, 0.3], [-0.9, 0.8], [-0.8, 1.3]], curly: 0.035, n: 600 },
-  afro: { half: [[0, -0.98], [-0.45, -0.9], [-0.82, -0.6], [-1.0, -0.15], [-1.0, 0.3], [-0.86, 0.7], [-0.62, 0.92]], curly: 0.03, n: 800 },
-  pixie: { half: [[0, -0.52], [-0.25, -0.5], [-0.45, -0.4], [-0.57, -0.2], [-0.6, 0.05], [-0.58, 0.28], [-0.53, 0.42]], fringe: 0.15, slope: 0.1, n: 1000 },
-  bun: { half: [[0, -0.48], [-0.24, -0.46], [-0.43, -0.37], [-0.54, -0.18], [-0.57, 0.08], [-0.55, 0.28], [-0.5, 0.38]], bun: [0, -0.66, 0.2], n: 900 },
-};
-const OVAL_L = [10, 109, 67, 103, 54, 21, 162, 127, 234, 93, 132, 58, 172], OVAL_R = [10, 338, 297, 332, 284, 251, 389, 356, 454, 323, 361, 288, 397];
-
-function resample(pts, m) {
-  const d = [0]; for (let i = 1; i < pts.length; i++) d.push(d[i - 1] + vlen(vsub(pts[i], pts[i - 1])));
-  const T = d[d.length - 1] || 1, out = []; let j = 0;
-  for (let k = 0; k < m; k++) { const s = T * k / (m - 1); while (j < pts.length - 2 && d[j + 1] < s) j++; const t = (s - d[j]) / ((d[j + 1] - d[j]) || 1); out.push(vadd(pts[j], vmul(vsub(pts[j + 1], pts[j]), clamp(t, 0, 1)))); }
-  return out;
+// ===================== lens.js (flou d'objectif : profondeur simulée, formes de bokeh, déformations) =====================
+// Pas de vraie carte de profondeur dans un JPEG : la profondeur est simulée à partir du masque du sujet
+// (ou d'un point / d'une bande de netteté), puis un flou à rayon variable est calculé sur la carte graphique.
+const BLUR0 = { amt: 0, mode: 'sub', depth: 5, zone: 30, fx: 0.5, fy: 0.5, shape: 'round', boost: 35, def: 'none', defK: 50, angle: 0, grain: 0 };
+const BLUR_SHAPES = [['round', 'Rond'], ['bubble', 'Bulle'], ['penta', '5 lames'], ['hexa', '6 lames'], ['heart', 'Cœur'], ['star', 'Étoile']];
+const BLUR_DEFS = [['none', 'Aucune'], ['cateye', 'Œil de chat'], ['swirl', 'Tourbillon'], ['anamorph', 'Anamorphique'], ['zoom', 'Zoom'], ['motion', 'Mouvement']];
+function normBlur(b, legacy) {
+  const o = { ...BLUR0, ...(b && typeof b === 'object' ? b : {}) };
+  if (!(b && +b.amt) && legacy > 0) o.amt = legacy; // ancien réglage « Flou d'arrière-plan » des Masques
+  ['amt', 'depth', 'zone', 'boost', 'defK', 'grain'].forEach(k => { o[k] = clamp(+o[k] || 0, 0, 100); });
+  o.fx = clamp(+o.fx || 0, 0, 1); o.fy = clamp(+o.fy || 0, 0, 1); o.angle = clamp(+o.angle || 0, -90, 90);
+  if (!BLUR_SHAPES.some(s => s[0] === o.shape)) o.shape = 'round';
+  if (!BLUR_DEFS.some(s => s[0] === o.def)) o.def = 'none';
+  if (!/^(sub|point|band)$/.test(o.mode)) o.mode = 'sub';
+  return o;
 }
-function smoothPath(g, pts, close) {
-  g.moveTo(pts[0][0], pts[0][1]);
-  for (let i = 1; i < pts.length - 1; i++) { const m = vmul(vadd(pts[i], pts[i + 1]), 0.5); g.quadraticCurveTo(pts[i][0], pts[i][1], m[0], m[1]); }
-  const l = pts[pts.length - 1]; g.lineTo(l[0], l[1]); if (close) g.closePath();
-}
+const blurOn = A => !!(A && A.blur && +A.blur.amt > 0);
+const blurKey = ph => JSON.stringify(S.adj.blur) + '|' + (ph.subEditsV || 0) + '|' + (ph.face ? (ph.face.pm ? 'p' : 'n') : '-');
 
-function drawWig(g, f, r, W, H) {
-  const D = WIG_DEF[r.wig]; if (!D) return;
-  const F = faceFrame(f, W, H), sz = (r.wigSize || 100) / 100, U = F.W, V = F.H;
-  const T0 = vadd(F.top, vadd(vmul(F.x, (r.wigX || 0) / 100 * 0.3 * U), vmul(F.y, (r.wigY || 0) / 100 * 0.3 * V)));
-  const L2P = ([u, v]) => { const uu = u * sz * 0.94, vv = ((v < 0 ? v * 0.9 : v) + 0.1) * sz - 0.1; return vadd(T0, vadd(vmul(F.x, uu * U), vmul(F.y, vv * V))); };
-  const P2L = p => { const d = vsub(p, F.top); return [vdot(d, F.x) / U, vdot(d, F.y) / V]; };
-  const bottom = D.half[D.half.length - 1][1];
-  // contour intérieur (ligne des cheveux) : ovale du visage légèrement élargi, frange éventuelle, puis le long du cou
-  const inner = side => {
-    const idx = side < 0 ? OVAL_L : OVAL_R; let pts = idx.map(i => { const p = lmPt(f, i, W, H); return vadd(p, vmul(vsub(p, F.c), 0.05)); }).map(P2L);
-    if (D.fringe != null) pts = pts.map(([u, v]) => [u, Math.max(v, Math.abs(u) < 0.47 ? D.fringe + (D.slope || 0) * u * side * -1 + 0.08 * u * u : v)]);
-    pts = pts.filter(p => p[1] <= bottom + 0.02);
-    const last = pts[pts.length - 1]; if (bottom > last[1] + 0.05) pts.push([last[0] * 0.92, bottom]);
-    return pts;
-  };
-  const outerL = D.half.map(([u, v]) => [u, v]), outerR = D.half.map(([u, v]) => [-u, v]);
-  const inL = inner(-1), inR = inner(1);
-  const sil = [...outerL.slice().reverse(), ...outerR.slice(1), ...inR.slice().reverse(), ...inL].map(L2P);
-  // calque de la perruque (résolution limitée)
-  let x0 = W, y0 = H, x1 = 0, y1 = 0; const bunPts = D.bun ? [[D.bun[0] - D.bun[2], D.bun[1] - D.bun[2]], [D.bun[0] + D.bun[2], D.bun[1] + D.bun[2]]].map(L2P) : [];
-  sil.concat(bunPts).forEach(p => { x0 = Math.min(x0, p[0]); y0 = Math.min(y0, p[1]); x1 = Math.max(x1, p[0]); y1 = Math.max(y1, p[1]); });
-  const pad = U * 0.08; x0 -= pad; y0 -= pad; x1 += pad; y1 += pad;
-  const k = Math.min(1, 1400 / Math.max(x1 - x0, y1 - y0)), cv = mkCanvas((x1 - x0) * k, (y1 - y0) * k), c = cv.getContext('2d');
-  c.setTransform(k, 0, 0, k, -x0 * k, -y0 * k); c.lineCap = 'round'; c.lineJoin = 'round';
-  const base = r.wigC || '#2e1d14', R = rng(r.wig.length * 977 + 13), lw = U * 0.003;
-  const silPath = () => { c.beginPath(); smoothPath(c, sil, true); if (D.bun) { const b = L2P([D.bun[0], D.bun[1]]); c.moveTo(b[0] + D.bun[2] * U * sz, b[1]); c.arc(b[0], b[1], D.bun[2] * U * sz, 0, Math.PI * 2); } };
-  c.save(); silPath(); c.clip('nonzero');
-  c.fillStyle = shade(base, -0.2); c.fillRect(x0, y0, x1 - x0, y1 - y0);
-  // mèches regroupées par teinte (quelques tracés seulement : rapide même pour des milliers de cheveux)
-  const hi = (r.wigHi ?? 30) / 100, dens = clamp(U * k / 300, 0.35, 2.2);
-  c.globalAlpha = 0.22; c.globalCompositeOperation = 'overlay'; c.drawImage(noiseTex(), x0, y0, x1 - x0, y1 - y0); c.globalCompositeOperation = 'source-over'; c.globalAlpha = 1;
-  const B = [-0.32, -0.22, -0.13, -0.05, 0.03, 0.1].map(t => ({ c: shade(base, t), a: 0.38, p: new Path2D() })).concat([0.26, 0.4].map(t => ({ c: shade(base, t), a: 0.42, p: new Path2D() })));
-  const pick = () => R() < hi * 0.25 ? B[6 + Math.floor(R() * 2)] : B[Math.floor(R() * 6)];
-  if (D.curly) {
-    const n = Math.round(D.n * 6 * dens);
-    for (let i = 0; i < n; i++) {
-      const u = (R() * 2 - 1) * 1.05, v = -1 + R() * (bottom + 1.05), q = L2P([u, v]), rr = (D.curly * (0.6 + R() * 0.9)) * U * sz, a = R() * 6.28, b = pick();
-      b.p.moveTo(q[0] + Math.cos(a) * rr, q[1] + Math.sin(a) * rr); b.p.arc(q[0], q[1], rr, a, a + 3.6 + R() * 2);
-    }
+// Distance (en pixels de la carte) au sujet : transformée de chanfrein en deux passes
+function chamfer(Sm, w, h) {
+  const d = new Float32Array(w * h), Q = Math.SQRT2;
+  for (let i = 0; i < w * h; i++) d[i] = Sm[i] > 0.5 ? 0 : 1e9;
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+    const i = y * w + x; let v = d[i]; if (!v) continue;
+    if (x > 0) v = Math.min(v, d[i - 1] + 1);
+    if (y > 0) { v = Math.min(v, d[i - w] + 1); if (x > 0) v = Math.min(v, d[i - w - 1] + Q); if (x < w - 1) v = Math.min(v, d[i - w + 1] + Q); }
+    d[i] = v;
+  }
+  for (let y = h - 1; y >= 0; y--) for (let x = w - 1; x >= 0; x--) {
+    const i = y * w + x; let v = d[i]; if (!v) continue;
+    if (x < w - 1) v = Math.min(v, d[i + 1] + 1);
+    if (y < h - 1) { v = Math.min(v, d[i + w] + 1); if (x < w - 1) v = Math.min(v, d[i + w + 1] + Q); if (x > 0) v = Math.min(v, d[i + w - 1] + Q); }
+    d[i] = v;
+  }
+  return d;
+}
+// Carte de profondeur simulée (0 = net, 1 = flou maximal), basse résolution, lissée
+function depthMap(ph) {
+  const B = S.adj.blur; if (!B) return null;
+  const sub = B.mode === 'sub', m = sub ? subMask(ph) : null;
+  if (sub && !m) return null;
+  const key = [B.mode, B.depth, B.zone, B.fx, B.fy, sub ? (ph.subEditsV || 0) + ':' + (ph.face && ph.face.pm ? ph.face.pm.width : 0) : '', ph.w, ph.h].join('|');
+  if (ph.dep && ph.depKey === key) return ph.dep;
+  const n = 384, k = n / Math.max(ph.w, ph.h), w = Math.max(8, Math.round(ph.w * k)), h = Math.max(8, Math.round(ph.h * k));
+  const D = new Float32Array(w * h), R = 0.006 + 0.5 * Math.pow(B.depth / 100, 1.5); // longueur de transition (fraction du grand côté)
+  const ss = t => t <= 0 ? 0 : t >= 1 ? 1 : t * t * (3 - 2 * t);
+  if (sub) {
+    const c = mkCanvas(w, h), g = c.getContext('2d', { willReadFrequently: true }); g.drawImage(m, 0, 0, w, h);
+    const a = g.getImageData(0, 0, w, h).data; freeCanvas(c);
+    const Sm = new Float32Array(w * h); let mx = 0;
+    for (let i = 0; i < w * h; i++) { Sm[i] = a[i * 4 + 3] / 255; if (Sm[i] > mx) mx = Sm[i]; }
+    if (mx < 0.5) { ph.dep = { empty: true }; ph.depKey = key; return ph.dep; } // aucun sujet détecté
+    const dist = chamfer(Sm, w, h), Rp = R * n;
+    for (let i = 0; i < w * h; i++) D[i] = (1 - Sm[i]) * ss(dist[i] / Rp);
   } else {
-    const M = 22, sides = [-1, 1].map(sg => ({ o: resample((sg < 0 ? outerL : outerR).map(L2P), M), i: resample((sg < 0 ? inL : inR).map(L2P), M) })), n = Math.round(D.n * dens);
-    sides.forEach(S2 => { S2.nrm = S2.o.map((_, j) => vnorm([-(S2.o[Math.min(M - 1, j + 1)][1] - S2.o[Math.max(0, j - 1)][1]), S2.o[Math.min(M - 1, j + 1)][0] - S2.o[Math.max(0, j - 1)][0]])); });
-    for (let i = 0; i < n; i++) {
-      const S2 = sides[i % 2], t = Math.sqrt(R()), ph = R() * 6.28, wv = (D.wave || 0.006) * U * sz * (0.6 + R()), fr = 2 + R() * 2.5, b = pick(), pts = [];
-      const end = Math.round(M * (0.72 + R() * 0.28)), jit = (R() - 0.5) * 0.08;
-      for (let j = 0; j < end; j++) { const tt = clamp(t + jit * Math.sin(j / M * 3.1 + ph), 0, 1), a = S2.i[j], o = S2.o[j], q = vadd(a, vmul(vsub(o, a), tt)); pts.push(vadd(q, vmul(S2.nrm[j], Math.sin(j / M * Math.PI * fr + ph) * wv * (j / M)))); }
-      if (pts.length < 3) continue;
-      smoothPath(b.p, pts, false);
-    }
-    if (D.fringe != null) for (let i = 0; i < n * 0.35; i++) {
-      const u = (R() * 2 - 1) * 0.5, a = L2P([u * 0.6, -0.42]), e = L2P([u + (R() - 0.5) * 0.06, D.fringe + (D.slope || 0) * -u + 0.08 * u * u + (R() - 0.3) * 0.05]), m = vadd(vmul(vadd(a, e), 0.5), vmul(F.x, u * U * 0.08)), b = pick();
-      b.p.moveTo(a[0], a[1]); b.p.quadraticCurveTo(m[0], m[1], e[0], e[1]);
+    const Z = 0.03 + 0.42 * B.zone / 100, fx = B.fx * w / n, fy = B.fy * h / n;
+    for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+      const px = (x + 0.5) / n, py = (y + 0.5) / n;
+      const dd = B.mode === 'band' ? Math.abs(py - fy) - Z * 0.5 : Math.hypot(px - fx, py - fy) - Z;
+      D[y * w + x] = ss(dd / R);
     }
   }
-  if (D.bun) { const bc = L2P([D.bun[0], D.bun[1]]), br = D.bun[2] * U * sz; for (let i = 0; i < 200 * dens; i++) { const rr = br * (0.2 + R() * 0.8), a = R() * 6.28, b = pick(); b.p.moveTo(bc[0] + Math.cos(a) * rr, bc[1] + Math.sin(a) * rr); b.p.arc(bc[0], bc[1], rr, a, a + 2 + R() * 2); } }
-  B.slice(0, 3).forEach(b => { c.globalAlpha = 0.07; c.strokeStyle = b.c; c.lineWidth = lw * 3.5; c.stroke(b.p); }); // volume
-  B.forEach(b => { c.globalAlpha = b.a; c.strokeStyle = b.c; c.lineWidth = lw * (D.curly ? 1.2 : 0.85); c.stroke(b.p); }); // mèches
-  // reflet anisotrope (bande claire qui suit la courbure du crâne)
-  const band = [...outerL.slice().reverse(), ...outerR.slice(1)].filter(q => q[1] < 0.15).map(([u, v]) => L2P([u * 0.86, v * 0.8 - 0.02]));
-  if (band.length > 2) [0.16, 0.1, 0.05].forEach((w, i) => { c.globalAlpha = (0.05 + 0.08 * hi) * (i + 1) / 2; c.strokeStyle = shade(base, 0.6); c.lineWidth = U * w; c.beginPath(); smoothPath(c, band, false); c.stroke(); });
-  // volume : reflet sur le dessus, ombre en bas et au bord du visage
-  c.globalAlpha = 1;
-  const top = L2P([0.1, -0.35]), rg = c.createRadialGradient(top[0], top[1], 0, top[0], top[1], U * 0.45 * sz);
-  rg.addColorStop(0, `rgba(255,255,255,${0.1 + 0.15 * hi})`); rg.addColorStop(1, 'rgba(255,255,255,0)'); c.fillStyle = rg; c.fillRect(x0, y0, x1 - x0, y1 - y0);
-  const a1 = L2P([0, -0.2]), a2 = L2P([0, bottom]), lg = c.createLinearGradient(a1[0], a1[1], a2[0], a2[1]);
-  lg.addColorStop(0, 'rgba(0,0,0,0)'); lg.addColorStop(1, 'rgba(0,0,0,0.3)'); c.fillStyle = lg; c.fillRect(x0, y0, x1 - x0, y1 - y0);
-  c.strokeStyle = 'rgba(0,0,0,0.3)'; c.lineWidth = U * 0.05; c.beginPath(); smoothPath(c, [...inR.slice().reverse(), ...inL].map(L2P), false); c.stroke();
-  c.restore();
-  // mèches folles sur le bord extérieur (un seul tracé)
-  const fl = new Path2D();
-  for (let i = 0; i < 90 * dens; i++) {
-    const side = i % 2 ? outerR : outerL, q = resample(side.map(L2P), 20)[2 + Math.floor(R() * 16)], d = vnorm(vsub(q, F.c));
-    const e = vadd(q, vmul(vadd(d, vmul(F.y, 0.8)), U * (0.02 + R() * 0.05))); fl.moveTo(q[0], q[1]); fl.quadraticCurveTo(q[0] + d[0] * U * 0.02, q[1] + d[1] * U * 0.02, e[0], e[1]);
+  const cv = mkCanvas(w, h), g = cv.getContext('2d'), id = g.createImageData(w, h), o = id.data;
+  for (let i = 0; i < w * h; i++) { const v = Math.round(D[i] * 255); o[i * 4] = o[i * 4 + 1] = o[i * 4 + 2] = v; o[i * 4 + 3] = 255; }
+  g.putImageData(id, 0, 0); blurCanvas(cv, 1);
+  if (ph.dep && ph.dep.cv) freeCanvas(ph.dep.cv);
+  ph.dep = { cv, w, h }; ph.depKey = key; ph.depOv = null; return ph.dep;
+}
+// Calque bleu montrant la profondeur (transparent = net)
+function depthOverlay(ph) {
+  const d = depthMap(ph); if (!d || !d.cv) return null;
+  if (ph.depOv && ph.depOvKey === ph.depKey) return ph.depOv;
+  const c = mkCanvas(d.w, d.h), g = c.getContext('2d', { willReadFrequently: true }), src = d.cv.getContext('2d', { willReadFrequently: true }).getImageData(0, 0, d.w, d.h).data, id = g.createImageData(d.w, d.h), o = id.data;
+  for (let i = 0; i < d.w * d.h; i++) { const v = src[i * 4] / 255; o[i * 4] = 40; o[i * 4 + 1] = 120; o[i * 4 + 2] = 255; o[i * 4 + 3] = Math.round(v * 150); }
+  g.putImageData(id, 0, 0); ph.depOv = c; ph.depOvKey = ph.depKey; return c;
+}
+
+// Pyramide préfiltrée (1/2 → 1/16) en lumière linéaire, hautes lumières renforcées, encodée sur 8 bits :
+// t = sqrt(e / (1 + e))  ⇄  e = t² / (1 − t²)  (garde la précision des tons courants et l'énergie des points lumineux)
+const LENS_DOWN0 = `precision highp float;
+varying vec2 vUv;
+uniform sampler2D uSrc;
+uniform vec2 uTexel;
+uniform float uBoost, uRing;
+float lum(vec3 c){ return max(c.r, max(c.g, c.b)); }
+void main(){
+  vec3 a = texture2D(uSrc, vUv + vec2(-0.5, -0.5) * uTexel).rgb, b = texture2D(uSrc, vUv + vec2(0.5, -0.5) * uTexel).rgb,
+       c = texture2D(uSrc, vUv + vec2(-0.5, 0.5) * uTexel).rgb, d = texture2D(uSrc, vUv + vec2(0.5, 0.5) * uTexel).rgb;
+  // éclat : fort pour les petits points lumineux isolés (lampes, reflets), faible pour les grandes zones claires (fenêtre, ciel)
+  float Lc = (lum(a) + lum(b) + lum(c) + lum(d)) * 0.25, Ln = 0.0;
+  for (int i = 0; i < 8; i++) { float an = float(i) * 0.7853982; Ln += lum(texture2D(uSrc, vUv + vec2(cos(an), sin(an)) * uRing * uTexel).rgb); }
+  float iso = clamp((Lc - Ln * 0.125) / 0.55, 0.0, 1.0), k = uBoost * (2.0 + 40.0 * iso * iso);
+  vec3 e = a * a * (1.0 + k * pow(smoothstep(0.8, 1.0, lum(a)), 2.0)) + b * b * (1.0 + k * pow(smoothstep(0.8, 1.0, lum(b)), 2.0))
+         + c * c * (1.0 + k * pow(smoothstep(0.8, 1.0, lum(c)), 2.0)) + d * d * (1.0 + k * pow(smoothstep(0.8, 1.0, lum(d)), 2.0));
+  e *= 0.25;
+  gl_FragColor = vec4(sqrt(e / (1.0 + e)), 1.0);
+}`;
+const LENS_DOWN = `precision highp float;
+varying vec2 vUv;
+uniform sampler2D uSrc;
+uniform vec2 uTexel;
+vec3 de(vec4 t){ vec3 q = min(t.rgb, vec3(0.998)); q *= q; return q / (1.0 - q); }
+void main(){
+  vec3 e = (de(texture2D(uSrc, vUv + vec2(-0.5, -0.5) * uTexel)) + de(texture2D(uSrc, vUv + vec2(0.5, -0.5) * uTexel))
+          + de(texture2D(uSrc, vUv + vec2(-0.5, 0.5) * uTexel)) + de(texture2D(uSrc, vUv + vec2(0.5, 0.5) * uTexel))) * 0.25;
+  gl_FragColor = vec4(sqrt(e / (1.0 + e)), 1.0);
+}`;
+const LENS_FS1 = `precision highp float;
+varying vec2 vUv;
+uniform sampler2D uImg, uDep, uL1, uL2, uL3, uL4;
+uniform vec2 uAsp, uDir;
+uniform float uMaxR, uM, uN, uShape, uBlades, uRot, uDef, uDefK;
+float hash(vec2 p){ return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453); }
+float polyR(float th, float n, float rot){ float s = 6.2831853 / n; float a = mod(th - rot, s) - s * 0.5; return cos(s * 0.5) / cos(a); }
+float starR(float th, float rot){ float s = 1.2566371, ri = 0.42; float a = mod(th - rot, s); if (a > s * 0.5) a = s - a; return ri * sin(s * 0.5) / (sin(a) + ri * sin(s * 0.5 - a)); }
+vec3 samp(vec2 uv, float k){ vec4 t; if (k < 1.5) t = texture2D(uL1, uv); else if (k < 2.5) t = texture2D(uL2, uv); else if (k < 3.5) t = texture2D(uL3, uv); else t = texture2D(uL4, uv);
+  vec3 q = min(t.rgb, vec3(0.998)); q *= q; return q / (1.0 - q); }
+void main(){
+  vec3 c0 = texture2D(uImg, vUv).rgb;
+  float R0 = texture2D(uDep, vUv).r * uMaxR;           // rayon de flou de ce point (fraction du grand côté)
+  if (R0 < 0.0005) { gl_FragColor = vec4(c0, 1.0); return; }
+  vec2 p = (vUv - 0.5) * uAsp;                        // position centrée (unités du grand côté)
+  float rc = clamp(length(p) / length(uAsp * 0.5), 0.0, 1.0);
+  vec2 dc = length(p) > 1e-5 ? normalize(p) : vec2(1.0, 0.0);
+  float jit = hash(gl_FragCoord.xy);
+  bool line = uDef > 3.5;
+  // niveau de la pyramide : chaque échantillon doit couvrir sa part du disque (pas de « pointillés »)
+  float f = line ? R0 * uM * 3.2 / uN : R0 * uM * sqrt(6.2832 / uN), lv = clamp(log2(max(f, 1.0)) - 0.3, 1.0, 4.0), k0 = floor(lv), ka = lv - k0;
+  vec3 acc = vec3(0.0); float ws = 0.0;
+  for (int i = 0; i < 160; i++) {
+    if (float(i) >= uN) break;
+    float fi = float(i) + 0.5, r = sqrt(fi / uN), th = fi * 2.3999632 + jit * 6.2831853, wsh = 1.0;
+    vec2 o = vec2(cos(th), sin(th)) * r;
+    if (uShape > 1.5 && uShape < 2.5) o *= polyR(th, uBlades, uRot);
+    else if (uShape > 3.5) o *= starR(th, uRot);
+    else if (uShape > 2.5) { vec2 q = -o * 1.25 + vec2(0.0, 0.12); float hh = q.x * q.x + q.y * q.y - 1.0; if (hh * hh * hh - q.x * q.x * q.y * q.y * q.y > 0.0) continue; }
+    if (uShape > 0.5 && uShape < 1.5) wsh = 0.35 + 1.3 * r * r * r;                        // bulle : bord lumineux
+    if (uDef > 0.5 && uDef < 1.5) { if (length(o - dc * rc * uDefK * 0.95) > 1.0) continue; } // œil de chat (vignetage mécanique)
+    else if (uDef > 1.5 && uDef < 2.5) { vec2 rad = dc * dot(o, dc); o = rad * (1.0 - 0.85 * uDefK * rc) + (o - rad) * (1.0 + 0.3 * uDefK * rc); } // tourbillon
+    else if (uDef > 2.5 && uDef < 3.5) { o.x *= 1.0 - 0.6 * uDefK; }                         // anamorphique : ovales verticaux
+    else if (line) {                                                                       // zoom / mouvement : traînées
+      float t = (fi + jit - 0.5) / uN * 2.0 - 1.0;
+      o = uDef < 4.5 ? dc * t * (0.25 + 1.6 * rc) * (0.5 + uDefK) : uDir * t * (0.6 + 1.4 * uDefK); wsh = 1.0;
+    }
+    vec2 off = o * R0, uv = vUv + off / uAsp;
+    float ds = texture2D(uDep, uv).r * uMaxR, dist = length(off);
+    float w = wsh * clamp((ds - dist * (line ? 0.35 : 1.0)) / (0.15 * R0 + 1e-5) + 1.0, 0.0, 1.0); // un point net (sujet) ne bave pas sur le fond
+    float k = k0 + step(fract(jit * 7.31 + fi * 0.6180339), ka);                          // mélange tramé de deux niveaux
+    acc += samp(uv, k) * w; ws += w;
   }
-  c.globalAlpha = 0.35; c.strokeStyle = shade(base, 0.05); c.lineWidth = lw * 0.6; c.stroke(fl); c.globalAlpha = 1;
-  // bords adoucis : masque flou de la silhouette (astuce de l'ombre décalée)
-  const mk2 = mkCanvas(cv.width, cv.height), mc = mk2.getContext('2d'), OFF = (x1 - x0) * 2;
-  mc.setTransform(k, 0, 0, k, (-x0 - OFF) * k, -y0 * k); mc.shadowColor = '#000'; mc.shadowBlur = Math.max(1, U * 0.01 * k); mc.shadowOffsetX = OFF * k;
-  mc.beginPath(); smoothPath(mc, sil, true); if (D.bun) { const bc = L2P([D.bun[0], D.bun[1]]); mc.moveTo(bc[0] + D.bun[2] * U * sz, bc[1]); mc.arc(bc[0], bc[1], D.bun[2] * U * sz, 0, Math.PI * 2); } mc.fill();
-  c.setTransform(1, 0, 0, 1, 0, 0); c.globalAlpha = 1; c.globalCompositeOperation = 'destination-in'; c.drawImage(mk2, 0, 0); freeCanvas(mk2);
-  // ombre douce projetée sur le front, puis la perruque
-  g.save(); const OF = (x1 - x0) * 2; g.shadowColor = 'rgba(0,0,0,0.42)'; g.shadowBlur = U * 0.045 * (g.getTransform ? Math.hypot(g.getTransform().a, g.getTransform().b) : 1); g.shadowOffsetX = 0; g.shadowOffsetY = 0;
-  g.translate(-OF, 0); g.shadowOffsetX = OF * (g.getTransform ? Math.hypot(g.getTransform().a, g.getTransform().b) : 1); g.shadowOffsetY = U * 0.012;
-  g.beginPath(); smoothPath(g, sil, true); g.fillStyle = '#000'; g.fill(); g.restore();
-  g.drawImage(cv, x0, y0, x1 - x0, y1 - y0);
-  freeCanvas(cv);
+  vec3 res = ws > 1e-3 ? acc / ws : c0 * c0;
+  gl_FragColor = vec4(sqrt(min(res, vec3(1.0))), 1.0);
+}`;
+const LENS_FS2 = `precision highp float;
+varying vec2 vUv;
+uniform sampler2D uImg, uBlur, uDep;
+uniform vec2 uPxB;
+uniform float uMix, uGrain;
+float hash(vec2 p){ return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453); }
+void main(){
+  vec3 c = texture2D(uImg, vUv).rgb;
+  float d = texture2D(uDep, vUv).r, m = smoothstep(0.0, uMix, d);
+  vec3 b = (texture2D(uBlur, vUv + vec2(0.5, 0.5) * uPxB).rgb + texture2D(uBlur, vUv + vec2(-0.5, 0.5) * uPxB).rgb
+          + texture2D(uBlur, vUv + vec2(0.5, -0.5) * uPxB).rgb + texture2D(uBlur, vUv - vec2(0.5) * uPxB).rgb) * 0.25;
+  vec3 o = mix(c, b, m);
+  o += (hash(gl_FragCoord.xy) + hash(gl_FragCoord.yx + 17.3) - 1.0) * uGrain * 0.07 * m; // grain réinjecté dans le flou
+  gl_FragColor = vec4(clamp(o, 0.0, 1.0), 1.0);
+}`;
+const LENS = (() => {
+  let cv = null, gl = null, P0 = null, PD = null, P1 = null, P2 = null, tImg = null, tDep = null, failed = false, maxTex = 4096, maxVp = [4096, 4096], last = {}, buf = null;
+  const lv = [], half = { t: null, fb: null, w: 0, h: 0 }; // lv[0..3] : 1/2, 1/4, 1/8, 1/16
+  const U1 = ['uImg', 'uDep', 'uL1', 'uL2', 'uL3', 'uL4', 'uAsp', 'uDir', 'uMaxR', 'uM', 'uN', 'uShape', 'uBlades', 'uRot', 'uDef', 'uDefK'], U2 = ['uImg', 'uBlur', 'uDep', 'uPxB', 'uMix', 'uGrain'];
+  function init() {
+    if (gl && !gl.isContextLost()) return true; if (failed) return false;
+    try {
+      cv = document.createElement('canvas');
+      gl = cv.getContext('webgl', { premultipliedAlpha: false, preserveDrawingBuffer: true, antialias: false, depth: false, stencil: false });
+      if (!gl) { failed = true; return false; }
+      cv.addEventListener('webglcontextlost', e => { e.preventDefault(); gl = null; last = {}; lv.length = 0; half.w = half.h = 0; }, false);
+      const sh = (t, s) => { const o = gl.createShader(t); gl.shaderSource(o, s); gl.compileShader(o); if (!gl.getShaderParameter(o, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(o)); return o; };
+      const prog = (fs, names) => { const pr = gl.createProgram(); gl.attachShader(pr, sh(gl.VERTEX_SHADER, FX_VS)); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, fs)); gl.linkProgram(pr);
+        if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(pr)); const loc = { aPos: gl.getAttribLocation(pr, 'aPos') }; names.forEach(n => { loc[n] = gl.getUniformLocation(pr, n); }); return { pr, loc }; };
+      P0 = prog(LENS_DOWN0, ['uSrc', 'uTexel', 'uBoost', 'uRing']); PD = prog(LENS_DOWN, ['uSrc', 'uTexel']); P1 = prog(LENS_FS1, U1); P2 = prog(LENS_FS2, U2);
+      buf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, buf); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+      tImg = tex(0); tDep = tex(1);
+      for (let i = 0; i < 4; i++) lv.push(target(2 + i)); const h = target(6); half.t = h.t; half.fb = h.fb; half.unit = 6;
+      maxTex = gl.getParameter(gl.MAX_TEXTURE_SIZE) || maxTex; maxVp = gl.getParameter(gl.MAX_VIEWPORT_DIMS) || maxVp;
+      return true;
+    } catch (e) { console.warn('Flou indisponible :', e); failed = true; gl = null; return false; }
+  }
+  function tex(unit) { const t = gl.createTexture(); gl.activeTexture(gl.TEXTURE0 + unit); gl.bindTexture(gl.TEXTURE_2D, t);
+    [[gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE], [gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR]].forEach(([a, b]) => gl.texParameteri(gl.TEXTURE_2D, a, b));
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array([0, 0, 0, 255])); return t; }
+  function target(unit) { const t = tex(unit), fb = gl.createFramebuffer(); gl.bindFramebuffer(gl.FRAMEBUFFER, fb); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, t, 0); gl.bindFramebuffer(gl.FRAMEBUFFER, null); return { t, fb, unit, w: 0, h: 0 }; }
+  const size = (T, w, h) => { if (T.w === w && T.h === h) return; gl.activeTexture(gl.TEXTURE0 + T.unit); gl.bindTexture(gl.TEXTURE_2D, T.t); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, w, h, 0, gl.RGBA, gl.UNSIGNED_BYTE, null); T.w = w; T.h = h; };
+  const up = (k, t, unit, src) => { const id = src.__k || src; if (last[k] === src && last[k + 'k'] === id) return; gl.activeTexture(gl.TEXTURE0 + unit); gl.bindTexture(gl.TEXTURE_2D, t);
+    gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true); gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, src); last[k] = src; last[k + 'k'] = id; };
+  const use = P => { gl.useProgram(P.pr); gl.bindBuffer(gl.ARRAY_BUFFER, buf); gl.enableVertexAttribArray(P.loc.aPos); gl.vertexAttribPointer(P.loc.aPos, 2, gl.FLOAT, false, 0, 0); };
+  const draw = (fb, w, h) => { gl.bindFramebuffer(gl.FRAMEBUFFER, fb); gl.viewport(0, 0, w, h); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); };
+  // src : image nette (canvas) ; dep : carte de profondeur ; B : réglages ; n : nombre d'échantillons
+  function render(src, dep, B, out, n) {
+    if (!init()) return null;
+    const w = src.width, h = src.height, M = Math.max(w, h);
+    if (w > maxTex || h > maxTex || w > maxVp[0] || h > maxVp[1]) return null;
+    try {
+      up('img', tImg, 0, src); up('dep', tDep, 1, dep);
+      // pyramide (la pré-passe applique l'éclat des hautes lumières pixel par pixel)
+      let pw = w, phh = h;
+      lv.forEach((T, i) => {
+        const W = Math.max(1, Math.ceil(pw / 2)), H = Math.max(1, Math.ceil(phh / 2)); size(T, W, H);
+        const P = i ? PD : P0; use(P); gl.uniform1i(P.loc.uSrc, i ? lv[i - 1].unit : 0); gl.uniform2f(P.loc.uTexel, 1 / pw, 1 / phh);
+        if (!i) { gl.uniform1f(P.loc.uBoost, (+B.boost || 0) / 100); gl.uniform1f(P.loc.uRing, Math.max(3, 0.0025 * M)); }
+        draw(T.fb, W, H); pw = W; phh = H;
+      });
+      const W2 = lv[0].w, H2 = lv[0].h; size(half, W2, H2);
+      const maxR = (+B.amt / 100) * 0.045, shape = { round: 0, bubble: 1, penta: 2, hexa: 2, heart: 3, star: 4 }[B.shape] || 0;
+      const def = { none: 0, cateye: 1, swirl: 2, anamorph: 3, zoom: 4, motion: 5 }[B.def] || 0, an = (+B.angle || 0) * Math.PI / 180;
+      // flou à demi-résolution
+      use(P1); const l1 = P1.loc;
+      gl.uniform1i(l1.uImg, 0); gl.uniform1i(l1.uDep, 1); ['uL1', 'uL2', 'uL3', 'uL4'].forEach((u, i) => gl.uniform1i(l1[u], lv[i].unit));
+      gl.uniform2f(l1.uAsp, w / M, h / M); gl.uniform2f(l1.uDir, Math.cos(an), Math.sin(an)); gl.uniform1f(l1.uM, M);
+      gl.uniform1f(l1.uMaxR, maxR); gl.uniform1f(l1.uN, clamp(n || 96, 16, 160)); gl.uniform1f(l1.uShape, shape); gl.uniform1f(l1.uBlades, B.shape === 'penta' ? 5 : 6);
+      gl.uniform1f(l1.uRot, B.shape === 'hexa' ? 0 : 0.9424778); gl.uniform1f(l1.uDef, def); gl.uniform1f(l1.uDefK, (+B.defK || 0) / 100);
+      draw(half.fb, W2, H2);
+      // composition pleine résolution (net ↔ flou selon la profondeur) + grain
+      if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; }
+      use(P2); const l2 = P2.loc;
+      gl.uniform1i(l2.uImg, 0); gl.uniform1i(l2.uBlur, 6); gl.uniform1i(l2.uDep, 1); gl.uniform2f(l2.uPxB, 1 / W2, 1 / H2);
+      gl.uniform1f(l2.uMix, clamp(3 / Math.max(1e-3, maxR * M), 0.02, 0.5)); gl.uniform1f(l2.uGrain, (+B.grain || 0) / 100);
+      draw(null, w, h);
+      if (!out || out.width !== w || out.height !== h) out = mkCanvas(w, h);
+      const g = out.getContext('2d'); g.clearRect(0, 0, w, h); g.drawImage(cv, 0, 0);
+      return out;
+    } catch (e) { console.warn(e); return null; }
+  }
+  function release() { // libère la mémoire GPU après un export
+    if (!gl) return;
+    try { up('img', tImg, 0, mkCanvas(1, 1)); lv.concat([half]).forEach(T => size(T, 1, 1)); } catch (e) { }
+    last = {}; if (cv) { cv.width = 1; cv.height = 1; }
+  }
+  return { render, release };
+})();
+// Applique le flou d'objectif à une image (renvoie src si rien à faire ou si le sujet n'est pas encore détecté)
+function lensApply(ph, src, out, n) {
+  if (!blurOn(S.adj)) return src;
+  const d = depthMap(ph); if (!d || !d.cv) return src;
+  return LENS.render(src, d.cv, S.adj.blur, out, n) || src;
 }
 
 // ===================== app.js (état, aperçu, interactions, export) =====================
-const APP_VERSION = '1.3.0';
+const APP_VERSION = '1.4.0';
 const KEEP_KEYS = ['t1', 't2', 't3', 't4', 'logo', 'logoTint', 'filmText'];
 const S = {
   photos: [], cur: -1, frame: { ...DEF, ...PRESETS.find(p => p.id === 'g-noir').p }, layers: [], sel: null,
   exp: { fmt: 'jpeg', q: 92, size: 'orig', name: '{nom}_cadre' }, presetId: 'g-noir', group: 'gallery', tab: 'frames', sub: null, styles: [],
   adj: normAdj({}), fxSub: 'presets', fxGroup: 'portrait', hslBand: 0, gradeZone: 'sh',
   rt: normRt({}), rtMode: 'face', rtSub: 'auto', rtTool: '', rtShowHair: false, rtSpot: 30, rtBrush: 35,
-  fxTool: '', maskSub: 'sub', maskTool: '', maskBrush: 35, showMask: false, split: false, splitX: 0.5,
+  fxTool: '', maskSub: 'sub', maskTool: '', maskBrush: 35, showMask: false, showDepth: false, split: false, splitX: 0.5,
 };
 const view = $('#view'), vg = view.getContext('2d'), base = mkCanvas(1, 1), obase = mkCanvas(1, 1);
 let VL = null, VS = 1, comparing = false, raf = 0, baseKey = '', obaseKey = '', splitDrag = false;
@@ -2275,7 +2405,7 @@ function renderView() {
   if (view.width !== cw || view.height !== ch) { view.width = cw; view.height = ch; }
   view.style.width = Z.fw * Z.z + 'px'; view.style.height = Z.fh * Z.z + 'px'; view.style.maxWidth = 'none'; view.style.maxHeight = 'none';
   Z.rz = Z.z; clampPan(); applyZoomCss();
-  const key = JSON.stringify(P) + adjKey(S.adj) + (rtOn(S.rt, ph) ? rtViewKey(ph) : '') + ph.id + cw + 'x' + ch + '|' + sigVersion + '|' + S.photos.indexOf(ph);
+  const key = JSON.stringify(P) + adjKey(S.adj) + (rtOn(S.rt, ph) || blurOn(S.adj) ? rtViewKey(ph) : '') + ph.id + cw + 'x' + ch + '|' + sigVersion + '|' + S.photos.indexOf(ph);
   if (key !== baseKey || base.width !== cw || base.height !== ch) {
     base.width = cw; base.height = ch;
     const bg = ctx2d(base); bg.setTransform(cw / L.W, 0, 0, ch / L.H, 0, 0);
@@ -2557,16 +2687,24 @@ async function renderOut(ph, img) {
   if (jpeg) { g.fillStyle = P.bg; g.fillRect(0, 0, cv.width, cv.height); }
   // Filtres appliqués à la résolution de sortie (réduction préalable de qualité si besoin)
   let src = img, tmp = null;
-  const needRt = rtOn(S.rt, ph), needFx = !isNeutral(S.adj);
-  if (needRt || needFx) {
+  const needRt = rtOn(S.rt, ph), needBlur = blurOn(S.adj), needFx = !isNeutral(S.adj);
+  if (needRt || needBlur || needFx) {
     const k = cv.width / L.W, tw = Math.max(1, Math.round(ph.w * k)), th = Math.max(1, Math.round(ph.h * k));
     let base = tw < ph.w * 0.98 ? (tmp = scaled(img, Math.max(tw, th))) : img;
-    if (needRt) { // retouche visage / cheveux (détection faite à la volée pour les autres photos du lot)
+    if (needRt || (needBlur && S.adj.blur.mode === 'sub')) { // détection faite à la volée pour les autres photos du lot
       const det = ph.prev || (ph.__det = ph.__det || scaled(img, 2048));
       try { await ensureFace(ph, det); } catch (e) { }
-      const r1 = rtApply(ph, base, det);
-      if (r1 !== base) { if (tmp && tmp !== r1) freeCanvas(tmp); tmp = r1; base = r1; }
-      RT.release(); if (ph.__det && !ph.prev) { freeCanvas(ph.__det); ph.__det = null; }
+      if (needRt) {
+        const r1 = rtApply(ph, base, det);
+        if (r1 !== base) { if (tmp && tmp !== r1) freeCanvas(tmp); tmp = r1; base = r1; }
+        RT.release();
+      }
+      if (ph.__det && !ph.prev) { freeCanvas(ph.__det); ph.__det = null; }
+    }
+    if (needBlur) { // flou d'objectif en pleine définition
+      const r2 = lensApply(ph, base, null, 144);
+      if (r2 !== base) { if (tmp && tmp !== r2) freeCanvas(tmp); tmp = r2; base = r2; }
+      LENS.release();
     }
     src = needFx ? (FX.render(base, blurOf(ph, ph.thumb), tw, th, S.adj, 'gl') || base) : base;
     if (tmp && src !== tmp) { freeCanvas(tmp); tmp = null; }
@@ -2682,7 +2820,7 @@ function fitStandaloneViewport() {
 $('#btnExportTop').onclick = () => { if (!curPhoto()) { $('#filePhotos').click(); return; } exportPhotos(false); };
 
 // ===================== fxpanel.js (onglet Filtres) =====================
-const FX_SUBS = [['presets', 'Filtres'], ['light', 'Lumière'], ['color', 'Couleur'], ['curves', 'Courbes'], ['hsl', 'TSL'], ['grade', 'Balance'], ['detail', 'Détail'], ['effects', 'Effets'], ['masks', 'Masques']];
+const FX_SUBS = [['presets', 'Filtres'], ['blur', 'Flou'], ['light', 'Lumière'], ['color', 'Couleur'], ['curves', 'Courbes'], ['hsl', 'TSL'], ['grade', 'Balance'], ['detail', 'Détail'], ['effects', 'Effets'], ['masks', 'Masques']];
 const RAINBOW = 'linear-gradient(90deg,hsl(0,85%,55%),hsl(60,85%,55%),hsl(120,85%,50%),hsl(180,85%,50%),hsl(240,85%,60%),hsl(300,85%,58%),hsl(360,85%,55%))';
 const TEMP_TRK = 'linear-gradient(90deg,#3b7bdc,#cfd6dc 50%,#f0b23a)', TINT_TRK = 'linear-gradient(90deg,#3fae5a,#cfd6dc 50%,#d34fb2)';
 const BAND_HUE = [0, 30, 60, 120, 180, 225, 270, 315];
@@ -2737,6 +2875,7 @@ function renderFx() {
   const st = $('#fxSubtabs');
   st.innerHTML = FX_SUBS.map(([k, n]) => `<button data-sub="${k}" class="${k === S.fxSub ? 'on' : ''}">${n}</button>`).join('');
   st.querySelectorAll('button').forEach(b => b.onclick = () => { S.fxSub = b.dataset.sub; setPicking(false); renderFx(); invalidate(); });
+  document.body.classList.toggle('focusing', S.fxSub === 'blur' && !!S.adj.blur && S.adj.blur.mode !== 'sub');
   const on = st.querySelector('.on'); if (on && st.scrollWidth > st.clientWidth) { const r = on.getBoundingClientRect(), r0 = st.getBoundingClientRect(); st.scrollLeft = Math.max(0, st.scrollLeft + r.left - r0.left - (r0.width - r.width) / 2); }
   const box = $('#fxBody'); box.innerHTML = '';
   switch (S.fxSub) {
@@ -2746,6 +2885,7 @@ function renderFx() {
     case 'curves': fxCurvesUI(box); break;
     case 'color': fxColorUI(box); break;
     case 'masks': fxMasksUI(box); break;
+    case 'blur': fxBlurUI(box); break;
     default: {
       if (S.fxSub === 'detail') box.insertAdjacentHTML('beforeend', '<div class="sec-h" style="margin:2px 0 4px">Présence et détail</div>');
       fxSliders(box, FX_SLIDERS[S.fxSub]);
@@ -2796,7 +2936,7 @@ const fxFind = id => (id ? fxCatalog().find(x => x.id === id) : null) || null;
 function fxApply(it) {
   const prev = S.adj, A = it ? it.get() : normAdj({}), lookLoc = LOC_KEYS.some(k => +A[k]);
   if (!lookLoc && !prev.locFx) LOC_KEYS.forEach(k => { A[k] = prev[k]; });
-  A.locFx = lookLoc; A.fxId = it ? it.id : ''; A.amount = 100;
+  A.locFx = lookLoc; A.fxId = it ? it.id : ''; A.amount = 100; A.blur = normBlur(prev.blur);
   S.adj = A; commit(); fxChanged(); renderFx();
 }
 function saveFavs() { LS.set('encadreur.favfx', favFx); }
@@ -2863,7 +3003,7 @@ function fxInfoFill() {
 function saveMyFx() {
   if (isNeutral(S.adj) && !locOn(S.adj)) { toast('Réglez d’abord la photo (ou choisissez un filtre)'); return; }
   const name = (prompt('Nom du filtre :', `Mon filtre ${myFx.length + 1}`) || '').trim(); if (!name) return;
-  const base = fxFind(S.adj.fxId), f = { id: 'my-' + uid(), n: name.slice(0, 30), d: base && !base.mine ? `D’après « ${base.n} »` : '', a: cloneAdj(S.adj) }; f.a.fxId = f.id;
+  const base = fxFind(S.adj.fxId), f = { id: 'my-' + uid(), n: name.slice(0, 30), d: base && !base.mine ? `D’après « ${base.n} »` : '', a: cloneAdj(S.adj) }; f.a.fxId = f.id; f.a.blur = null; // le flou reste propre à chaque photo
   myFx.push(f); saveMine(); S.adj.fxId = f.id; S.fxGroup = 'mine'; fxQuery = ''; commit(); renderFx(); toast('Filtre enregistré');
 }
 function exportMyFx() {
@@ -3053,7 +3193,7 @@ function fxMasksUI(box) {
   else box.insertAdjacentHTML('beforeend', '<p class="note" style="margin:6px 0 2px">Peignez une zone (visage, vêtement, ciel…) puis réglez-la : éclaircir / assombrir (dodge & burn), saturation, température.</p>');
   const loc = (k, l, mn = -100, mx = 100, trk = '') => fxRange(box, l, () => S.adj[k], v => { S.adj[k] = v; S.adj.locFx = false; }, mn, mx, 1, /Temp$/.test(k) ? 'k' : '', 0, trk);
   if (S.maskSub === 'sub') { loc('lsExp', 'Exposition du sujet'); loc('lsTemp', 'Température du sujet', -100, 100, TEMP_TRK); }
-  else if (S.maskSub === 'bg') { loc('lbExp', 'Exposition du fond'); loc('lbSat', 'Saturation du fond'); loc('lbTemp', 'Température du fond', -100, 100, TEMP_TRK); loc('lbBlur', 'Flou d’arrière-plan (simulation)', 0, 100); }
+  else if (S.maskSub === 'bg') { loc('lbExp', 'Exposition du fond'); loc('lbSat', 'Saturation du fond'); loc('lbTemp', 'Température du fond', -100, 100, TEMP_TRK); }
   else { loc('lzExp', 'Exposition (assombrir ↔ éclaircir)'); loc('lzSat', 'Saturation'); loc('lzTemp', 'Température', -100, 100, TEMP_TRK); }
   fxToggle(box, 'Afficher le masque en couleur', () => S.showMask, v => { S.showMask = v; });
   const modes = zone ? [['', 'Désactivé'], ['add', 'Peindre'], ['erase', 'Gommer']] : [['', 'Désactivé'], ['add', 'Ajouter au sujet'], ['erase', 'Retirer du sujet']];
@@ -3062,18 +3202,87 @@ function fxMasksUI(box) {
   d.querySelectorAll('button').forEach(b => b.onclick = () => { S.maskTool = b.dataset.t; if (S.maskTool && !S.showMask) S.showMask = true; renderFx(); invalidate(); });
   box.appendChild(d);
   if (S.maskTool) fxRange(box, 'Taille du pinceau', () => S.maskBrush, v => { S.maskBrush = v; }, 5, 100, 1, '', 35);
-  const list = zone ? 'zoneEdits' : 'subEdits', bump = () => { ph[list + 'V'] = (ph[list + 'V'] || 0) + 1; ph.bok = null; invalidate(); renderFx(); };
+  const list = zone ? 'zoneEdits' : 'subEdits', bump = () => { ph[list + 'V'] = (ph[list + 'V'] || 0) + 1; invalidate(); renderFx(); };
   if (ph && (ph[list] || []).length) fxBtns(box, [['Annuler le dernier trait', () => { ph[list].pop(); bump(); }], [zone ? 'Effacer la zone' : 'Revenir à l’automatique', () => { ph[list] = []; bump(); }]]);
   if (S.maskTool) box.insertAdjacentHTML('beforeend', '<p class="note" style="margin-top:8px">Un doigt peint ; zoomez et déplacez-vous à deux doigts.</p>');
-  if (S.maskSub === 'bg') box.insertAdjacentHTML('beforeend', '<p class="note" style="margin-top:8px">Le flou d’arrière-plan est une simulation de faible profondeur de champ : vérifiez les contours (cheveux) en zoomant.</p>');
-  const keys = S.maskSub === 'sub' ? ['lsExp', 'lsTemp'] : S.maskSub === 'bg' ? ['lbExp', 'lbSat', 'lbTemp', 'lbBlur'] : ZONE_KEYS;
+  if (S.maskSub === 'bg') { box.insertAdjacentHTML('beforeend', '<p class="note" style="margin-top:8px">Pour flouter l’arrière-plan (bokeh, profondeur, déformations) : <button class="linkbtn" data-a="toblur">onglet Flou</button>. Il utilise ce même masque.</p>'); box.querySelector('[data-a=toblur]').onclick = () => { S.fxSub = 'blur'; renderFx(); invalidate(); }; }
+  const keys = S.maskSub === 'sub' ? ['lsExp', 'lsTemp'] : S.maskSub === 'bg' ? ['lbExp', 'lbSat', 'lbTemp'] : ZONE_KEYS;
   fxResetBtn(box, 'Réinitialiser ce masque', () => { keys.forEach(k => { S.adj[k] = 0; }); });
+}
+
+// ---------- Flou d'objectif : mise au point, profondeur, formes de bokeh, déformations ----------
+const BLUR_PRESETS = [
+  ['Portrait f/1.8', { amt: 45, mode: 'sub', depth: 5, shape: 'round', boost: 35, def: 'none', grain: 10 }],
+  ['Portrait f/1.2', { amt: 75, mode: 'sub', depth: 3, shape: 'round', boost: 50, def: 'cateye', defK: 45, grain: 12 }],
+  ['Vintage tourbillon', { amt: 65, mode: 'sub', depth: 5, shape: 'round', boost: 55, def: 'swirl', defK: 75, grain: 25 }],
+  ['Bulles', { amt: 60, mode: 'sub', depth: 5, shape: 'bubble', boost: 70, def: 'none', grain: 10 }],
+  ['Anamorphique', { amt: 55, mode: 'sub', depth: 5, shape: 'round', boost: 55, def: 'anamorph', defK: 70, grain: 15 }],
+  ['Cœurs', { amt: 55, mode: 'sub', depth: 5, shape: 'heart', boost: 85, def: 'none', grain: 0 }],
+  ['Miniature', { amt: 55, mode: 'band', depth: 30, zone: 22, shape: 'round', boost: 20, def: 'none', grain: 0 }],
+  ['Zoom', { amt: 55, mode: 'sub', depth: 5, shape: 'round', def: 'zoom', defK: 60, boost: 25, grain: 0 }],
+  ['Filé', { amt: 50, mode: 'sub', depth: 5, shape: 'round', def: 'motion', defK: 70, angle: 0, boost: 20, grain: 0 }],
+];
+const SHAPE_SVG = {
+  round: '<circle cx="12" cy="12" r="8.5" fill="currentColor"/>',
+  bubble: '<circle cx="12" cy="12" r="7.5" fill="currentColor" opacity=".28"/><circle cx="12" cy="12" r="7.5" fill="none" stroke="currentColor" stroke-width="2.4"/>',
+  penta: '<path d="M12 3.2 20.4 9.3 17.2 19.2H6.8L3.6 9.3Z" fill="currentColor"/>',
+  hexa: '<path d="M7.2 3.8h9.6L21.6 12l-4.8 8.2H7.2L2.4 12Z" fill="currentColor"/>',
+  heart: '<path d="M12 20.3s-7.8-4.7-7.8-10.2A4.4 4.4 0 0 1 12 7.4a4.4 4.4 0 0 1 7.8 2.7c0 5.5-7.8 10.2-7.8 10.2Z" fill="currentColor"/>',
+  star: '<path d="m12 2.8 2.6 6.1 6.6.6-5 4.4 1.5 6.5L12 17l-5.7 3.4 1.5-6.5-5-4.4 6.6-.6Z" fill="currentColor"/>',
+};
+const blurState = () => S.adj.blur || (S.adj.blur = normBlur());
+// Point / bande : la première mise au point se place sur le visage détecté (sinon au centre)
+function focusOnFace(ph, B) {
+  if (B.mode === 'sub' || B.fx !== 0.5 || B.fy !== 0.5 || !ph || !ph.face || !ph.face.faces || !ph.face.faces.length) return;
+  const F = faceFrame(ph.face.faces[0], 1, 1); B.fx = clamp(F.c[0], 0, 1); B.fy = clamp(F.c[1], 0, 1);
+}
+function fxBlurUI(box) {
+  const ph = curPhoto(), B = blurState(), line = B.def === 'zoom' || B.def === 'motion';
+  if (ph && B.mode === 'sub' && !ph.face && !ph.faceErr) startDetect(ph);
+  const set = (k, v) => { B[k] = v; }, rng = (k, l, mn = 0, mx = 100, step = 1, kind = '') => fxRange(box, l, () => B[k], v => set(k, v), mn, mx, step, kind, BLUR0[k]);
+  box.insertAdjacentHTML('beforeend', `<div class="sec-h" style="margin:2px 0 6px">Flou d’objectif <small class="dim">profondeur simulée</small></div>
+    <div class="chips wrap" id="blurPre">${BLUR_PRESETS.map(([n], i) => `<button class="chip" data-p="${i}">${n}</button>`).join('')}</div>`);
+  box.querySelectorAll('#blurPre [data-p]').forEach(b => b.onclick = () => {
+    const pr = BLUR_PRESETS[+b.dataset.p][1]; S.adj.blur = normBlur({ ...BLUR0, fx: B.fx, fy: B.fy, ...pr }); focusOnFace(ph, S.adj.blur); commit(); fxChanged(); renderFx();
+    toast(`Flou « ${BLUR_PRESETS[+b.dataset.p][0]} »`);
+  });
+  // mise au point
+  const seg = document.createElement('div'); seg.className = 'ctl';
+  seg.innerHTML = `<div class="ctl-h"><label>Mise au point</label></div><div class="seg2">${[['sub', 'Sujet (auto)'], ['point', 'Point'], ['band', 'Bande']].map(([k, n]) => `<button data-m="${k}" class="${B.mode === k ? 'on' : ''}">${n}</button>`).join('')}</div>`;
+  seg.querySelectorAll('button').forEach(b => b.onclick = () => { B.mode = b.dataset.m; focusOnFace(ph, B); commit(); fxChanged(); renderFx(); });
+  box.appendChild(seg);
+  if (B.mode === 'sub') {
+    const empty = ph && ph.dep && ph.dep.empty && ph.depKey && ph.depKey.startsWith('sub|');
+    box.insertAdjacentHTML('beforeend', empty ? '<div class="callout">Aucune personne détectée sur cette photo : choisissez <b>Point</b> ou <b>Bande</b> pour placer la zone nette.</div>' : maskStatusHtml(ph).replace('Sujet détecté automatiquement — corrigez le masque au pinceau si besoin.', 'Sujet net, fond flou. Contours à corriger dans Masques (pinceau) si besoin.'));
+    const rb = box.querySelector('[data-a=retry]'); if (rb) rb.onclick = () => startDetect(ph, true);
+  } else box.insertAdjacentHTML('beforeend', `<p class="note" style="margin:4px 0 2px">Touchez ou faites glisser sur la photo pour placer la ${B.mode === 'band' ? 'bande' : 'zone'} nette${B.mode === 'band' ? ' (effet miniature / tilt-shift)' : ''}.</p>`);
+  rng('amt', 'Quantité de flou');
+  rng('depth', 'Profondeur <small class="dim">faible : fond uniforme · élevée : flou progressif</small>');
+  if (B.mode !== 'sub') rng('zone', B.mode === 'band' ? 'Hauteur de la bande nette' : 'Taille de la zone nette');
+  // formes de bokeh
+  const sh = document.createElement('div'); sh.className = 'ctl';
+  sh.innerHTML = `<div class="ctl-h"><label>Forme du bokeh${line ? ' <small class="dim">sans effet avec Zoom / Mouvement</small>' : ''}</label></div>
+    <div class="shapes${line ? ' dimmed' : ''}">${BLUR_SHAPES.map(([k, n]) => `<button data-s="${k}" class="shape ${B.shape === k ? 'on' : ''}"><svg viewBox="0 0 24 24">${SHAPE_SVG[k]}</svg><span>${n}</span></button>`).join('')}</div>`;
+  sh.querySelectorAll('[data-s]').forEach(b => b.onclick = () => { B.shape = b.dataset.s; if (line) B.def = 'none'; commit(); fxChanged(); renderFx(); });
+  box.appendChild(sh);
+  rng('boost', 'Éclat du bokeh <small class="dim">hautes lumières</small>');
+  // déformations
+  const df = document.createElement('div'); df.className = 'ctl';
+  df.innerHTML = `<div class="ctl-h"><label>Déformation du flou</label></div><div class="chips wrap">${BLUR_DEFS.map(([k, n]) => `<button class="chip ${B.def === k ? 'on' : ''}" data-d="${k}">${n}</button>`).join('')}</div>`;
+  df.querySelectorAll('[data-d]').forEach(b => b.onclick = () => { B.def = b.dataset.d; commit(); fxChanged(); renderFx(); });
+  box.appendChild(df);
+  if (B.def !== 'none') rng('defK', 'Intensité de la déformation');
+  if (B.def === 'motion') rng('angle', 'Direction du mouvement', -90, 90, 1, 'deg');
+  rng('grain', 'Grain dans le flou <small class="dim">rendu plus naturel</small>');
+  fxToggle(box, 'Afficher la profondeur <small class="dim">bleu = flou</small>', () => S.showDepth, v => { S.showDepth = v; });
+  box.insertAdjacentHTML('beforeend', `<p class="note" style="margin-top:8px">${{ none: 'Rond, bulle, lamelles, cœur ou étoile : la forme se voit surtout sur les points lumineux du fond.', cateye: 'Œil de chat : les bokehs deviennent des amandes vers les bords, comme les grandes ouvertures.', swirl: 'Tourbillon : flou qui tourne autour du centre (objectifs anciens type Helios).', anamorph: 'Anamorphique : bokehs ovales verticaux, rendu cinéma.', zoom: 'Zoom : traînées qui partent du centre, sujet net.', motion: 'Mouvement : filé directionnel derrière un sujet net.' }[B.def]} Le flou est simulé (pas de vraie carte de profondeur) : vérifiez les contours en zoomant.</p>`);
+  fxResetBtn(box, 'Retirer le flou', () => { S.adj.blur = normBlur({ fx: B.fx, fy: B.fy }); });
 }
 
 // ===================== rtpanel.js (onglet Retouche : Visage / Cheveux) =====================
 const RT_SUBS = {
   face: [['auto', 'Auto'], ['skin', 'Peau'], ['eyes', 'Yeux'], ['mouth', 'Bouche'], ['nose', 'Nez'], ['shape', 'Forme']],
-  hair: [['hsel', 'Sélection'], ['hcolor', 'Couleur'], ['hombre', 'Dégradé'], ['hsmooth', 'Lissage'], ['wigs', 'Perruques']],
+  hair: [['hsel', 'Sélection'], ['hcolor', 'Couleur'], ['hombre', 'Dégradé'], ['hsmooth', 'Lissage']],
 };
 const RT_SL = {
   skin: [['smooth', 'Lissage de la peau', 0, 100], ['skinTex', 'Préserver la texture (pores, grain)', 0, 100, 40], ['smoothR', 'Douceur du lissage', 0, 100, 50], ['tone', 'Uniformiser le teint', 0, 100], ['bright', 'Éclat', 0, 100], ['skinT', 'Teinte de peau (froide ↔ chaude)'], ['matte', 'Anti-brillance', 0, 100]],
@@ -3090,7 +3299,6 @@ const PAL = {
   lipC: [['#b3264d', 'Framboise'], ['#c62828', 'Rouge'], ['#e57373', 'Corail'], ['#d4818f', 'Rose'], ['#b9786a', 'Nude'], ['#7b1f3a', 'Bordeaux'], ['#6a2c5a', 'Prune']],
   hairC: [['#1b1512', 'Noir'], ['#3b2416', 'Brun'], ['#6b4226', 'Châtain'], ['#7a3b1e', 'Auburn'], ['#a5522a', 'Cuivré'], ['#c8964f', 'Blond miel'], ['#e6d3a8', 'Platine'], ['#b5372b', 'Roux'], ['#6e1f3d', 'Bordeaux'], ['#d77ba1', 'Rose'], ['#6c4bb6', 'Violet'], ['#2f5fb3', 'Bleu']],
   ombreC: [['#e6d3a8', 'Platine'], ['#c8964f', 'Miel'], ['#a5522a', 'Cuivré'], ['#d77ba1', 'Rose'], ['#9b7fe0', 'Lilas'], ['#6fb0e8', 'Bleu glacier'], ['#b5372b', 'Roux']],
-  wigC: [['#1b1512', 'Noir'], ['#3b2416', 'Brun'], ['#6b4226', 'Châtain'], ['#a5522a', 'Cuivré'], ['#c8964f', 'Blond'], ['#e6d3a8', 'Platine'], ['#b5372b', 'Roux'], ['#d77ba1', 'Rose'], ['#6c4bb6', 'Violet'], ['#9aa3ad', 'Argent']],
 };
 // Retouches en un geste : jamais de modification de la forme du visage (préservation de l'identité)
 const RT_AUTO = [
@@ -3101,26 +3309,39 @@ const RT_AUTO = [
   ['Doux', 'Peau veloutée', { smooth: 68, smoothR: 70, skinTex: 25, tone: 50, bright: 20, dark: 30, matte: 25 }],
 ];
 const RT_FACE_KEYS = Object.keys(RT0).filter(k => !/^(hair|ombre|shine|wig|off|auto)/.test(k));
-const RT_OFF = [['skin', 'Peau'], ['eyes', 'Yeux'], ['teeth', 'Dents'], ['lips', 'Lèvres'], ['shape', 'Forme'], ['hair', 'Cheveux'], ['wig', 'Perruque']];
+const RT_OFF = [['skin', 'Peau'], ['eyes', 'Yeux'], ['teeth', 'Dents'], ['lips', 'Lèvres'], ['shape', 'Forme'], ['hair', 'Cheveux']];
 
 // ----- détection à la demande -----
-function detectUI() { if (S.tab === 'rt') renderRt(); else if (S.tab === 'fx' && S.fxSub === 'masks') renderFx(); }
+function detectUI() { if (S.tab === 'rt') renderRt(); else if (S.tab === 'fx' && /^(masks|blur)$/.test(S.fxSub)) renderFx(); }
 function startDetect(ph, force) {
   if (!ph || ph.faceBusy || (ph.face && !force)) return;
   ph.faceBusy = true; ph.faceErr = ''; detectUI();
   ensureFace(ph).then(() => { ph.faceBusy = false; ph.subM = ph.bok = ph.maskOv = null; baseKey = ''; invalidate(); detectUI(); })
     .catch(e => { ph.faceBusy = false; ph.faceErr = e && e.message === 'file' ? 'file' : 'load'; detectUI(); });
 }
+// Image de base de l'aperçu : retouche (visage, cheveux, masques) puis flou d'objectif, chacun mis en cache
 function procBase(ph) {
-  if (!rtOn(S.rt, ph)) return ph.prev;
-  if (!ph.face) startDetect(ph);
-  const key = rtKeyOf(ph);
-  if (ph.rtKey === key && ph.rtCv) return ph.rtCv;
-  const out = rtApply(ph, ph.prev, ph.prev, ph.rtCv);
-  if (out !== ph.prev) { out.__k = uid(); ph.rtCv = out; } else ph.rtCv = null;
-  ph.rtKey = key; return out;
+  const rtNeed = rtOn(S.rt, ph), bl = blurOn(S.adj);
+  if (!rtNeed && !bl) return ph.prev;
+  if (!ph.face && (rtNeed || S.adj.blur.mode === 'sub')) startDetect(ph);
+  let base = ph.prev;
+  if (rtNeed) {
+    const key = rtKeyOf(ph);
+    if (!(ph.rtKey === key && ph.rtCv)) {
+      const out = rtApply(ph, ph.prev, ph.prev, ph.rtCv);
+      if (out !== ph.prev) { out.__k = uid(); ph.rtCv = out; } else ph.rtCv = null;
+      ph.rtKey = key;
+    }
+    base = ph.rtCv || ph.prev;
+  }
+  if (!bl) return base;
+  const lk = blurKey(ph) + '|' + (base.__k || 'p');
+  if (ph.lensKey === lk && ph.lensCv) return ph.lensCv;
+  const out = lensApply(ph, base, ph.lensCv, 96);
+  if (out === base) return base;
+  out.__k = uid(); ph.lensCv = out; ph.lensKey = lk; return out;
 }
-const rtViewKey = ph => rtKeyOf(ph);
+const rtViewKey = ph => rtKeyOf(ph) + '|' + (blurOn(S.adj) ? blurKey(ph) : '');
 
 // ----- interface -----
 function rtStatusHtml(ph) {
@@ -3200,18 +3421,6 @@ function renderRt() {
       if (S.rt.ombre) { sw('Racines', 'hairC'); sw('Pointes', 'ombreC'); sl([['ombreP', 'Position du dégradé', 0, 100, 55], ['ombreS', 'Douceur de la transition', 0, 100, 30], ['hairA', 'Intensité', 0, 100], ['hairL', 'Éclaircir', 0, 100]]); }
       break;
     case 'hsmooth': offT('hair', 'Retouche des cheveux'); sl(RT_SL.hsmooth); break;
-    case 'wigs': {
-      const tiles = document.createElement('div'); tiles.className = 'hscroll'; box.appendChild(tiles);
-      [['', 'Aucune']].concat(WIGS).forEach(([id, n]) => {
-        const b = document.createElement('button'); b.className = 'tile' + ((S.rt.wig || '') === id ? ' on' : '');
-        const th = document.createElement('div'); th.className = 'th'; th.appendChild(wigThumb(ph, id)); b.appendChild(th);
-        b.insertAdjacentHTML('beforeend', `<span>${n}</span>`);
-        b.onclick = () => { S.rt.wig = id; commit(); invalidate(); renderRt(); }; tiles.appendChild(b);
-      });
-      if (S.rt.wig) { offT('wig', 'Afficher la perruque'); sw('Couleur', 'wigC'); sl([['wigHi', 'Mèches claires', 0, 100, 30], ['wigSize', 'Taille', 70, 140, 100], ['wigY', 'Hauteur'], ['wigX', 'Décalage horizontal']]); }
-      box.insertAdjacentHTML('beforeend', '<p class="note">Perruques dessinées et placées automatiquement sur la tête (style illustration). Un rendu photoréaliste façon FaceApp demande une IA générative en ligne, impossible hors connexion.</p>');
-      break;
-    }
   }
   if (/^(skin|eyes|mouth|nose|shape)$/.test(S.rtSub) && RT_SL[S.rtSub]) fxResetBtn(box, 'Réinitialiser', () => RT_SL[S.rtSub].concat(S.rtSub === 'eyes' ? RT_SL.eyesShape : []).forEach(([k]) => { S.rt[k] = RT0[k]; }));
   if (/^(hcolor|hsmooth)$/.test(S.rtSub)) fxResetBtn(box, 'Réinitialiser', () => RT_SL[S.rtSub].forEach(([k]) => { S.rt[k] = RT0[k]; }));
@@ -3224,19 +3433,9 @@ function applyAuto(n) {
   Object.entries(a[2]).forEach(([k, v]) => { S.rt[k] = typeof v === 'number' && !/^(smoothR|skinTex)$/.test(k) ? Math.round(clamp(v * amt, -100, 100)) : v; });
   S.rt.auto = n;
 }
-function wigThumb(ph, id) {
-  const src = ph ? ph.thumb : demoSrc(), c = mkCanvas(src.width, src.height), g = c.getContext('2d'); g.drawImage(src, 0, 0);
-  if (ph && ph.face && ph.face.faces.length) { // vignette recadrée sur la tête
-    const f = ph.face.faces[0]; if (id) drawWig(g, f, { ...S.rt, wig: id }, c.width, c.height);
-    const F = faceFrame(f, c.width, c.height), side = Math.min(Math.max(c.width, c.height), F.W * (id === 'long' ? 3.4 : 2.7)), cx = F.c[0], cy = F.c[1] - F.H * (id === 'long' ? 0.05 : 0.25);
-    const t = mkCanvas(140, 140); t.getContext('2d').drawImage(c, cx - side / 2, cy - side / 2, side, side, 0, 0, 140, 140); freeCanvas(c); return t;
-  }
-  else if (id) { g.fillStyle = 'rgba(0,0,0,.45)'; g.fillRect(0, 0, c.width, c.height); g.fillStyle = '#fff'; g.font = `600 ${c.width * 0.12}px ${FONTS.sans}`; g.textAlign = 'center'; g.fillText(WIGS.find(w => w[0] === id)[1], c.width / 2, c.height / 2); }
-  return c;
-}
-
 // ----- outils sur l'aperçu : correcteur, pinceaux (cheveux, masque du sujet, zone), pipette -----
-let rtStroke = null;
+let rtStroke = null, focusDrag = false;
+function setFocus(q) { const B = S.adj.blur; B.fx = clamp(q[0], 0, 1); B.fy = clamp(q[1], 0, 1); invalidate(); }
 function rtToPhoto(e) {
   if (!VL) return null; const u = toUnits(e), p = VL.photo;
   return [(u.x - p.x) / p.w, (u.y - p.y) / p.h];
@@ -3246,6 +3445,7 @@ function activeTool() {
   if (S.tab === 'rt' && S.rtTool) return S.rtTool === 'heal' ? 'heal' : 'hair';
   if (S.tab === 'fx' && S.fxTool === 'wb') return 'wb';
   if (S.tab === 'fx' && S.fxSub === 'masks' && S.maskTool) return S.maskSub === 'zone' ? 'zone' : 'sub';
+  if (S.tab === 'fx' && S.fxSub === 'blur' && S.adj.blur && S.adj.blur.mode !== 'sub') return 'focus';
   return '';
 }
 function rtPointerDown(e) {
@@ -3253,17 +3453,20 @@ function rtPointerDown(e) {
   const q = rtToPhoto(e); if (!q || q[0] < 0 || q[1] < 0 || q[0] > 1 || q[1] > 1) return true;
   const ph = curPhoto(), md = Math.max(ph.w, ph.h), sc = Math.min(ph.w, ph.h) / md;
   if (t === 'wb') { pickWhiteBalance(ph, q); return true; }
+  if (t === 'focus') { focusDrag = true; setFocus(q); return true; }
   if (t === 'heal') { (ph.spots = ph.spots || []).push({ x: q[0], y: q[1], r: (0.003 + S.rtSpot / 100 * 0.022) * sc }); invalidate(); return true; }
   const size = t === 'hair' ? S.rtBrush : S.maskBrush, mode = t === 'hair' ? S.rtTool : S.maskTool;
   rtStroke = { t, m: mode, r: (0.006 + size / 100 * 0.06) * sc, pts: [q] }; invalidate(); return true;
 }
-function rtCancelStroke() { rtStroke = null; invalidate(); }
+function rtCancelStroke() { rtStroke = null; focusDrag = false; invalidate(); }
 function rtPointerMove(e) {
+  if (focusDrag) { const q = rtToPhoto(e); if (q) setFocus(q); return true; }
   if (!rtStroke) return false; const q = rtToPhoto(e); if (!q) return true;
   const l = rtStroke.pts[rtStroke.pts.length - 1]; if (Math.hypot(q[0] - l[0], q[1] - l[1]) > rtStroke.r * 0.3) { rtStroke.pts.push(q); invalidate(); }
   return true;
 }
 function rtPointerUp() {
+  if (focusDrag) { focusDrag = false; commit(); return true; }
   if (!rtStroke) return false; const ph = curPhoto(), st = rtStroke; rtStroke = null;
   if (ph) {
     const { t, ...e } = st, list = t === 'hair' ? 'hairEdits' : t === 'sub' ? 'subEdits' : 'zoneEdits', ver = list + 'V';
@@ -3298,7 +3501,8 @@ function maskOverlay(ph) {
 // Dessin des sélections et du trait en cours sur l'aperçu
 function rtOverlay(g, L, s) {
   const ph = curPhoto(); if (!ph) return;
-  const p = L.photo, onRt = S.tab === 'rt', onMask = S.tab === 'fx' && S.fxSub === 'masks';
+  const p = L.photo, onRt = S.tab === 'rt', onMask = S.tab === 'fx' && S.fxSub === 'masks', onBlur = S.tab === 'fx' && S.fxSub === 'blur';
+  if (onBlur) { blurOverlay(g, ph, p, s); return; }
   if (!onRt && !onMask) return;
   if (onRt && S.rtShowHair && ph.rtm) { const ov = ph.hairOv || (ph.hairOv = hairOverlay(ph.rtm)), R = ph.rtm.rect; g.drawImage(ov, (p.x + R[0] * p.w) * s, (p.y + R[1] * p.h) * s, R[2] * p.w * s, R[3] * p.h * s); }
   if (onMask && S.showMask) { const ov = maskOverlay(ph); if (ov) g.drawImage(ov, p.x * s, p.y * s, p.w * s, p.h * s); }
@@ -3309,6 +3513,26 @@ function rtOverlay(g, L, s) {
     g.beginPath(); rtStroke.pts.forEach((q, i) => { const x = (p.x + q[0] * p.w) * s, y = (p.y + q[1] * p.h) * s; i ? g.lineTo(x, y) : g.moveTo(x, y); }); if (rtStroke.pts.length === 1) g.lineTo((p.x + rtStroke.pts[0][0] * p.w) * s + 0.1, (p.y + rtStroke.pts[0][1] * p.h) * s); g.stroke(); g.restore();
   }
   if (onRt && S.rtTool === 'heal' && ph.spots && ph.spots.length) { g.save(); g.strokeStyle = 'rgba(255,255,255,.7)'; g.lineWidth = 1.5; const md = Math.max(p.w, p.h); ph.spots.forEach(q => { g.beginPath(); g.arc((p.x + q.x * p.w) * s, (p.y + q.y * p.h) * s, q.r * md * s, 0, 7); g.stroke(); }); g.restore(); }
+}
+
+// Flou : carte de profondeur et repère de la zone nette (point ou bande)
+function blurOverlay(g, ph, p, s) {
+  const B = S.adj.blur; if (!B) return;
+  if (S.showDepth) { const ov = depthOverlay(ph); if (ov) g.drawImage(ov, p.x * s, p.y * s, p.w * s, p.h * s); }
+  if (B.mode === 'sub') return;
+  const M = Math.max(p.w, p.h) * s, Z = (0.03 + 0.42 * B.zone / 100) * M, R = (0.006 + 0.5 * Math.pow(B.depth / 100, 1.5)) * M;
+  const cx = (p.x + B.fx * p.w) * s, cy = (p.y + B.fy * p.h) * s, k = Math.max(1, g.canvas.width / 1200);
+  g.save(); g.beginPath(); g.rect(p.x * s, p.y * s, p.w * s, p.h * s); g.clip();
+  g.lineWidth = 1.6 * k; g.strokeStyle = 'rgba(255,255,255,.9)'; g.shadowColor = 'rgba(0,0,0,.6)'; g.shadowBlur = 4 * k;
+  if (B.mode === 'point') {
+    g.beginPath(); g.arc(cx, cy, Z, 0, 7); g.stroke(); g.setLineDash([6 * k, 6 * k]); g.beginPath(); g.arc(cx, cy, Z + R, 0, 7); g.stroke();
+  } else {
+    const x0 = p.x * s, x1 = (p.x + p.w) * s;
+    [-1, 1].forEach(d => { g.setLineDash([]); g.beginPath(); g.moveTo(x0, cy + d * Z / 2); g.lineTo(x1, cy + d * Z / 2); g.stroke();
+      g.setLineDash([6 * k, 6 * k]); g.beginPath(); g.moveTo(x0, cy + d * (Z / 2 + R)); g.lineTo(x1, cy + d * (Z / 2 + R)); g.stroke(); });
+  }
+  g.setLineDash([]); g.fillStyle = '#fff'; g.beginPath(); g.arc(cx, cy, 4 * k, 0, 7); g.fill();
+  g.restore();
 }
 
 // ===================== panels.js (interface des onglets) =====================
@@ -3389,6 +3613,7 @@ function setTab(t) {
   $$('#nav button').forEach(b => b.classList.toggle('on', b.dataset.tab === t));
   $$('.pane').forEach(p => p.classList.toggle('on', p.id === 'pane-' + t));
   $('.panel').classList.toggle('compact', t === 'frames');
+  document.body.classList.toggle('focusing', t === 'fx' && S.fxSub === 'blur' && !!S.adj.blur && S.adj.blur.mode !== 'sub');
   if (t === 'rt') renderRt(); if (t === 'fx') renderFx(); if (t === 'frames') renderPresets(); if (t === 'adjust') renderAdjust(); if (t === 'sign') renderSign(); if (t === 'export') renderExport();
   invalidate();
 }
