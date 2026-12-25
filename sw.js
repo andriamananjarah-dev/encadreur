@@ -1,5 +1,5 @@
 // Encadreur — service worker (hors ligne). Changez CACHE à chaque mise à jour du site.
-const CACHE = 'encadreur-v1.5.0';
+const CACHE = 'encadreur-v1.6.0';
 const MPC = 'encadreur-mp-1'; // modèles de détection (≈ 16 Mo) : gardés d'une version à l'autre
 const IAC = 'encadreur-ia-1'; // IA (≈ 72 Mo) : téléchargée et vérifiée par l'app elle-même, gardée aussi
 const CORE = ['./', './index.html'];

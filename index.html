@@ -172,8 +172,14 @@ select{-webkit-appearance:none;appearance:none;background-image:linear-gradient(
 .sheet .acts{display:grid;gap:8px;margin-top:14px}
 .busy{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.55);display:none;align-items:center;justify-content:center}
 .busy.open{display:flex}
-.busy div{background:var(--panel);border:1px solid var(--line);padding:14px 18px;border-radius:14px;display:flex;align-items:center;gap:12px;font-size:14px}
-.busy i{width:18px;height:18px;border-radius:50%;border:2.5px solid #444;border-top-color:var(--acc);animation:spin .8s linear infinite}
+.busy .bx{background:var(--panel);border:1px solid var(--line);padding:14px 18px;border-radius:14px;font-size:14px;max-width:min(88vw,380px)}
+.busy .bl{display:flex;align-items:center;gap:12px}
+.busy .bbar{height:6px;border-radius:6px;background:#2a2a30;overflow:hidden;margin-top:12px}
+.busy .bbar b{display:block;height:100%;width:0;background:var(--acc);border-radius:6px;transition:width .25s}
+.busy .bact{display:flex;gap:8px;margin-top:12px}
+.busy .bact:empty{display:none}
+.busy .bact .btn{height:34px;font-size:13px;margin:0;flex:1;white-space:nowrap}
+.busy i{flex:none;width:18px;height:18px;border-radius:50%;border:2.5px solid #444;border-top-color:var(--acc);animation:spin .8s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
 .toast{position:fixed;left:50%;top:calc(var(--safe-t) + 62px);transform:translate(-50%,-20px);opacity:0;z-index:70;background:#f3f1ed;color:#111;
   padding:9px 14px;border-radius:12px;font-size:13.5px;font-weight:550;transition:.2s;pointer-events:none;max-width:90vw;text-align:center;box-shadow:0 8px 30px rgba(0,0,0,.4)}
@@ -325,6 +331,50 @@ body.focusing #view{cursor:crosshair}
 @media (hover:hover){.hrow:hover{background:#1d1d21}.hrow.cur:hover{background:var(--panel2)}}
 @media (max-width:430px){.top{gap:2px}.top .ib{width:38px}}
 @media (max-width:379px){.top .ib{width:35px}.top .btn{padding:0 10px}}
+
+/* export : tailles, feuille, agrandissement */
+#expCtrls .sub{margin-top:8px}
+.papers{margin-top:10px!important}
+.qd{display:inline-block;width:8px;height:8px;border-radius:50%;background:#6a6a70;flex:none}
+.qd.g{background:#46d17e}.qd.o{background:#f2a93b}.qd.r{background:#ef5b4f}
+.papers .chip{padding:0 11px}
+.papers .qd{margin-right:7px;vertical-align:0}
+.papers .chip.on .qd{box-shadow:0 0 0 2px rgba(0,0,0,.14)}
+.cust{display:flex;align-items:center;gap:8px;margin:8px 0 2px;font-size:13px;color:#dcd9d3;flex-wrap:wrap}
+.cust input{width:74px;height:34px;border-radius:9px;border:1px solid var(--line);background:var(--panel2);color:var(--txt);padding:0 9px;font-size:16px;margin:0 2px}
+.sheetrow{display:flex;gap:14px;align-items:center;margin-top:12px;background:#121215;border:1px solid var(--line);border-radius:13px;padding:12px}
+.sheetbox{width:100px;height:100px;display:flex;align-items:center;justify-content:center;flex:none}
+.sheetbox canvas{box-shadow:0 3px 14px rgba(0,0,0,.55);border-radius:1px}
+.sheetinf{display:flex;flex-direction:column;gap:5px;font-size:13px;min-width:0}
+.sheetinf b{font-size:14px;color:var(--txt);font-weight:640}
+.sheetinf .q{display:flex;align-items:center;gap:7px;font-weight:600}
+.sheetinf .q.g{color:#8fe6b1}.sheetinf .q.o{color:#f5c67c}.sheetinf .q.r{color:#f59a91}
+.sheetinf .dim{color:var(--mut);font-size:12.5px}
+.ia-card.up{margin:10px 0 4px}
+.ia-card.up .switch span{display:flex;flex-direction:column;gap:2px}
+.ia-card.up .switch small,.ia-card.up>.dim{color:var(--mut);font-size:12px}
+.ia-card.up>.dim{display:block;margin-top:6px}
+.ia-card.up .hint{font-size:11.5px;color:var(--dim);margin-top:5px}
+.ia-card.up .hintin{color:var(--dim);font-size:11.5px;margin-left:4px}
+.ia-card.up .row-btns{margin-top:10px}
+.lp{display:flex;gap:8px;margin-top:10px;touch-action:none;cursor:grab}
+.lp[hidden]{display:none}
+.lp>div{position:relative;flex:1;border-radius:9px;overflow:hidden;background:#000;aspect-ratio:1}
+.lp canvas{display:block;width:100%!important;height:100%!important}
+.lp span{position:absolute;left:7px;top:7px;font-size:11px;font-weight:640;background:rgba(0,0,0,.6);color:#fff;border-radius:6px;padding:2px 7px}
+.lp em{position:absolute;right:7px;bottom:7px;font-style:normal;font-size:11px;background:rgba(0,0,0,.6);color:#fff;border-radius:6px;padding:2px 7px}
+.lp em:empty{display:none}
+.upok{margin:8px 0 0;font-size:13px;color:#8fe6b1}
+
+/* reprise automatique */
+.ses{margin:16px 0 4px;padding:12px;border:1px solid var(--line);border-radius:13px;background:#121215}
+.ses .switch span{display:flex;flex-direction:column;gap:3px}
+.ses small{color:var(--mut);font-size:12px;line-height:1.4}
+.ses .btn{margin:11px 0 0;width:100%;height:36px}
+.btn.warn{background:#4a1d1a;color:#ffc9c3}
+.ses-ask{margin:16px auto 0;max-width:330px;padding:13px 15px;border:1px solid var(--line);border-radius:14px;background:var(--panel);display:flex;flex-direction:column;gap:5px;font-size:13px;color:var(--mut)}
+.ses-ask b{color:var(--txt);font-size:14px}
+.ses-ask .row-btns{margin-top:8px;justify-content:center}
 </style>
 </head>
 <body>
@@ -404,7 +454,7 @@ body.focusing #view{cursor:crosshair}
 <input type="file" id="filePhotos" class="vh" accept="image/*" multiple>
 <input type="file" id="fileSig" class="vh" accept="image/*">
 <div class="modal" id="modal" role="dialog" aria-modal="true"><div class="sheet" id="sheet"></div></div>
-<div class="busy" id="busy"><div><i></i><span id="busyTxt">Traitement…</span></div></div>
+<div class="busy" id="busy"><div class="bx"><div class="bl"><i></i><span id="busyTxt">Traitement…</span></div><div class="bbar" id="busyBar" hidden><b></b></div><div class="bact" id="busyAct"></div></div></div>
 <div class="toast" id="toast" role="status"></div>
 <script>
 (() => {
@@ -2507,11 +2557,11 @@ function lensApply(ph, src, out, n, guide) {
 }
 
 // ===================== app.js (état, aperçu, interactions, export) =====================
-const APP_VERSION = '1.5.0';
+const APP_VERSION = '1.6.0';
 const KEEP_KEYS = ['t1', 't2', 't3', 't4', 'logo', 'logoTint', 'filmText'];
 const S = {
   photos: [], cur: -1, frame: { ...DEF, ...PRESETS.find(p => p.id === 'g-noir').p }, layers: [], sel: null,
-  exp: { fmt: 'jpeg', q: 92, size: 'orig', name: '{nom}_cadre' }, presetId: 'g-noir', group: 'gallery', tab: 'frames', sub: null, styles: [],
+  exp: { fmt: 'jpeg', q: 92, size: 'orig', name: '{nom}_cadre', web: '2048', fac: 'x2', paper: 'a4', pw: 30, ph: 40, dpi: 300, fit: 'auto', ai: null, mix: 50 }, presetId: 'g-noir', group: 'gallery', tab: 'frames', sub: null, styles: [],
   adj: normAdj({}), fxSub: 'presets', fxGroup: 'portrait', hslBand: 0, gradeZone: 'sh',
   rt: normRt({}), rtMode: 'face', rtSub: 'auto', rtTool: '', rtShowHair: false, rtSpot: 30, rtBrush: 35,
   fxTool: '', maskSub: 'sub', maskTool: '', maskBrush: 35, showMask: false, showDepth: false, split: false, splitX: 0.5,
@@ -2527,7 +2577,11 @@ const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;'
 
 let _toastT;
 function toast(msg) { const t = $('#toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(_toastT); _toastT = setTimeout(() => t.classList.remove('show'), 2800); }
-function busy(msg) { if (msg) { $('#busyTxt').textContent = msg; $('#busy').classList.add('open'); } else $('#busy').classList.remove('open'); }
+function busy(msg, p, acts) { // p : avancement 0..1 ; acts : [[texte, fonction], …]
+  const b = $('#busy'); if (!msg) { b.classList.remove('open'); $('#busyAct').innerHTML = ''; return; } $('#busyTxt').textContent = msg; b.classList.add('open');
+  const bar = $('#busyBar'), a = $('#busyAct'), k = (acts || []).map(x => x[0]).join('|'); bar.hidden = p == null; if (p != null) bar.firstElementChild.style.width = Math.round(100 * p) + '%';
+  if (a.dataset.k !== k || !a.children.length) { a.dataset.k = k; a.innerHTML = ''; (acts || []).forEach(([t, fn]) => { const x = document.createElement('button'); x.className = 'btn sec'; x.textContent = t; x.onclick = fn; a.appendChild(x); }); }
+}
 
 // ---------- photos ----------
 function scaled(src, maxSide) {
@@ -2544,7 +2598,7 @@ async function openFull(ph) {
 }
 async function addFiles(files) {
   const list = [...files].filter(f => /^image\//.test(f.type) || /\.(jpe?g|png|webp|heic|heif|avif|gif|bmp|tiff?)$/i.test(f.name || ''));
-  if (!list.length) return;
+  if (!list.length) return; busy('Chargement…'); await SES.ready; // la reprise du travail précédent passe avant
   let first = null;
   for (let i = 0; i < list.length; i++) {
     const f = list[i]; busy(list.length > 1 ? `Chargement ${i + 1} / ${list.length}…` : 'Chargement…');
@@ -2559,6 +2613,7 @@ async function addFiles(files) {
   }
   busy();
   if (first) { const old = curPhoto(); if (old && old !== first) releaseFull(old); S.cur = S.photos.indexOf(first); Z.z = 1; Z.px = Z.py = 0; photoChanged(); }
+  sesSoon(60);
 }
 function releaseFull(ph) {
   if (!ph) return;
@@ -2579,7 +2634,7 @@ async function selectPhoto(i) {
     try { const { im, url } = await openFull(ph); ph.img = im; ph.url = url; ph.prev = scaled(im, 2048); } catch (e) { toast('Erreur de lecture de la photo'); }
     busy();
   }
-  photoChanged();
+  photoChanged(); sesSoon(1500);
 }
 function removePhoto(i) {
   const ph = S.photos[i]; if (!ph) return;
@@ -2613,7 +2668,7 @@ function invalidate() { if (!raf) raf = requestAnimationFrame(renderView); }
 function renderView() {
   raf = 0;
   const ph = curPhoto(); if (!ph || !ph.prev) { VL = null; return; }
-  const P = S.frame, L = layoutFor(ph.w, ph.h, P), toks = toksOf(ph), st = $('#stage').getBoundingClientRect();
+  const P = effFrame(ph), L = layoutFor(ph.w, ph.h, P), toks = toksOf(ph), st = $('#stage').getBoundingClientRect();
   const stripH = 66, dpr = Math.min(window.devicePixelRatio || 1, 3);
   const bw = Math.max(40, st.width - 28), bh = Math.max(40, st.height - 24 - stripH);
   const s0 = Math.min(bw * dpr / L.W, bh * dpr / L.H, 2600 / Math.max(L.W, L.H)), maxS = 2600 / Math.max(L.W, L.H);
@@ -2859,38 +2914,26 @@ $('#btnCompare').addEventListener('contextmenu', e => e.preventDefault());
 ['gesturestart', 'gesturechange'].forEach(t => document.addEventListener(t, e => e.preventDefault(), { passive: false }));
 
 // ---------- export ----------
-function exportScale(L) {
-  let s = S.exp.size === 'orig' ? 1 : Math.min(1, +S.exp.size / Math.max(L.W, L.H));
-  const maxA = IS_IOS ? 16.7e6 : 100e6;
-  if (L.W * L.H * s * s > maxA) s = Math.sqrt(maxA / (L.W * L.H));
-  return Math.min(s, 16384 / Math.max(L.W, L.H));
-}
 function outName(ph, pattern) {
   const stem = (ph.name || 'photo').replace(/\.[^.]+$/, ''), i = Math.max(0, S.photos.indexOf(ph)) + 1, d = new Date().toISOString().slice(0, 10);
   const n = (pattern != null ? pattern : (S.exp.name || '{nom}_cadre')).replace(/\{nom\}/g, stem).replace(/\{n\}/g, String(i).padStart(2, '0')).replace(/\{date\}/g, d)
     .replace(/[\\/:*?"<>|\u0000-\u001f]+/g, '_').replace(/^[.\s]+|[.\s]+$/g, '').slice(0, 90) || 'photo';
-  return `${n}.${S.exp.fmt === 'png' ? 'png' : 'jpg'}`;
+  return `${n}.${{ png: 'png', tiff: 'tif' }[S.exp.fmt] || 'jpg'}`;
 }
-async function renderOut(ph, img) {
-  const P = S.frame, L = layoutFor(ph.w, ph.h, P), toks = toksOf(ph);
-  let s = exportScale(L), cv = null, g = null;
-  const want = Math.min(S.exp.size === 'orig' ? 1 : Math.min(1, +S.exp.size / Math.max(L.W, L.H)), 16384 / Math.max(L.W, L.H));
+async function renderOut(ph, img, ui) {
+  const R = outPlan(ph), { P, L } = R, toks = toksOf(ph), fmt = S.exp.fmt; let cv = null, g = null, cut = 0;
   for (let t = 0; t < 7 && !g; t++) {
-    cv = mkCanvas(L.W * s, L.H * s); const gg = cv.getContext('2d');
+    cv = mkCanvas(R.W, R.H); const gg = cv.getContext('2d');
     if (gg) { try { gg.fillStyle = '#010203'; gg.fillRect(0, 0, 1, 1); if (gg.getImageData(0, 0, 1, 1).data[3] === 255) g = gg; } catch (e) { } }
-    if (!g) { freeCanvas(cv); s *= 0.8; }
+    if (!g) { freeCanvas(cv); outShrink(R, 0.8); cut++; }
   }
   if (!g) throw new Error('canvas');
-  g.imageSmoothingEnabled = true; g.imageSmoothingQuality = 'high';
-  const jpeg = S.exp.fmt !== 'png';
-  g.clearRect(0, 0, cv.width, cv.height);
-  if (jpeg) { g.fillStyle = P.bg; g.fillRect(0, 0, cv.width, cv.height); }
-  // Filtres appliqués à la résolution de sortie (réduction préalable de qualité si besoin)
-  let src = img, tmp = null;
+  if (IS_IOS) cv.width = cv.height = 1; // taille vérifiée ; la mémoire est rendue pendant le traitement de la photo
+  // Filtres appliqués à la résolution de sortie (réduction ou agrandissement préalable de qualité si besoin)
+  let src = img, tmp = null, big = null; const k = R.k, tw = Math.max(1, Math.round(ph.w * k)), th = Math.max(1, Math.round(ph.h * k));
   const needRt = rtOn(S.rt, ph), needBlur = blurOn(S.adj), needFx = !isNeutral(S.adj);
-  if (needRt || needBlur || needFx) {
-    const k = cv.width / L.W, tw = Math.max(1, Math.round(ph.w * k)), th = Math.max(1, Math.round(ph.h * k));
-    let base = tw < ph.w * 0.98 ? (tmp = scaled(img, Math.max(tw, th))) : img;
+  if (needRt || needBlur || needFx || k > 1.001) {
+    let base = img; if (k > 1.001) { big = await growPhoto(ph, img, tw, th, ui); base = src = tmp = big.cv; } else if (tw < ph.w * 0.98) base = tmp = scaled(img, Math.max(tw, th));
     const orig = base, B = S.adj.blur, wantSub = subWanted() || (needBlur && B.mode === 'point' && B.real && iaOn());
     if (needRt || (needBlur && wantSub)) { // détection faite à la volée pour les autres photos du lot
       const det = ph.prev || (ph.__det = ph.__det || scaled(img, 2048));
@@ -2904,7 +2947,7 @@ async function renderOut(ph, img) {
       }
     }
     if (needBlur) { // flou d'objectif en pleine définition
-      const r2 = lensApply(ph, base, null, 8, base === orig ? base : img);
+      const r2 = lensApply(ph, base, null, 8, base === orig ? base : big && orig.width ? orig : img);
       if (r2 !== base) { if (tmp && tmp !== r2) freeCanvas(tmp); tmp = r2; base = r2; }
       LENS.release();
     }
@@ -2912,31 +2955,40 @@ async function renderOut(ph, img) {
     src = needFx ? (FX.render(base, blurOf(ph, ph.thumb), tw, th, S.adj, 'gl') || base) : base;
     if (tmp && src !== tmp) { freeCanvas(tmp); tmp = null; }
   }
-  g.setTransform(cv.width / L.W, 0, 0, cv.height / L.H, 0, 0);
+  if (IS_IOS) { cv.width = R.W; cv.height = R.H; g = cv.getContext('2d'); if (!g) throw new Error('canvas'); }
+  g.imageSmoothingEnabled = true; g.imageSmoothingQuality = 'high'; g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, cv.width, cv.height);
+  if (fmt !== 'png' || R.fit === 'blanc') { g.fillStyle = R.fit === 'blanc' ? '#fff' : P.bg; g.fillRect(0, 0, cv.width, cv.height); }
+  g.save(); if (R.cm && R.fit !== 'cadre') { g.setTransform(k, 0, 0, k, R.dx, R.dy); g.beginPath(); g.rect(0, 0, L.W, L.H); g.clip(); } else g.setTransform(cv.width / L.W, 0, 0, cv.height / L.H, 0, 0);
   drawFrame(g, L, P, src, toks);
-  drawLayers(g, L, S.layers, cv.width / L.W, toks);
-  const blob = await new Promise(res => cv.toBlob(res, jpeg ? 'image/jpeg' : 'image/png', S.exp.q / 100));
-  const out = { blob, w: cv.width, h: cv.height, name: outName(ph), reduced: s < want * 0.995 ? [Math.round(L.W * want), Math.round(L.H * want)] : null };
+  drawLayers(g, L, S.layers, k, toks); g.restore();
+  let blob = fmt === 'tiff' ? await tiffOf(cv, R.dpi || 300) : await new Promise(res => cv.toBlob(res, fmt === 'png' ? 'image/png' : 'image/jpeg', S.exp.q / 100)), prev = null;
+  if (blob && R.dpi && fmt !== 'tiff') blob = await (fmt === 'png' ? stampPng : stampJpeg)(blob, R.dpi);
+  if (fmt === 'tiff' || cv.width * cv.height > 20e6) { const c = scaled(cv, 1800); prev = await new Promise(res => c.toBlob(res, 'image/jpeg', 0.9)); freeCanvas(c); } // aperçu léger pour la fenêtre de résultat
+  const out = { blob, prev, w: cv.width, h: cv.height, name: outName(ph), reduced: R.full && !R.cm ? R.full : cut ? [0, 0] : null, R, big: big && { ai: big.ai, why: big.why, s: big.s, k } };
   freeCanvas(cv); if (src !== img) { FX.release(); if (tmp) freeCanvas(tmp); }
   if (!blob) throw new Error('blob');
   return out;
 }
+let _expRun = false;
 async function exportPhotos(all) {
   const list = all ? S.photos.slice() : [curPhoto()].filter(Boolean);
-  if (!list.length) { toast('Ajoutez d’abord une photo'); return; }
-  const res = [];
-  for (let i = 0; i < list.length; i++) {
-    const ph = list[i]; busy(list.length > 1 ? `Export ${i + 1} / ${list.length}…` : 'Export en cours…');
-    await sleep(30);
+  if (!list.length) { toast('Ajoutez d’abord une photo'); return; } if (_expRun) return; _expRun = true;
+  const res = []; let halt = '', skip = '';
+  for (let i = 0; i < list.length && halt !== 'tout'; i++) {
+    const ph = list[i], many = list.length > 1 ? `${i + 1} / ${list.length} · ` : ''; busy(list.length > 1 ? `Export ${i + 1} / ${list.length}…` : 'Export en cours…');
+    await sleep(30); skip = halt;
+    const acts = [['Terminer sans l’IA', () => { skip = halt = 'sans'; iaStop(); }], ['Annuler', () => { halt = 'tout'; iaStop(); }]], ui = { stop: () => halt === 'tout' ? 'tout' : skip,
+      dl: m => busy(`${many}Téléchargement de l’IA d’agrandissement, une seule fois… ${fmtNum(Math.round(m.done / 1e5) / 10)} / ${fmtNum(Math.round(m.total / 1e5) / 10)} Mo`, m.done / Math.max(1, m.total), acts),
+      on: (p, left) => busy(`${many}Agrandissement par l’IA… ${Math.round(100 * p)} %${left > 1.5 ? ` · encore ${fmtDur(left)}` : ''}`, p, acts) };
     let img = ph.img, tmp = null;
     try {
       if (!img) { tmp = await openFull(ph); img = tmp.im; }
-      res.push(await renderOut(ph, img));
-    } catch (e) { console.error(e); toast(`Échec de l’export de « ${ph.name} ». Essayez une taille plus petite.`); }
+      res.push(await renderOut(ph, img, ui)); busy(list.length > 1 ? `Export ${i + 1} / ${list.length}…` : 'Export en cours…');
+    } catch (e) { if (e.message !== 'tout') { console.error(e); toast(`Échec de l’export de « ${ph.name} ». Essayez une taille plus petite.`); } }
     finally { if (tmp) { tmp.im.src = ''; URL.revokeObjectURL(tmp.url); } }
   }
-  busy();
-  if (res.length) showResult(res);
+  _expRun = false; busy(); if (S.tab === 'export') renderExport();
+  if (halt === 'tout') { toast('Export annulé'); return; } if (res.length) showResult(res);
 }
 
 // ---------- résultat ----------
@@ -2952,11 +3004,12 @@ function showResult(items) {
   const files = items.map(it => new File([it.blob], it.name, { type: it.blob.type }));
   let canShare = false;
   try { canShare = !!(navigator.share && navigator.canShare && navigator.canShare({ files })); } catch (e) { }
-  const url = URL.createObjectURL(items[0].blob); _resUrls.push(url);
-  const meta = one ? `${items[0].w} × ${items[0].h} px · ${fmtBytes(items[0].blob.size)} · ${items[0].name}` : `${items.length} images · ${fmtBytes(total)} au total`;
+  const url = URL.createObjectURL(items[0].prev || items[0].blob); _resUrls.push(url); const it0 = items[0], R0 = it0.R, up = items.map(it => it.big).filter(Boolean), why = (up.find(b => b.why) || {}).why;
+  const meta = one ? `${R0.cm ? `${/^A/.test(R0.paper.n) ? R0.paper.n + ' · ' : ''}${cmLabel(R0.cm)} à ${Math.round(R0.dpi)} dpi · ` : ''}${it0.w} × ${it0.h} px · ${fmtBytes(it0.blob.size)} · ${it0.name}` : `${items.length} images${R0.cm ? ` · ${R0.paper.n}` : ''} · ${fmtBytes(total)} au total`;
   $('#sheet').innerHTML = `
     <h2>${one ? 'Image prête' : 'Images prêtes'}</h2><div class="meta">${esc(meta)}</div>
-    ${items.some(it => it.reduced) ? `<div class="callout" style="margin:8px 0 0">Dimension réduite${one ? ` (au lieu de ${items[0].reduced[0]} × ${items[0].reduced[1]} px)` : ' pour certaines images'} : limite de mémoire du navigateur${IS_IOS ? ' sur iPhone (~16 Mpx)' : ''}.</div>` : ''}
+    ${up.some(b => b.ai) ? `<div class="upok">✓ ${one ? `Photo agrandie ×${fx1(up[0].k)} par l’IA${up[0].s ? ` en ${fmtDur(up[0].s)}` : ''}` : 'Photos agrandies par l’IA'}</div>` : ''}${why ? `<div class="callout" style="margin:8px 0 0">Agrandissement simple, sans IA : ${esc(why)}.</div>` : ''}
+    ${items.some(it => it.reduced) ? `<div class="callout" style="margin:8px 0 0">Dimension réduite${one && items[0].reduced[0] ? ` (au lieu de ${items[0].reduced[0]} × ${items[0].reduced[1]} px)` : one ? '' : ' pour certaines images'} : limite de mémoire du navigateur${IS_IOS ? ' sur iPhone (~16 Mpx)' : ''}.</div>` : ''}
     <img src="${url}" alt="Résultat">
     <div class="acts">
       ${canShare ? `<button class="btn pri wide" id="rShare">${one ? 'Enregistrer / Partager' : `Enregistrer / Partager les ${items.length} images`}</button>` : ''}
@@ -3023,11 +3076,11 @@ function fitStandaloneViewport() {
 $('#btnExportTop').onclick = () => { if (!curPhoto()) { $('#filePhotos').click(); return; } exportPhotos(false); };
 
 // ===================== ia.js (IA locale : détourage du sujet et profondeur, sur le GPU de l'appareil) =====================
-// Modèles libres : BiRefNet-lite (détourage, MIT) et Depth Anything V2 Small (profondeur, Apache 2.0). Les photos ne quittent jamais l'appareil :
+// Modèles libres : BiRefNet-lite (détourage, MIT), Depth Anything V2 Small (profondeur, Apache 2.0) et Real-ESRGAN general-x4v3 (agrandissement, BSD-3). Les photos ne quittent jamais l'appareil :
 // seuls les fichiers ia-*.bin du site sont téléchargés, une seule fois, vérifiés (SHA-256), puis gardés hors ligne.
 // Trois moteurs, essayés dans l'ordre : « direct » (calcul écrit pour WebGPU, sans WebAssembly : le seul sûr dans Safari, dont le compilateur
 // WebAssembly sature la mémoire avec ONNX Runtime), puis ONNX Runtime sur la carte graphique, puis ONNX Runtime sur le processeur.
-const IA_PACK = {"sujet":{"parts":[{"f":"ia-sujet-1.bin","n":20721452,"h":"92576a6de9c4499b7265eaa15dcc48cba73c939e3f6a54b929998f17b8c259f0"},{"f":"ia-sujet-2.bin","n":20721451,"h":"68647e6c09fd7418cb3e5a984cd176166a93ce1216c714f58dc812a0508e2e4c"}]},"profondeur":{"parts":[{"f":"ia-profondeur.bin","n":23545386,"h":"145e35e395b7e17ee95d554d108f5ca755b25c3a39844636ae166c9043ddf91f"}]},"moteur":{"parts":[{"f":"ia-moteur.bin","n":7157496,"h":"ab32afd7d7bd720e61598cc8535f74d81e239a75382306caa8f9d43e88432268"}]}};
+const IA_PACK = {"sujet":{"parts":[{"f":"ia-sujet-1.bin","n":20721452,"h":"92576a6de9c4499b7265eaa15dcc48cba73c939e3f6a54b929998f17b8c259f0"},{"f":"ia-sujet-2.bin","n":20721451,"h":"68647e6c09fd7418cb3e5a984cd176166a93ce1216c714f58dc812a0508e2e4c"}]},"profondeur":{"parts":[{"f":"ia-profondeur.bin","n":23545386,"h":"145e35e395b7e17ee95d554d108f5ca755b25c3a39844636ae166c9043ddf91f"}]},"moteur":{"parts":[{"f":"ia-moteur.bin","n":7157496,"h":"ab32afd7d7bd720e61598cc8535f74d81e239a75382306caa8f9d43e88432268"}]},"agrandir":{"parts":[{"f":"ia-agrandir.bin","n":3426763,"h":"3e15e5be3bb9a38f5348c5590755db83440a38448ee9dd8c8c3f05c509d5077e"}]}};
 const IA_CACHE = 'encadreur-ia-1';
 const WEBKIT = /AppleWebKit/.test(navigator.userAgent) && !/Chrome\/|Chromium|Edg\/|Android/.test(navigator.userAgent), HAS_GPU = 'gpu' in navigator; // WEBKIT : Safari, et tous les navigateurs de l'iPhone
 const IA_KINDS = HAS_GPU ? ['sujet', 'profondeur'] : ['moteur', 'sujet', 'profondeur']; // ONNX Runtime n'est téléchargé que s'il sert
@@ -3066,7 +3119,7 @@ function iaWorkerMain() {
     if (String.fromCharCode(raw[0], raw[1], raw[2], raw[3]) !== 'EIA1') throw new Error('corrompu');
     const n = new DataView(raw.buffer).getUint32(4, true); return { H: JSON.parse(new TextDecoder().decode(raw.subarray(8, 8 + n))), raw, at: 8 + n };
   }
-  async function engine() {
+  async function engine_() {
     if (ort) return;
     if (!cpu && self.navigator && navigator.gpu) {
       try { const a = await navigator.gpu.requestAdapter({ powerPreference: 'high-performance' });
@@ -3133,8 +3186,10 @@ function iaWorkerMain() {
     for (let b = 0, w = 0; b < O4; b++) for (let k = 0; k < K; k++) for (let i = 0; i < I4 * 4; i++) for (let r = 0; r < 4; r++, w++) { const y = b * 4 + r; if (y < O && i < I) o[w] = v[y * so + i * si + k]; }
     return o;
   }
-  async function dSession(kind, tick) {
-    if (dses[kind]) return dses[kind]; const M = await unpack(kind), H = M.H, d = await gpuDevice(), h = half, F = h ? 2 : 4, G = GPUBufferUsage, P = JSON.parse(new TextDecoder().decode(M.raw.subarray(M.at + H.plan[0], M.at + H.plan[0] + H.plan[1])));
+  const planOf = M => JSON.parse(new TextDecoder().decode(M.raw.subarray(M.at + M.H.plan[0], M.at + M.H.plan[0] + M.H.plan[1])));
+  async function dSession(kind) { if (dses[kind]) return dses[kind]; const M = await unpack(kind); return dses[kind] = await dBuild(planOf(M), M, () => delete dses[kind]); }
+  async function dBuild(P, M, gone) { // P : plan ; M : poids
+    const H = M.H, d = await gpuDevice(), h = half, F = h ? 2 : 4, G = GPUBufferUsage;
     d.pushErrorScope('validation'); d.pushErrorScope('out-of-memory');
     const B = P.B.map(n => d.createBuffer({ size: n * F, usage: G.STORAGE | G.COPY_DST | G.COPY_SRC })), W = d.createBuffer({ size: Math.max(256, P.wn * F), usage: G.STORAGE | G.COPY_DST }); let sent = 0;
     for (const [src, k, info, off, n] of P.W) {
@@ -3145,16 +3200,19 @@ function iaWorkerMain() {
     const pre = h ? 'enable f16;\nalias F = f16; alias V = vec4<f16>; alias M = mat4x4<f16>;\n' : 'alias F = f32; alias V = vec4<f32>; alias M = mat4x4<f32>;\n';
     const L = await Promise.all(P.S.map(s => d.createComputePipelineAsync({ layout: 'auto', compute: { module: d.createShaderModule({ code: pre + s }), entryPoint: 'main' } })));
     const bg = P.D.map(([s, , b], i) => d.createBindGroup({ layout: L[s].getBindGroupLayout(0), entries: [{ binding: 0, resource: { buffer: U, offset: 256 * i, size: 192 } }, ...b.map((t, j) => { const w = t < 0 ? P.W[-1 - t] : null; return { binding: j + 1, resource: w ? { buffer: W, offset: w[3] * F, size: w[4] * F } : { buffer: B[t] } }; })] }));
-    const oom = await d.popErrorScope(), bad = await d.popErrorScope(), ses = { P, B, W, U, L, bg, h, F, free() { [...B, W, U].forEach(b => b.destroy()); delete dses[kind]; } };
-    if (oom || bad) { ses.free(); throw new Error((oom ? 'memoire ' : 'gpu ') + (oom || bad).message); } return dses[kind] = ses;
+    const oom = await d.popErrorScope(), bad = await d.popErrorScope(), ses = { P, B, W, U, L, bg, h, F, free() { [...B, W, U].forEach(b => b.destroy()); gone && gone(); } };
+    if (oom || bad) { ses.free(); throw new Error((oom ? 'memoire ' : 'gpu ') + (oom || bad).message); } return ses;
+  }
+  async function dPlay(s, d, g, tick, end) { // petits envois successifs (g coupes à la fois) : l'écran reste fluide et le système ne coupe pas le calcul
+    const P = s.P, K = P.cuts.length; let i = 0;
+    for (let k = Math.min(g, K) - 1; ; k = Math.min(k + g, K - 1)) {
+      const e = d.createCommandEncoder(), q = e.beginComputePass(); for (; i < P.cuts[k]; i++) { const D = P.D[i]; q.setPipeline(s.L[D[0]]); q.setBindGroup(0, s.bg[i]); q.dispatchWorkgroups(D[3][0], D[3][1], D[3][2]); } q.end(); if (k === K - 1 && end) end(e); d.queue.submit([e.finish()]);
+      if (k < K - 1 || !end) await d.queue.onSubmittedWorkDone(); if (!dev) throw new Error('gpu ' + lost); if (tick) tick((k + 1) / K); if (k === K - 1) return;
+    }
   }
   async function dRun(kind, x, tick) { // x : valeurs normalisées [3, n, n]
     const s = await dSession(kind), d = dev, { P, F } = s; let v = x; if (s.h) { v = new Uint16Array(x.length); for (let i = 0; i < x.length; i++) v[i] = toHalf(x[i]); }
-    d.pushErrorScope('validation'); d.pushErrorScope('out-of-memory'); d.queue.writeBuffer(s.B[P.inp[0]], 0, v); let i = 0;
-    for (let k = 0; k < P.cuts.length; k++) { // petits envois successifs : l'écran reste fluide et le système ne coupe pas le calcul
-      const e = d.createCommandEncoder(), q = e.beginComputePass(); for (; i < P.cuts[k]; i++) { const D = P.D[i]; q.setPipeline(s.L[D[0]]); q.setBindGroup(0, s.bg[i]); q.dispatchWorkgroups(D[3][0], D[3][1], D[3][2]); } q.end(); d.queue.submit([e.finish()]);
-      await d.queue.onSubmittedWorkDone(); if (!dev) throw new Error('gpu ' + lost); if (tick) tick((k + 1) / P.cuts.length);
-    }
+    d.pushErrorScope('validation'); d.pushErrorScope('out-of-memory'); d.queue.writeBuffer(s.B[P.inp[0]], 0, v); await dPlay(s, d, 1, tick);
     const n = P.out[1] * F, R = d.createBuffer({ size: Math.ceil(n / 4) * 4, usage: GPUBufferUsage.MAP_READ | GPUBufferUsage.COPY_DST }), e = d.createCommandEncoder(); e.copyBufferToBuffer(s.B[P.out[0]], 0, R, 0, Math.ceil(n / 4) * 4); d.queue.submit([e.finish()]);
     const oom = await d.popErrorScope(), bad = await d.popErrorScope(); if (oom || bad) { R.destroy(); throw new Error((oom ? 'memoire ' : 'gpu ') + (oom || bad).message); }
     await R.mapAsync(GPUMapMode.READ); const b = R.getMappedRange().slice(0); R.unmap(); R.destroy(); if (!s.h) return new Float32Array(b);
@@ -3178,9 +3236,54 @@ function iaWorkerMain() {
     if (test) { const n = Math.round(Math.sqrt(s.P.inp[1] / 3)), q = ecart(kind, sain(await dRun(kind, essai(n), say('essai'))), s.P.sig); if (!(q < 0.03)) throw new Error('essai ' + q.toFixed(3)); }
     const t0 = Date.now(), d = sain(await dRun(kind, chw(px, px.length / 4), say(kind))), ms = Date.now() - t0; if (!keep) s.free(); return { d, ms };
   }
+  // ---------- agrandissement ×4 par tuiles (Real-ESRGAN) ----------
+  let U4 = null; const L16 = new Uint16Array(256), L32 = new Float32Array(256); for (let i = 0; i < 256; i++) { L32[i] = i / 255; L16[i] = toHalf(i / 255); }
+  function melange(M, s) { // deux jeux de poids, « naturel » (0) et « net » (1) : on calcule avec leur mélange
+    const H = M.H, k = 2 * s - 1, f = new Float32Array(H.T.reduce((a, t) => a + t.e, 0)), T = []; let o = 0;
+    H.T.forEach((t, i) => { const a = deq(M, t, false), d = deq(M, H.D[i], false); for (let j = 0; j < t.e; j++) f[o + j] = a[j] + k * d[j]; T.push({ e: t.e, t: 'f', o: 4 * o }); o += t.e; }); return { H: { ...H, T }, raw: new Uint8Array(f.buffer), at: 0 };
+  }
+  const upFree = () => { if (U4) { try { U4.free(); } catch (e) { } U4 = null; } };
+  async function upOpen(engine, mix) {
+    const key = engine + mix; if (U4 && U4.key === key && !(engine === 'direct' && !dev)) return U4; upFree(); const M = await unpack('agrandir'), w = melange(M, mix), n = M.H.shape[2], N = 4 * n * 4 * n;
+    if (engine === 'direct') {
+      const P = planOf(M), s = await dBuild(P, w), d = dev, R = d.createBuffer({ size: 4 * N, usage: GPUBufferUsage.MAP_READ | GPUBufferUsage.COPY_DST }); let g = 1; ep = 'webgpu';
+      return U4 = { key, n, sig: P.sig, free() { s.free(); R.destroy(); }, async run(px) { // px : RGBA 8 bits, n × n → RGBA 8 bits, 4n × 4n
+        const L = s.h ? L16 : L32, v = new L.constructor(4 * n * n), t = Date.now(); for (let i = 0; i < v.length; i += 4) { v[i] = L[px[i]]; v[i + 1] = L[px[i + 1]]; v[i + 2] = L[px[i + 2]]; }
+        d.pushErrorScope('validation'); d.pushErrorScope('out-of-memory'); d.queue.writeBuffer(s.B[P.inp[0]], 0, v); await dPlay(s, d, g, null, e => e.copyBufferToBuffer(s.B[P.out[0]], 0, R, 0, 4 * N));
+        const oom = await d.popErrorScope(), bad = await d.popErrorScope(); if (oom || bad) throw new Error((oom ? 'memoire ' : 'gpu ') + (oom || bad).message); await R.mapAsync(GPUMapMode.READ); const o = new Uint8Array(R.getMappedRange().slice(0)); R.unmap();
+        g = Math.max(1, Math.min(P.cuts.length, Math.round(g * 120 / Math.max(1, (Date.now() - t) / Math.ceil(P.cuts.length / g))))); return o; } }; // envois d'environ 120 ms, selon la puissance de la carte
+    }
+    await engine_(); const H = w.H, g = half ? H.g16 : H.g32, s = await ort.InferenceSession.create(M.raw.slice(M.at + g[0], M.at + g[0] + g[1]), { executionProviders: [ep], graphOptimizationLevel: 'all', enableCpuMemArena: false, enableMemPattern: false, logSeverityLevel: 3, externalData: [{ path: 'p.bin', data: weights(w, half) }] });
+    return U4 = { key, n, sig: planOf(M).sig, free() { s.release(); }, async run(px) {
+      const x = new Float32Array(3 * n * n), k = n * n; for (let i = 0, j = 0; i < k; i++, j += 4) { x[i] = L32[px[j]]; x[k + i] = L32[px[j + 1]]; x[2 * k + i] = L32[px[j + 2]]; }
+      const t = new ort.Tensor('float32', x, H.shape), r = await s.run({ [H.input]: t }), y = r[H.output], v = y.data.slice ? y.data : new Float32Array(await y.getData()), o = new Uint8ClampedArray(4 * N); for (let i = 0, j = 0; i < N; i++, j += 4) { o[j] = 255 * v[i]; o[j + 1] = 255 * v[N + i]; o[j + 2] = 255 * v[2 * N + i]; o[j + 3] = 255; }
+      y.dispose && y.dispose(); t.dispose && t.dispose(); return o; } };
+  }
+  function upEssai(n) { const p = new Uint8Array(4 * n * n); for (let j = 0, i = 0; j < n; j++) for (let k = 0; k < n; k++, i += 4) { const u = (k + 0.5) / n, v = (j + 0.5) / n, t = 0.06 * Math.sin(150 * u) * Math.sin(130 * v); let c = [0.55 + 0.2 * v, 0.65, 0.8 - 0.3 * v];
+    if (((u - 0.5) / 0.28) ** 2 + ((v - 0.95) / 0.42) ** 2 < 1) c = [0.15, 0.2, 0.45]; if (((u - 0.5) / 0.115) ** 2 + ((v - 0.37) / 0.15) ** 2 < 1) c = [0.85, 0.65, 0.5]; for (let q = 0; q < 3; q++) p[i + q] = Math.floor(Math.min(1, Math.max(0, c[q] + t)) * 255 + 0.5); p[i + 3] = 255; } return p; }
+  function upEcart(o, sig) { // niveau moyen et contraste local sur 16 × 16 cases, comparés à la référence
+    const n = Math.round(Math.sqrt(o.length / 4)), L = new Float32Array(n * n); for (let i = 0, j = 0; i < L.length; i++, j += 4) L[i] = (o[j] + o[j + 1] + o[j + 2]) / 765; const c = n / 16; let a = 0, b = 0;
+    for (let i = 0; i < 16; i++) for (let j = 0; j < 16; j++) { let s = 0, d = 0; for (let y = i * c; y < (i + 1) * c; y++) for (let x = j * c; x < (j + 1) * c; x++) { const p = y * n + x; s += L[p]; if (x < n - 1) d += Math.abs(L[p + 1] - L[p]); } a += Math.abs(s / (c * c) - sig[16 * i + j]); b += Math.abs(8 * d / (c * c) - sig[256 + 16 * i + j]); } return Math.max(a, b) / 256;
+  }
+  // Rééchantillonne la zone utile de la tuile (×4) vers les pixels de sortie : filtre cubique élargi selon la réduction, sans crénelage ni couture
+  function upAxe(X0, w, k, o, N) { const r = Math.max(1, 4 / k), T = []; for (let i = 0; i < w; i++) { const c = ((X0 + i + 0.5) / k - o) * 4 - 0.5, a = Math.max(0, Math.ceil(c - 2 * r)), b = Math.min(N - 1, Math.floor(c + 2 * r)), v = []; let s = 0;
+    for (let j = a; j <= b; j++) { const t = Math.abs(j - c) / r, q = t < 1 ? (1.5 * t - 2.5) * t * t + 1 : t < 2 ? ((2.5 - 0.5 * t) * t - 4) * t + 2 : 0; v.push(q); s += q; } T.push([a, Float32Array.from(v, q => q / s)]); } return T; }
+  function upSortie(o, n, R) { // R : { x, y, w, h, kx, ky, wx, wy }
+    const N = 4 * n, A = upAxe(R.x, R.w, R.kx, R.wx, N), B = upAxe(R.y, R.h, R.ky, R.wy, N), y0 = B[0][0], e = B[R.h - 1], H = e[0] + e[1].length - y0, t = new Float32Array(3 * R.w * H), z = new Uint8ClampedArray(4 * R.w * R.h);
+    for (let y = 0, q = 0; y < H; y++) { const l = (y0 + y) * N; for (let x = 0; x < R.w; x++, q += 3) { const [a, v] = A[x]; let r = 0, g = 0, b = 0; for (let j = 0, p = 4 * (l + a); j < v.length; j++, p += 4) { const f = v[j]; r += f * o[p]; g += f * o[p + 1]; b += f * o[p + 2]; } t[q] = r; t[q + 1] = g; t[q + 2] = b; } }
+    const W = 3 * R.w, s = new Float32Array(W); for (let y = 0, q = 0; y < R.h; y++) { const [a, v] = B[y]; s.fill(0); for (let j = 0; j < v.length; j++) { const f = v[j], p = (a - y0 + j) * W; for (let x = 0; x < W; x++) s[x] += f * t[p + x]; } for (let x = 0; x < W; x += 3, q += 4) { z[q] = s[x]; z[q + 1] = s[x + 1]; z[q + 2] = s[x + 2]; z[q + 3] = 255; } } return z;
+  }
+  async function upTile(m) {
+    let ms = 0; if (m.test) { const s = await upOpen(m.engine, 0.5), q = upEcart(await s.run(upEssai(s.n)), s.sig); if (!(q < 0.02)) throw new Error('essai ' + q.toFixed(3)); }
+    const s = await upOpen(m.engine, m.mix), n = s.n, px = m.px, [a, b, c, d] = m.v; // hors de l'image : on continue en miroir
+    if (a > 0 || b > 0 || c < n || d < n) { const I = new Uint32Array(px.buffer), f = (i, p, q) => { let j = i < p ? 2 * p - i : i >= q ? 2 * (q - 1) - i : i; return j < p ? p : j >= q ? q - 1 : j; }; for (let y = 0; y < n; y++) { const l = f(y, b, d) * n; if (y >= b && y < d) { for (let x = 0; x < n; x++) if (x < a || x >= c) I[y * n + x] = I[l + f(x, a, c)]; } } for (let y = 0; y < n; y++) if (y < b || y >= d) I.copyWithin(y * n, f(y, b, d) * n, f(y, b, d) * n + n); }
+    const t = Date.now(), o = await s.run(px); ms = Date.now() - t; return { z: upSortie(o, n, m.r), ms };
+  }
   self.onmessage = async e => {
     const m = e.data;
     try {
+      if (m.cmd === 'up') { if (m.engine === 'cpu') cpu = true; const { z, ms } = await upTile(m); post({ id: m.id, ok: z, ms, ep, half, gpu }, [z.buffer]); return; }
+      if (m.cmd === 'upEnd') { upFree(); post({ id: m.id, ok: 1 }); return; }
       if (m.cmd === 'init') { base = m.base; pack = m.pack; cacheName = m.cache; keep = m.keep; cpu = m.engine === 'cpu'; return; }
       if (m.cmd === 'missing') { post({ id: m.id, ok: await missing(m.kinds) }); return; }
       if (m.cmd === 'install') { const left = await missing(m.kinds); dl = { done: 0, total: left > 0 ? left : 1 }; for (const k of m.kinds) for (const p of pack[k].parts) await part(p); const ok = new Set(); for (const k of Object.keys(pack)) for (const p of pack[k].parts) ok.add(new URL(p.f, base).href + '?h=' + p.h.slice(0, 16));
@@ -3188,7 +3291,7 @@ function iaWorkerMain() {
       if (m.cmd === 'run') {
         post({ id: m.id, ev: 'stage', t: 'moteur' }); let d, ms;
         if (m.engine === 'direct') { ep = 'webgpu'; ({ d, ms } = await direct(m.kind, m.px, m.id, m.test)); }
-        else { await engine(); const t0 = Date.now(); post({ id: m.id, ev: 'stage', t: m.kind }); d = await run(m.kind, m.px); ms = Date.now() - t0; }
+        else { await engine_(); const t0 = Date.now(); post({ id: m.id, ev: 'stage', t: m.kind }); d = await run(m.kind, m.px); ms = Date.now() - t0; }
         const n = d.length; let out;
         if (m.kind === 'sujet') { out = new Uint8Array(n); for (let i = 0; i < n; i++) out[i] = Math.round(255 / (1 + Math.exp(-d[i]))); }
         else { let a = Infinity, b = -Infinity; for (let i = 0; i < n; i++) { if (d[i] < a) a = d[i]; if (d[i] > b) b = d[i]; } const k = 65535 / Math.max(1e-6, b - a); out = new Uint16Array(n); for (let i = 0; i < n; i++) out[i] = Math.round((d[i] - a) * k); }
@@ -3209,25 +3312,25 @@ const iaCan = () => !IA_PACK ? 'pack' : !/^https?:$/.test(location.protocol) ? '
 const iaOn = () => IA.set.on && !iaCan();
 const iaLite = () => !!IA.set.lite; // profondeur par l'IA, détourage rapide (téléphones à court de mémoire)
 // La dernière analyse a été coupée net (page tuée par manque de mémoire) : on passe en mode allégé, sans boucler
-(() => { const r = LS.get('encadreur.ia.run', null); if (!r) return; LS.set('encadreur.ia.run', null); if (r.k === 'sujet' && !IA.set.lite) { IA.set.lite = true; IA.note = 'crash'; iaSave(); } })();
+(() => { const r = LS.get('encadreur.ia.run', null); if (!r) return; LS.set('encadreur.ia.run', null); if (r.k === 'sujet' && !IA.set.lite) { IA.set.lite = true; IA.note = 'crash'; iaSave(); } if (r.k === 'agrandir') { IA.set.up = { eng: '', test: 0, ms: 0, ep: '', ...IA.set.up, crash: 1 }; iaSave(); } })();
 addEventListener('pagehide', () => LS.set('encadreur.ia.run', null));
 let _iaHid = false; // app mise en arrière-plan : iOS suspend la carte graphique, ce n'est pas une panne → on reprend au retour
 document.addEventListener('visibilitychange', () => { if (document.hidden) { _iaHid = true; LS.set('encadreur.ia.run', null); } else { const ph = curPhoto(); if (ph && (subWanted() || (S.tab === 'fx' && S.fxSub === 'blur'))) iaAuto(ph); } });
 
 let _iaW = null, _iaId = 0, _iaIdle = 0, _iaChain = Promise.resolve(); const _iaQ = new Map();
 function iaStop(err) { clearTimeout(_iaIdle); if (_iaW) { _iaW.terminate(); _iaW = null; } const q = [..._iaQ.values()]; _iaQ.clear(); q.forEach(x => x.rej(new Error(err || 'stop'))); }
-function iaWorker() {
+function iaWorker(eng) {
   if (_iaW) return _iaW;
   const u = URL.createObjectURL(new Blob(['(' + iaWorkerMain + ')()'], { type: 'text/javascript' })), w = _iaW = new Worker(u); setTimeout(() => URL.revokeObjectURL(u), 10000);
   w.onmessage = e => { const m = e.data;
-    if (m.ev === 'dl') { IA.prog = { done: m.done, total: m.total }; iaProg(); return; }
+    if (m.ev === 'dl') { if (UP.dl) UP.dl(m); else { IA.prog = { done: m.done, total: m.total }; iaProg(); } return; }
     if (m.ev === 'stage') { const q = _iaQ.get(m.id); if (q && q.on) q.on(m.t, m.p); return; } if (m.ev === 'engine') { IA.ep = m.ep; return; } if (m.ev) return;
     const q = _iaQ.get(m.id); if (!q) return; _iaQ.delete(m.id); m.err ? q.rej(new Error(m.err)) : q.res(m); };
   w.onerror = e => { e.preventDefault && e.preventDefault(); if (_iaW === w) iaStop('worker ' + (e.message || '')); };
-  w.postMessage({ cmd: 'init', base: document.baseURI, pack: IA_PACK, cache: IA_CACHE, keep: !MOBILE, engine: iaEngine() });
+  w.postMessage({ cmd: 'init', base: document.baseURI, pack: IA_PACK, cache: IA_CACHE, keep: !MOBILE, engine: eng || iaEngine() });
   return w;
 }
-const iaCall = (m, tr, on) => new Promise((res, rej) => { clearTimeout(_iaIdle); const id = ++_iaId; _iaQ.set(id, { res, rej, on }); try { iaWorker().postMessage({ ...m, id }, tr || []); } catch (e) { _iaQ.delete(id); rej(e); } });
+const iaCall = (m, tr, on) => new Promise((res, rej) => { clearTimeout(_iaIdle); const id = ++_iaId; _iaQ.set(id, { res, rej, on }); try { iaWorker(m.engine).postMessage({ ...m, id }, tr || []); } catch (e) { _iaQ.delete(id); rej(e); } });
 const iaRest = () => { clearTimeout(_iaIdle); _iaIdle = setTimeout(() => { if (!_iaQ.size) iaStop(); }, MOBILE ? 1500 : 60000); }; // rend la mémoire quand l'IA ne sert plus
 function iaProg() { const b = $('#iaBar'), t = $('#iaTxt'), p = IA.prog; if (!b || !p) return; b.style.width = Math.round(100 * p.done / Math.max(1, p.total)) + '%'; t.textContent = `${Math.round(p.done / 1e6)} / ${Math.round(p.total / 1e6)} Mo`; }
 async function iaInstall() {
@@ -3275,8 +3378,167 @@ function iaAnalyse(ph, src) {
     return I;
   };
   ph.iaErr = ''; ph.iaBusy = 'attente'; const run = _iaChain.then(job, job); _iaChain = run.catch(() => { });
-  ph.iaP = run.then(I => { ph.iaBusy = ''; ph.iaP = null; iaRest(); if (ph === curPhoto()) { baseKey = ''; invalidate(); } detectUI(); return I; }, e => { ph.iaBusy = ''; ph.iaP = null; ph.iaErr = e.message === 'src' || e.message === 'stop' ? '' : e.message || 'erreur'; iaRest(); detectUI(); throw e; });
+  ph.iaP = run.then(I => { ph.iaBusy = ''; ph.iaP = null; iaRest(); sesSoon(1200); if (ph === curPhoto()) { baseKey = ''; invalidate(); } detectUI(); return I; }, e => { ph.iaBusy = ''; ph.iaP = null; ph.iaErr = e.message === 'src' || e.message === 'stop' ? '' : e.message || 'erreur'; iaRest(); detectUI(); throw e; });
   detectUI(); return ph.iaP;
+}
+
+// ===================== out.js (taille de sortie, impression, agrandissement, fichiers avec leur résolution) =====================
+const PAPERS = [ // clé, nom, petit côté, grand côté (cm), résolution conseillée (un grand format se regarde de loin)
+  ['10x15', '10 × 15', 10, 15, 300], ['13x18', '13 × 18', 13, 18, 300], ['a5', 'A5', 14.8, 21, 300], ['a4', 'A4', 21, 29.7, 300], ['20x30', '20 × 30', 20, 30, 300], ['a3', 'A3', 29.7, 42, 300], ['30x45', '30 × 45', 30, 45, 300],
+  ['a2', 'A2', 42, 59.4, 200], ['50x70', '50 × 70', 50, 70, 200], ['a1', 'A1', 59.4, 84.1, 150], ['a0', 'A0', 84.1, 118.9, 120], ['4x3', '4 × 3 m', 300, 400, 30], ['perso', 'Sur mesure', 0, 0, 0]];
+const FITS = [['cadre', 'Étendre le fond'], ['remplir', 'Remplir'], ['blanc', 'Marges blanches']];
+const recDpi = cm => cm <= 46 ? 300 : cm <= 75 ? 200 : cm <= 100 ? 150 : cm <= 150 ? 120 : cm <= 300 ? 60 : 30;
+const fmtCm = v => v >= 200 ? (v / 100).toLocaleString('fr-FR', { maximumFractionDigits: 2 }) + ' m' : v.toLocaleString('fr-FR', { maximumFractionDigits: 1 });
+const cmLabel = c => c[0] >= 200 || c[1] >= 200 ? `${(c[0] / 100).toLocaleString('fr-FR', { maximumFractionDigits: 2 })} × ${(c[1] / 100).toLocaleString('fr-FR', { maximumFractionDigits: 2 })} m` : `${fmtCm(c[0])} × ${fmtCm(c[1])} cm`;
+function paperOf(key) {
+  const E = S.exp, k = key || E.paper, p = PAPERS.find(x => x[0] === k) || PAPERS[3]; if (p[0] !== 'perso') return { k: p[0], n: p[1], a: p[2], b: p[3], rec: p[4] };
+  const w = clamp(+E.pw || 30, 2, 2000), h = clamp(+E.ph || 40, 2, 2000); return { k: 'perso', n: 'Sur mesure', a: Math.min(w, h), b: Math.max(w, h), rec: recDpi(Math.max(w, h)) };
+}
+const sheetCm = (r, key) => { const p = paperOf(key); return r > 1.001 ? [p.b, p.a] : [p.a, p.b]; }; // la feuille suit le sens de l'image
+const plainFrame = P => P.engine === 'none' && !(+P.margin);
+const fitOf = () => FITS.some(f => f[0] === S.exp.fit) ? S.exp.fit : plainFrame(S.frame) ? 'remplir' : 'cadre';
+// Cadre réellement utilisé : pour l'impression, le fond est étendu aux proportions de la feuille
+function effFrame(ph, key) {
+  const P = S.frame; if (!ph || (S.exp.size !== 'print' && !key) || fitOf() !== 'cadre') return P;
+  const L = layoutFor(ph.w, ph.h, P), [w, h] = sheetCm(L.W / L.H, key); return { ...P, ratio: w + ':' + h };
+}
+const MAX_A = IS_IOS ? 16.7e6 : 100e6, MAX_S = 16384;
+// Tout ce qu'il faut savoir du fichier à produire : k = pixels de sortie par pixel de la photo ; W × H = fichier ; dx, dy = place de la composition
+function outPlan(ph, key, dpiWant) {
+  const E = S.exp, z = key ? 'print' : String(E.size), P = effFrame(ph, key), L = layoutFor(ph.w, ph.h, P), R = { P, L, k: 1, dx: 0, dy: 0, dpi: 0, cm: null, fit: '', full: null };
+  if (z === 'print') {
+    const p = paperOf(key), cm = sheetCm(L.W / L.H, key), dpi = clamp(dpiWant || +E.dpi || p.rec, 10, 1200), w = cm[0] / 2.54 * dpi, h = cm[1] / 2.54 * dpi, q = Math.min(1, Math.sqrt(MAX_A / (w * h)), MAX_S / Math.max(w, h));
+    R.W = Math.round(w * q); R.H = Math.round(h * q); R.dpi = dpi * q; R.cm = cm; R.fit = fitOf(); R.k = R.fit === 'blanc' ? Math.min(R.W / L.W, R.H / L.H) : Math.max(R.W / L.W, R.H / L.H); R.dx = (R.W - L.W * R.k) / 2; R.dy = (R.H - L.H * R.k) / 2; R.paper = p; if (q < 0.995) R.full = [Math.round(w), Math.round(h)];
+  } else {
+    const want = z === 'orig' ? 1 : z[0] === 'x' ? +z.slice(1) || 2 : Math.min(1, +z / Math.max(L.W, L.H)), k = Math.min(want, Math.sqrt(MAX_A / (L.W * L.H)), MAX_S / Math.max(L.W, L.H)); R.k = k; R.W = Math.round(L.W * k); R.H = Math.round(L.H * k); if (k < want * 0.995) R.full = [Math.round(L.W * want), Math.round(L.H * want)];
+  }
+  return R;
+}
+const outShrink = (R, q) => { R.k *= q; R.W = Math.max(1, Math.round(R.W * q)); R.H = Math.max(1, Math.round(R.H * q)); R.dx *= q; R.dy *= q; R.dpi *= q; }; // toile refusée par le navigateur : on réduit, les centimètres restent justes
+// Qualité à l'impression : pixels réels de la photo par pouce, comparés à ce que l'œil demande pour ce format
+function printScore(R) { const r = R.dpi / R.k / R.paper.rec, ai = R.k >= UP.MIN && upOn(), q = ai ? Math.min(0.92, r * 1.8) : Math.min(1, r); return { q, ai, c: q >= 0.6 ? 'g' : q >= 0.3 ? 'o' : 'r', t: q >= 0.95 ? 'Excellent' : q >= 0.6 ? 'Très bon' : q >= 0.4 ? 'Correct' : q >= 0.3 ? 'Moyen, à regarder de loin' : 'Photo trop petite pour ce format' }; }
+const fx1 = v => v.toLocaleString('fr-FR', { maximumFractionDigits: 1 });
+
+// ---------- agrandissement ----------
+const UP = { S: 288, C: 256, MIN: 1.15, MB: IA_PACK && IA_PACK.agrandir ? Math.round((HAS_GPU ? ['agrandir'] : ['moteur', 'agrandir']).reduce((a, k) => a + IA_PACK[k].parts.reduce((b, p) => b + p.n, 0), 0) / 1e6) : 0 };
+const upSet = () => IA.set.up || (IA.set.up = { eng: '', test: 0, ms: 0, ep: '', crash: 0 }); // toujours le même objet : modifié sur place
+const upCan = () => !IA_PACK || !IA_PACK.agrandir ? 'pack' : iaCan();
+const upSlow = () => { const U = upSet(); return !HAS_GPU || U.ep === 'wasm'; }; // calcul sur le processeur : bien plus lent
+const upOn = () => !upCan() && (S.exp.ai == null ? !upSlow() && !upSet().crash : !!S.exp.ai);
+const upTiles = (w, h) => Math.ceil(w / UP.C) * Math.ceil(h / UP.C);
+const upTime = ph => { const U = upSet(), n = upTiles(ph.w, ph.h); const ms = U.ms || (upSlow() ? 9000 : 0); return ms ? n * ms / 1000 : 0; };
+const fmtDur = s => s < 55 ? `${Math.max(1, Math.round(s < 10 ? s : s / 5) * (s < 10 ? 1 : 5))} s` : `${Math.max(1, Math.round(s / 60))} min`;
+function growPlain(img, tw, th) { const c = mkCanvas(tw, th), g = ctx2d(c); if (!g) throw new Error('canvas'); g.drawImage(img, 0, 0, tw, th); return c; }
+// Agrandit une image par tuiles de 256 px (marge de 16 px jetée) ; rend une toile tw × th. ui : { on(p, reste), stop() → '' | 'sans' | 'tout' }
+async function iaEnlarge(img, tw, th, mix, ui) {
+  const w = img.naturalWidth || img.width, h = img.naturalHeight || img.height, kx = tw / w, ky = th / h, nx = Math.ceil(w / UP.C), ny = Math.ceil(h / UP.C), n = nx * ny, U = upSet(), out = mkCanvas(tw, th), g = out.getContext('2d'), band = mkCanvas(w, UP.S), bg = band.getContext('2d', { willReadFrequently: true });
+  if (!g || !bg) throw new Error('canvas'); let k = 0, spent = 0, hid = false, tries = 0; const seen = () => { if (document.hidden) hid = true; }; document.addEventListener('visibilitychange', seen);
+  let lock = null; try { lock = navigator.wakeLock && await navigator.wakeLock.request('screen'); } catch (e) { }
+  const engines = () => iaEngines(), next = e => engines()[engines().indexOf(e) + 1];
+  const one = async (get, m) => { // une tuile, avec reprise si la carte graphique décroche
+    for (;;) {
+      const L = engines(), engine = L.includes(U.eng) ? U.eng : L[0], test = engine === 'direct' && !U.test; let t = 0; hid = document.hidden; LS.set('encadreur.ia.run', { k: 'agrandir', t: Date.now() });
+      try {
+        const px = get(), r = await Promise.race([iaCall({ cmd: 'up', engine, test, mix, px, ...m }, [px.buffer]), new Promise((_, rej) => { t = setTimeout(() => rej(new Error('delai')), test || !k ? 18e4 : 9e4); })]);
+        if (test) U.test = 1; U.ms = U.ms && k ? U.ms * 0.8 + r.ms * 0.2 : r.ms; U.ep = r.ep; U.crash = 0; iaSave(); return r;
+      } catch (e) {
+        iaStop(); const z = ui.stop(); if (z) throw new Error(z); if (/^(absent|reseau|corrompu)$/.test(e.message)) throw e;
+        if (hid && tries < 5) { tries++; while (document.hidden) await sleep(300); await sleep(400); continue; } // app passée en arrière-plan : la carte graphique est suspendue
+        const nx2 = next(engine); if (!nx2) throw e; console.warn(`Agrandissement : reprise avec « ${nx2} » —`, e.message); U.eng = nx2; U.ms = 0; iaSave();
+      } finally { clearTimeout(t); LS.set('encadreur.ia.run', null); }
+    }
+  };
+  try {
+    const miss = await iaCall({ cmd: 'missing', kinds: iaUpKinds() }); if (miss.ok) { UP.dl = p => ui.dl && ui.dl(p); await iaCall({ cmd: 'install', kinds: iaUpKinds() }); UP.dl = null; }
+    for (let j = 0; j < ny; j++) {
+      const y0 = Math.round(j * h / ny), y1 = Math.round((j + 1) * h / ny), wy = y0 - ((UP.S - y1 + y0) >> 1), a = Math.max(0, wy), b = Math.min(h, wy + UP.S); bg.clearRect(0, 0, w, UP.S); bg.drawImage(img, 0, a, w, b - a, 0, a - wy, w, b - a);
+      for (let i = 0; i < nx; i++, k++) {
+        const s = ui.stop(); if (s) throw new Error(s); const x0 = Math.round(i * w / nx), x1 = Math.round((i + 1) * w / nx), wx = x0 - ((UP.S - x1 + x0) >> 1), X = Math.round(x0 * kx), Y = Math.round(y0 * ky), W = Math.round(x1 * kx) - X, H = Math.round(y1 * ky) - Y, t = performance.now();
+        const r = await one(() => bg.getImageData(wx, 0, UP.S, UP.S).data, { v: [Math.max(0, -wx), Math.max(0, -wy), Math.min(UP.S, w - wx), Math.min(UP.S, h - wy)], r: { x: X, y: Y, w: W, h: H, kx, ky, wx, wy } });
+        g.putImageData(new ImageData(new Uint8ClampedArray(r.ok.buffer), W, H), X, Y); if (k) spent += performance.now() - t; const left = (n - k - 1) * (k ? spent / k : U.ms) / 1000;
+        if (U.ep === 'wasm' && !k && S.exp.ai == null && U.ms * n > 9e4) throw new Error('lent'); ui.on && ui.on((k + 1) / n, left);
+      }
+    }
+    iaCall({ cmd: 'upEnd' }).catch(() => { }); return out;
+  } catch (e) { freeCanvas(out); const z = ui.stop(); throw z ? new Error(z) : e; } finally { UP.dl = null; document.removeEventListener('visibilitychange', seen); freeCanvas(band); iaRest(); try { lock && lock.release(); } catch (e) { } }
+}
+const iaUpKinds = () => { const e = upSet().eng; return HAS_GPU && !/^(ort|cpu)$/.test(e) ? ['agrandir'] : ['moteur', 'agrandir']; };
+const UP_ERR = { absent: 'fichier ia-agrandir.bin absent du site', reseau: 'téléchargement impossible (connexion ?)', corrompu: 'fichier d’IA abîmé, réessayez', lent: 'trop long sans carte graphique compatible', delai: 'la carte graphique ne répond pas' };
+// Photo portée à tw × th : par l'IA si elle est activée et utile, sinon agrandissement simple. Rend { cv, ai, why, s }
+async function growPhoto(ph, img, tw, th, ui) {
+  const k = tw / ph.w, mix = clamp(S.exp.mix == null ? 50 : +S.exp.mix, 0, 100) / 100, key = `${tw}x${th}|${mix}`; if (k < UP.MIN || !upOn()) return { cv: growPlain(img, tw, th), ai: false, why: '' };
+  if (ph.upC && ph.upC.key === key) { try { const u = URL.createObjectURL(ph.upC.b), im = await loadImg(u), cv = growPlain(im, tw, th); im.src = ''; URL.revokeObjectURL(u); return { cv, ai: true, why: '', s: 0 }; } catch (e) { ph.upC = null; } }
+  if (MOBILE) [LENS, RT, FX].forEach(e => e.release()); const t = Date.now(), run = _iaChain.then(() => iaEnlarge(img, tw, th, mix, ui)); _iaChain = run.catch(() => { });
+  try {
+    const cv = await run; if (/png|webp|gif|avif/i.test((ph.file && ph.file.type) || '')) { const g = cv.getContext('2d'); g.globalCompositeOperation = 'destination-in'; g.imageSmoothingQuality = 'high'; g.drawImage(img, 0, 0, tw, th); g.globalCompositeOperation = 'source-over'; } // transparence conservée
+    else cv.toBlob(b => { if (b) ph.upC = { key, b }; }, 'image/jpeg', 0.97); // un nouvel export à la même taille sera immédiat
+    return { cv, ai: true, why: '', s: (Date.now() - t) / 1000 };
+  } catch (e) { if (e.message === 'tout') throw e; return { cv: growPlain(img, tw, th), ai: false, why: e.message === 'sans' ? '' : UP_ERR[e.message] || 'l’IA n’a pas abouti sur cet appareil' }; }
+}
+
+// ---------- fichiers : résolution (dpi) et profil sRGB écrits dedans ----------
+let _icc = null;
+function iccSRGB() { // profil sRGB v2 (matrice + courbe), construit ici
+  if (_icc) return _icc; const s4 = s => [...s].map(c => c.charCodeAt(0)), be = (v, n) => Array.from({ length: n }, (_, i) => v / 2 ** (8 * (n - 1 - i)) & 255), fx = v => be((Math.round(v * 65536) + 4294967296) % 4294967296, 4), xyz = a => [...s4('XYZ '), 0, 0, 0, 0, ...a.flatMap(fx)];
+  const nm = 'sRGB', curv = [...s4('curv'), 0, 0, 0, 0, ...be(1024, 4)]; for (let i = 0; i < 1024; i++) { const c = i / 1023; curv.push(...be(Math.round(65535 * (c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4)), 2)); }
+  const desc = [...s4('desc'), 0, 0, 0, 0, ...be(nm.length + 1, 4), ...s4(nm), 0, ...new Array(78).fill(0)], T = [['desc', desc], ['cprt', [...s4('text'), 0, 0, 0, 0, ...s4('CC0'), 0]], ['wtpt', xyz([0.9642, 1, 0.8249])], ['rXYZ', xyz([0.43607, 0.22249, 0.01392])], ['gXYZ', xyz([0.38515, 0.71687, 0.09708])], ['bXYZ', xyz([0.14307, 0.06061, 0.7141])], ['rTRC', curv], ['gTRC', 0], ['bTRC', 0]];
+  let o = 128 + 4 + 12 * T.length; const dir = [...be(T.length, 4)], body = []; let last = null; for (const [k, d] of T) { if (d) { while (o % 4) { o++; body.push(0); } last = [o, d.length]; body.push(...d); o += d.length; } dir.push(...s4(k), ...be(last[0], 4), ...be(last[1], 4)); }
+  const head = [...be(o, 4), 0, 0, 0, 0, 2, 0x10, 0, 0, ...s4('mntrRGB XYZ '), ...be(2026, 2), 0, 1, 0, 1, 0, 0, 0, 0, 0, 0, ...s4('acsp'), ...new Array(28).fill(0), ...fx(0.9642), ...fx(1), ...fx(0.8249), ...new Array(48).fill(0)]; return _icc = new Uint8Array([...head, ...dir, ...body]);
+}
+async function stampJpeg(blob, dpi) {
+  const u = new Uint8Array(await blob.arrayBuffer()), d = Math.max(1, Math.round(dpi)), icc = iccSRGB(), n = icc.length + 16; let o = 2; if (u[2] === 255 && u[3] === 0xE0) o = 4 + (u[4] << 8 | u[5]);
+  let has = false; for (let p = o; p + 4 < u.length && u[p] === 255 && u[p + 1] !== 0xDA; p += 2 + (u[p + 2] << 8 | u[p + 3])) if (u[p + 1] === 0xE2 && u[p + 4] === 73 && u[p + 5] === 67) has = true;
+  return new Blob([u.subarray(0, 2), new Uint8Array([255, 0xE0, 0, 16, 74, 70, 73, 70, 0, 1, 1, 1, d >> 8, d & 255, d >> 8, d & 255, 0, 0]), ...(has ? [] : [new Uint8Array([255, 0xE2, n >> 8, n & 255, ...[...'ICC_PROFILE'].map(c => c.charCodeAt(0)), 0, 1, 1]), icc]), u.subarray(o)], { type: 'image/jpeg' });
+}
+async function stampPng(blob, dpi) {
+  const u = new Uint8Array(await blob.arrayBuffer()), be = v => [v >>> 24, v >>> 16 & 255, v >>> 8 & 255, v & 255], ck = (t, d) => { const b = new Uint8Array([...[...t].map(c => c.charCodeAt(0)), ...d]); return [...be(d.length), ...b, ...be(crc32(b))]; }, m = Math.round(dpi / 0.0254);
+  let has = false; for (let p = 33; p + 8 < u.length;) { const n = (u[p] << 24 | u[p + 1] << 16 | u[p + 2] << 8 | u[p + 3]) >>> 0, t = String.fromCharCode(u[p + 4], u[p + 5], u[p + 6], u[p + 7]); if (t === 'IDAT') break; if (/sRGB|iCCP/.test(t)) has = true; p += 12 + n; }
+  return new Blob([u.subarray(0, 33), new Uint8Array([...(has ? [] : ck('sRGB', [0])), ...ck('pHYs', [...be(m), ...be(m), 1])]), u.subarray(33)], { type: 'image/png' });
+}
+async function tiffOf(cv, dpi) { // TIFF non compressé, lu par tous les imprimeurs ; écrit par bandes pour ménager la mémoire
+  const W = cv.width, H = cv.height, g = cv.getContext('2d'), R = Math.max(1, Math.min(H, Math.floor(4e6 / (3 * W)))), n = Math.ceil(H / R), icc = iccSRGB(), sw = [...'Encadreur'].map(c => c.charCodeAt(0)).concat(0), nt = 16, at = 8 + 2 + 12 * nt + 4;
+  const bps = at, xr = bps + 6, yr = xr + 8, so = yr + 8, sc = so + 4 * n, sf = sc + 4 * n, ic = sf + sw.length + (sw.length & 1), data = ic + icc.length + (icc.length & 1), hd = new DataView(new ArrayBuffer(data)); let p = 10; hd.setUint16(0, 0x4949); hd.setUint16(2, 42, true); hd.setUint32(4, 8, true); hd.setUint16(8, nt, true);
+  const tag = (t, ty, c, v) => { hd.setUint16(p, t, true); hd.setUint16(p + 2, ty, true); hd.setUint32(p + 4, c, true); if (ty === 3 && c === 1) hd.setUint16(p + 8, v, true); else hd.setUint32(p + 8, v, true); p += 12; }, len = i => 3 * W * Math.min(R, H - i * R);
+  tag(256, 4, 1, W); tag(257, 4, 1, H); tag(258, 3, 3, bps); tag(259, 3, 1, 1); tag(262, 3, 1, 2); tag(273, 4, n, n > 1 ? so : data); tag(274, 3, 1, 1); tag(277, 3, 1, 3); tag(278, 4, 1, R); tag(279, 4, n, n > 1 ? sc : len(0)); tag(282, 5, 1, xr); tag(283, 5, 1, yr); tag(284, 3, 1, 1); tag(296, 3, 1, 2); tag(305, 2, sw.length, sf); tag(34675, 7, icc.length, ic);
+  [0, 2, 4].forEach(i => hd.setUint16(bps + i, 8, true)); [xr, yr].forEach(q => { hd.setUint32(q, Math.round(dpi * 100), true); hd.setUint32(q + 4, 100, true); }); let o = data; for (let i = 0; i < n; i++) { hd.setUint32(so + 4 * i, o, true); hd.setUint32(sc + 4 * i, len(i), true); o += len(i); } new Uint8Array(hd.buffer).set(sw, sf); new Uint8Array(hd.buffer).set(icc, ic);
+  const parts = [hd.buffer]; for (let i = 0; i < n; i++) { const d = g.getImageData(0, i * R, W, Math.min(R, H - i * R)).data, b = new Uint8Array(len(i)); for (let a = 0, q = 0; q < b.length; a += 4, q += 3) { b[q] = d[a]; b[q + 1] = d[a + 1]; b[q + 2] = d[a + 2]; } parts.push(new Blob([b])); if (i % 8 === 7) await sleep(0); }
+  return new Blob(parts, { type: 'image/tiff' });
+}
+
+// ---------- écran d'export : feuille en réduction, carte de l'agrandissement, essai sur un détail ----------
+function drawSheet(cv, ph, R) {
+  const dpr = Math.min(3, window.devicePixelRatio || 1), s = 96 * dpr / Math.max(R.W, R.H), g = (cv.width = Math.max(2, Math.round(R.W * s)), cv.height = Math.max(2, Math.round(R.H * s)), ctx2d(cv)); cv.style.width = cv.width / dpr + 'px'; cv.style.height = cv.height / dpr + 'px';
+  g.fillStyle = '#fff'; g.fillRect(0, 0, cv.width, cv.height); const src = ph === curPhoto() && ph.prev ? fxSrc(ph) || ph.prev : ph.thumb; g.save(); g.setTransform(R.k * s, 0, 0, R.k * s, R.dx * s, R.dy * s); g.beginPath(); g.rect(0, 0, R.L.W, R.L.H); g.clip(); drawFrame(g, R.L, R.P, src, toksOf(ph)); drawLayers(g, R.L, S.layers, R.k * s, toksOf(ph)); g.restore();
+}
+const LP = { ph: null, x: 0.5, y: 0.5, on: false, tok: 0 };
+function upCard(box, ph, R) {
+  const E = S.exp, why = upCan(), on = upOn(), d = document.createElement('div'), t = upTime(ph); d.className = 'ia-card up'; if (why === 'pack') return;
+  if (why) { d.innerHTML = `<div class="ia-t"><b>Agrandissement par IA</b><span>${{ file: 'Disponible avec l’app en ligne (GitHub Pages ou installée), pas avec index.html ouvert directement.', ios: 'Sur iPhone, iPad et Mac, il faut iOS 26 / macOS 26 ou plus récent.', old: 'Ce navigateur est trop ancien : mettez-le à jour.' }[why]} En attendant : agrandissement simple.</span></div>`; box.appendChild(d); return; }
+  const U = upSet(), slow = upSlow(), info = [t ? `≈ ${fmtDur(t)} pour cette photo` : '', slow ? 'calcul sur le processeur, sans carte graphique compatible' : '', U.ms ? '' : `${UP.MB} Mo à télécharger, une seule fois`].filter(Boolean).join(' · ');
+  d.innerHTML = `<label class="switch"><span><b>Agrandir avec l’IA</b><small>Contours et textes nets, sur votre appareil</small></span><input type="checkbox" id="eAi" ${on ? 'checked' : ''}></label>${U.crash && !on ? '<span class="dim">Le dernier essai avait saturé la mémoire de l’appareil.</span>' : ''}${info ? `<span class="dim">${info}</span>` : ''}
+    ${on ? `<div class="ctl-h" style="margin:10px 0 6px"><label>Rendu <span class="hintin">naturel ↔ net</span></label><output id="eMixO">${E.mix}</output></div><input type="range" id="eMix" min="0" max="100" step="5" value="${E.mix}"><div class="hint">Vers « naturel » : garde le grain et la texture de la peau. Vers « net » : contours plus francs, bruit effacé.</div>
+      <div class="lp" ${LP.on ? '' : 'hidden'}><div><canvas></canvas><span>Simple</span></div><div><canvas></canvas><span>IA</span><em></em></div></div><div class="hint lph" ${LP.on ? '' : 'hidden'}>Glissez l’image pour changer d’endroit.</div>
+      <div class="row-btns"><button class="btn sec" id="eTry">${LP.on ? 'Fermer l’essai' : 'Essayer sur un détail'}</button></div>` : ''}`;
+  box.appendChild(d); d.querySelector('#eAi').onchange = e => { E.ai = e.target.checked; if (E.ai) { U.crash = 0; iaSave(); } persist(); renderExport(); };
+  const mx = d.querySelector('#eMix'); if (!mx) return; setFill(mx); mx.oninput = () => { setFill(mx); E.mix = +mx.value; d.querySelector('#eMixO').textContent = mx.value; }; mx.onchange = () => { persist(); if (LP.on) loupe(d, ph, R); };
+  d.querySelector('#eTry').onclick = () => { LP.on = !LP.on; if (!LP.on) LP.tok++; renderExport(); };
+  if (LP.on) { if (LP.ph !== ph) { LP.ph = ph; LP.x = 0.5; LP.y = 0.45; const f = ph.face && ph.face.faces && ph.face.faces[0]; if (f) { try { const c = faceFrame(f, ph.w, ph.h).mid; LP.x = c[0] / ph.w; LP.y = c[1] / ph.h; } catch (e) { } } } loupe(d, ph, R); loupeDrag(d, ph, R); }
+}
+function loupeGeo(d, ph, R) { // zone de la photo montrée, à la taille du fichier exporté
+  const cs = d.querySelectorAll('.lp canvas'), css = Math.max(60, Math.floor((d.clientWidth - 24 - 8) / 2)), q = Math.min(1.5, window.devicePixelRatio || 1), W = Math.round(css * q), rw = Math.min(ph.w, W / R.k), rh = Math.min(ph.h, W / R.k), x = clamp(LP.x * ph.w - rw / 2, 0, ph.w - rw), y = clamp(LP.y * ph.h - rh / 2, 0, ph.h - rh), m = 18;
+  const a = Math.max(0, Math.floor(x - m)), b = Math.max(0, Math.floor(y - m)), c = Math.min(ph.w, Math.ceil(x + rw + m)), e = Math.min(ph.h, Math.ceil(y + rh + m)); return { cs, css, W, x, y, a, b, w: c - a, h: e - b, tw: Math.round((c - a) * R.k), th: Math.round((e - b) * R.k) };
+}
+const loupeCrop = (ph, G) => { const c = mkCanvas(G.w, G.h); ctx2d(c).drawImage(ph.img, G.a, G.b, G.w, G.h, 0, 0, G.w, G.h); return c; };
+function loupePut(cv, G, R, big) { cv.width = cv.height = G.W; cv.style.width = cv.style.height = G.css + 'px'; const g = ctx2d(cv); g.drawImage(big, -(G.x - G.a) * R.k, -(G.y - G.b) * R.k); }
+async function loupe(d, ph, R) {
+  if (!ph.img) return; const my = ++LP.tok, G = loupeGeo(d, ph, R), crop = loupeCrop(ph, G), em = d.querySelector('.lp em'), old = growPlain(crop, G.tw, G.th); loupePut(G.cs[0], G, R, old); loupePut(G.cs[1], G, R, old); freeCanvas(old); em.textContent = 'calcul…'; await sleep(160); if (my !== LP.tok) return;
+  const run = _iaChain.then(() => my !== LP.tok ? null : iaEnlarge(crop, G.tw, G.th, S.exp.mix / 100, { stop: () => my !== LP.tok ? 'sans' : '', dl: m => { em.textContent = `${fmtNum(Math.round(m.done / 1e5) / 10)} / ${fmtNum(Math.round(m.total / 1e5) / 10)} Mo`; } })); _iaChain = run.catch(() => { });
+  try { const big = await run; if (big && my === LP.tok) { loupePut(G.cs[1], G, R, big); em.textContent = ''; } if (big) freeCanvas(big); } catch (e) { if (my === LP.tok && e.message !== 'sans') em.textContent = UP_ERR[e.message] || 'échec sur cet appareil'; } finally { freeCanvas(crop); }
+}
+function loupeDrag(d, ph, R) {
+  const z = d.querySelector('.lp'); let p = null; z.onpointerdown = e => { p = [e.clientX, e.clientY, LP.x, LP.y]; z.setPointerCapture(e.pointerId); e.preventDefault(); };
+  z.onpointermove = e => { if (!p) return; const G = loupeGeo(d, ph, R), f = G.W / G.css / R.k; LP.x = clamp(p[2] - (e.clientX - p[0]) * f / ph.w, 0, 1); LP.y = clamp(p[3] - (e.clientY - p[1]) * f / ph.h, 0, 1); LP.tok++; const H = loupeGeo(d, ph, R), c = loupeCrop(ph, H), b = growPlain(c, H.tw, H.th); loupePut(H.cs[0], H, R, b); loupePut(H.cs[1], H, R, b); d.querySelector('.lp em').textContent = ''; freeCanvas(b); freeCanvas(c); };
+  z.onpointerup = z.onpointercancel = () => { if (!p) return; const moved = p[2] !== LP.x || p[3] !== LP.y; p = null; if (moved) loupe(d, ph, R); };
 }
 
 // ===================== fxpanel.js (onglet Filtres) =====================
@@ -4114,7 +4376,7 @@ function redo() { if (H.i >= H.list.length) return; let e; do e = H.list[H.i++];
 function histToggle(e) { e.off = !e.off; histGo(e); toast((e.off ? 'Annulé seul : ' : 'Rétabli : ') + e.n); }
 function histJump(i) { if (i === H.i) return; H.i = clamp(i, 0, H.list.length); histGo(H.list[H.i - 1]); }
 function updUndo() { $('#btnUndo').disabled = !H.i; $('#btnRedo').disabled = H.i >= H.list.length; const u = H.list[H.i - 1], r = H.list[H.i]; $('#btnUndo').title = (u ? `Annuler « ${u.n} »` : 'Annuler') + ' (Ctrl+Z)'; $('#btnRedo').title = (r ? `Rétablir « ${r.n} »` : 'Rétablir') + ' (Ctrl+Maj+Z)'; }
-function persist() { LS.set('encadreur.v1', { frame: S.frame, layers: S.layers, exp: S.exp, presetId: S.presetId, group: S.group, adj: S.adj, fxGroup: S.fxGroup, rt: S.rt }); }
+function persist() { LS.set('encadreur.v1', { frame: S.frame, layers: S.layers, exp: S.exp, presetId: S.presetId, group: S.group, adj: S.adj, fxGroup: S.fxGroup, rt: S.rt }); sesSoon(); }
 
 // ---------- noms des opérations ----------
 let _hn = null;
@@ -4178,9 +4440,76 @@ function renderHist() {
     r.querySelector('.hgo').onclick = () => { if (k + 1 === H.i) return; histJump(k + 1); }; const t = r.querySelector('.htg'); if (t) t.onclick = () => histToggle(e); ul.appendChild(r);
   }
   const b = document.createElement('div'); b.className = 'hrow base' + (H.i ? '' : ' cur'); b.innerHTML = '<button class="hgo" title="Revenir au début"><i></i><span><b>À l’ouverture</b><small>état de départ</small></span></button>'; b.querySelector('button').onclick = () => histJump(0); ul.appendChild(b);
-  box.appendChild(ul); $('#hClose').onclick = toggleHist;
+  box.appendChild(ul); sesCard(box); $('#hClose').onclick = toggleHist;
 }
 $('#btnUndo').onclick = undo; $('#btnRedo').onclick = redo; $('#btnHist').onclick = toggleHist;
+
+// ===================== session.js (reprise automatique : photos, retouches et historique retrouvés à la réouverture) =====================
+// Tout reste dans le navigateur (IndexedDB) : le fichier de chaque photo n'est écrit qu'une fois, l'état du travail à chaque opération.
+const SES = { on: LS.get('encadreur.auto', true) !== false, ok: false, why: '', t: 0, saved: new Set(), iaV: new Map(), n: 0, wait: null, timer: 0, held: null };
+const SDB = (() => {
+  let p = null; const open = () => p || (p = new Promise((res, rej) => { if (!('indexedDB' in window)) return rej(new Error('idb')); const r = indexedDB.open('encadreur-travail', 1);
+    r.onupgradeneeded = () => { r.result.createObjectStore('photos', { keyPath: 'id' }); r.result.createObjectStore('ia', { keyPath: 'id' }); r.result.createObjectStore('etat', { keyPath: 'id' }); }; r.onsuccess = () => { r.result.onversionchange = () => { r.result.close(); p = null; }; res(r.result); }; r.onerror = () => { p = null; rej(r.error); }; r.onblocked = () => rej(new Error('bloque')); }));
+  const tx = async (s, mode, fn) => { const d = await open(); return new Promise((res, rej) => { const t = d.transaction(s, mode), q = fn(t.objectStore(s)); t.oncomplete = () => res(q && q.result); t.onerror = () => rej(t.error); t.onabort = () => rej(t.error || new Error('abort')); }); };
+  return { get: (s, id) => tx(s, 'readonly', o => o.get(id)), keys: s => tx(s, 'readonly', o => o.getAllKeys()), put: (s, v) => tx(s, 'readwrite', o => o.put(v)), del: (s, id) => tx(s, 'readwrite', o => o.delete(id)), clear: s => tx(s, 'readwrite', o => o.clear()) };
+})();
+// Un seul onglet enregistre à la fois : le verrou est rendu tout seul à la fermeture de la page
+function sesLock() {
+  if (SES.lock || !navigator.locks || !navigator.locks.request) return Promise.resolve(true);
+  return new Promise(res => { const c = new AbortController(), t = setTimeout(() => { c.abort(); res(false); }, 1500); navigator.locks.request('encadreur-travail', { signal: c.signal }, () => { clearTimeout(t); SES.lock = true; res(true); return new Promise(() => { }); }).catch(() => { clearTimeout(t); res(false); }); });
+}
+const sesFail = e => { SES.why = /quota/i.test((e && e.name) || '') || /quota/i.test((e && e.message) || '') ? 'place' : 'erreur'; console.warn('Reprise automatique :', e); if (S.tab === 'hist') renderHist(); };
+async function sesPhoto(ph) { // le fichier d'origine (copie en mémoire : plus sûr que le Blob dans Safari), puis sa vignette
+  if (!SES.ok || SES.saved.has(ph.id)) return; SES.saved.add(ph.id);
+  try { const th = await new Promise(r => ph.thumb.toBlob(r, 'image/jpeg', 0.95)); await SDB.put('photos', { id: ph.id, name: ph.name, type: ph.file.type || '', buf: await ph.file.arrayBuffer(), exif: ph.exif, w: ph.w, h: ph.h, pal: ph.pal, th: th ? await th.arrayBuffer() : null }); } catch (e) { SES.saved.delete(ph.id); sesFail(e); }
+}
+async function sesWrite() {
+  clearTimeout(SES.timer); SES.timer = 0; if (!SES.ok) return; if (SES.wait) { SES.again = true; return; } let done; SES.wait = new Promise(r => { done = r; });
+  try {
+    sesPrune(); for (const ph of ALL.slice()) await sesPhoto(ph);
+    const st = { id: 's', v: 1, t: Date.now(), all: ALL.map(p => p.id), cur: curPhoto() ? curPhoto().id : '', base: [...H.base], list: H.list.map(e => ({ ...e })), i: H.i, exp: { ...S.exp }, group: S.group, fxGroup: S.fxGroup };
+    if (ALL.length) await SDB.put('etat', st); else await SDB.del('etat', 's');
+    for (const ph of ALL.slice()) if (ph.ia && ph.ia.d && SES.iaV.get(ph.id) !== ph.ia.v) { SES.iaV.set(ph.id, ph.ia.v); await SDB.put('ia', { id: ph.id, d: ph.ia.d, m: ph.ia.m || null, ep: ph.ia.ep, gpu: ph.ia.gpu, ms: ph.ia.ms, pack: IA_ID }); }
+    const keep = new Set(st.all); for (const k of await SDB.keys('photos')) if (!keep.has(k)) { await SDB.del('photos', k); await SDB.del('ia', k); SES.saved.delete(k); SES.iaV.delete(k); }
+    SES.t = st.t; if (SES.why) SES.why = '';
+  } catch (e) { sesFail(e); } SES.wait = null; done(); if (SES.again) { SES.again = false; sesSoon(300); }
+}
+const sesSoon = ms => { if (!SES.ok) return; clearTimeout(SES.timer); SES.timer = setTimeout(sesWrite, ms || 700); };
+document.addEventListener('visibilitychange', () => { if (document.hidden && SES.timer) sesWrite(); }); addEventListener('pagehide', () => { if (SES.timer) sesWrite(); });
+async function sesClear() { try { await Promise.all(['photos', 'ia', 'etat'].map(s => SDB.clear(s))); } catch (e) { } SES.saved.clear(); SES.iaV.clear(); SES.t = 0; SES.held = null; }
+// Photos retirées que plus aucune opération ne peut remettre : oubliées
+function sesPrune() { const m = new Set(); H.list.forEach(e => e.d.forEach(x => { if (x[0].startsWith('x.')) m.add(x[0].slice(2)); })); for (let i = ALL.length - 1; i >= 0; i--) { const id = ALL[i].id; if (!ALL[i].removed || m.has(id)) continue; ALL.splice(i, 1); [H.base, H.cur].forEach(M => [...M.keys()].forEach(k => { if (k.split('.')[1] === id && /^[xpg]\./.test(k)) M.delete(k); })); } }
+async function sesLoad(st) {
+  const img = b => new Promise((res, rej) => { const u = URL.createObjectURL(b), im = new Image(); im.onload = () => { URL.revokeObjectURL(u); res(im); }; im.onerror = () => { URL.revokeObjectURL(u); rej(new Error('vignette')); }; im.src = u; }), L = [];
+  for (const id of st.all) {
+    const r = await SDB.get('photos', id); if (!r || !r.buf) continue; const ph = { id: r.id, name: r.name, file: new File([r.buf], r.name, { type: r.type }), exif: r.exif || {}, w: r.w, h: r.h, pal: r.pal }; r.buf = null;
+    try { ph.thumb = scaled(await img(r.th ? new Blob([r.th], { type: 'image/jpeg' }) : ph.file), 360); } catch (e) { continue; } if (!ph.pal) ph.pal = paletteOf(ph.thumb);
+    const ia = await SDB.get('ia', id).catch(() => null); if (ia && ia.d && ia.pack === IA_ID) { ph.ia = { v: 1, ms: ia.ms || 0, d: ia.d, m: ia.m || undefined, ep: ia.ep, gpu: ia.gpu }; SES.iaV.set(id, 1); } SES.saved.add(id); L.push(ph);
+  }
+  if (!L.length) return 0; ALL.push(...L); if (st.exp) S.exp = { ...S.exp, ...st.exp }; if (st.group) S.group = st.group; if (st.fxGroup) S.fxGroup = st.fxGroup;
+  H.base = new Map(st.base); H.list = st.list || []; H.i = clamp(st.i || 0, 0, H.list.length); const m = histState(H.i); m.forEach((j, k) => { const p = k.split('.'); if (p[0] === 'p') { try { _editN = Math.max(_editN, JSON.parse(j).n || 0); } catch (e) { } } }); H.list.forEach(e => e.d.forEach(x => { if (x[0].startsWith('p.')) _editN = Math.max(_editN, +x[0].split('.')[3] || 0); }));
+  const gone = new Set([...m.keys()].filter(k => k.startsWith('x.')).map(k => k.slice(2))); ALL.forEach(p => { p.removed = gone.has(p.id); }); S.photos = ALL.filter(p => !p.removed); S.cur = -1; histApply(m); H.cur = histFlat(); updUndo();
+  const k = Math.max(0, S.photos.findIndex(p => p.id === st.cur)); if (S.photos.length) await selectPhoto(k); else photoChanged(); refreshAll(); renderPStrip(); return S.photos.length;
+}
+// Au lancement. Si la reprise précédente a fait fermer la page, on ne recommence pas toute seule : la boucle serait sans fin.
+async function sesStart() {
+  if (!SES.on) return; if (!(await sesLock())) { SES.why = 'onglet'; if (S.tab === 'hist') renderHist(); return; } SES.ok = true; let st = null; try { st = await SDB.get('etat', 's'); } catch (e) { SES.ok = false; sesFail(e); return; }
+  if (!st || st.v !== 1 || !st.all.length || ALL.length) return; if (LS.get('encadreur.reprise', 0)) { SES.held = st; SES.ok = false; SES.why = 'pause'; sesAsk(); return; }
+  LS.set('encadreur.reprise', 1); try { const n = await sesLoad(st); if (n) toast(`Travail repris : ${n} photo${n > 1 ? 's' : ''}`); SES.t = st.t; } catch (e) { console.warn(e); toast('Le travail précédent n’a pas pu être repris'); } finally { setTimeout(() => LS.set('encadreur.reprise', 0), 2500); }
+}
+function sesAsk() { // dans l'écran d'accueil : reprendre ou effacer
+  const e = $('#empty'); if (!e || !SES.held || $('#sesAsk')) return; const d = document.createElement('div'); d.id = 'sesAsk'; d.className = 'ses-ask'; d.innerHTML = '<b>Votre travail précédent est gardé</b><span>L’app s’était fermée pendant sa reprise.</span><div class="row-btns"><button class="btn pri">Reprendre</button><button class="btn sec">Effacer</button></div>'; const [a, b] = d.querySelectorAll('button');
+  a.onclick = async () => { const st = SES.held; SES.held = null; d.remove(); SES.ok = true; SES.why = ''; busy('Reprise du travail…'); try { await sesLoad(st); } finally { busy(); LS.set('encadreur.reprise', 0); } }; b.onclick = async () => { d.remove(); await sesClear(); LS.set('encadreur.reprise', 0); SES.ok = true; SES.why = ''; sesSoon(100); }; e.appendChild(d);
+}
+async function sesNew() { // nouveau travail : tout est effacé de cet appareil, les réglages restent
+  releaseFull(curPhoto()); clearTimeout(SES.timer); S.photos = []; S.cur = -1; ALL.length = 0; await sesClear(); histReset(); photoChanged(); refreshAll(); toast('Nouveau travail : photos et historique effacés de cet appareil');
+}
+function sesCard(box) { // dans le panneau Historique
+  const d = document.createElement('div'), hm = t => new Date(t).toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' }), msg = { onglet: 'Encadreur est déjà ouvert dans un autre onglet : ce travail-ci n’est pas enregistré.', place: 'Plus assez de place dans le navigateur : la reprise est incomplète.', erreur: 'Ce navigateur refuse l’enregistrement (navigation privée ?).', pause: 'Reprise en attente.' }[SES.why]; d.className = 'ses';
+  d.innerHTML = `<label class="switch"><span><b>Reprise automatique</b><small>${!SES.on ? 'Désactivée : tout est perdu à la fermeture' : msg || (SES.t ? `Enregistré à ${hm(SES.t)}, sur cet appareil seulement` : 'Photos, retouches et historique, sur cet appareil')}</small></span><input type="checkbox" ${SES.on ? 'checked' : ''}></label>${ALL.length ? '<button class="btn sec" id="sesNew">Nouveau travail</button>' : ''}`;
+  d.querySelector('input').onchange = async e => { SES.on = e.target.checked; LS.set('encadreur.auto', SES.on); if (SES.on) { SES.why = ''; SES.ok = await sesLock(); if (!SES.ok) SES.why = 'onglet'; await sesWrite(); } else { SES.ok = false; clearTimeout(SES.timer); await sesClear(); toast('Copie de travail effacée de cet appareil'); } renderHist(); };
+  const n = d.querySelector('#sesNew'); if (n) n.onclick = () => { if (n.dataset.sure) sesNew(); else { n.dataset.sure = 1; n.textContent = 'Toucher encore pour tout effacer'; n.classList.add('warn'); setTimeout(() => { if (n.isConnected) { delete n.dataset.sure; n.textContent = 'Nouveau travail'; n.classList.remove('warn'); } }, 3500); } }; box.appendChild(d);
+}
 
 // ===================== panels.js (interface des onglets) =====================
 const ICON = {
@@ -4591,17 +4920,28 @@ function installHint() {
   return '<div class="callout"><b>Installer l’app</b> — Chrome / Edge : icône d’installation dans la barre d’adresse (ou menu ⋮ → Installer). Sur iPhone : Safari → Partager → « Sur l’écran d’accueil ».</div>';
 }
 function renderExport() {
-  const box = $('#expCtrls'), ph = curPhoto(), E = S.exp;
-  let dims = '—';
-  if (ph) { const L = layoutFor(ph.w, ph.h, S.frame), s = exportScale(L); dims = `${Math.round(L.W * s)} × ${Math.round(L.H * s)} px`; }
+  const box = $('#expCtrls'), ph = curPhoto(), E = S.exp, z = String(E.size), mode = z === 'print' || z === 'orig' ? z : z[0] === 'x' ? 'x' : 'web', R = ph ? outPlan(ph) : null, F = E.fmt, top = $('.body').scrollTop;
+  const seg = (k, L, v) => `<div class="seg" data-k="${k}">${L.map(([a, b]) => `<button data-v="${a}"${String(v) === String(a) ? ' class="on"' : ''}>${b}</button>`).join('')}</div>`, need = !!R && R.k >= UP.MIN && (mode === 'x' || mode === 'print');
+  let size = '';
+  if (mode === 'web') size = `<div class="sub">${seg('web', [['4096', '4096'], ['2048', '2048'], ['1080', '1080']], z)}</div><div class="hint">Plus grand côté, en pixels. 2048 convient très bien à Facebook et Instagram.</div>`;
+  if (mode === 'x') size = `<div class="sub">${seg('fac', [['x1.5', '×1,5'], ['x2', '×2'], ['x3', '×3'], ['x4', '×4']], z)}</div>${R && R.full ? `<div class="hint">Limité à ${R.W} × ${R.H} px${IS_IOS ? ' : maximum accepté par l’iPhone (~16 Mpx)' : ''}.</div>` : ''}`;
+  if (mode === 'print') {
+    const p = paperOf(), q = R && printScore(R), dot = k => { if (!ph || k === 'perso') return ''; const r = outPlan(ph, k, paperOf(k).rec); return `<i class="qd ${printScore(r).c}"></i>`; };
+    size = `<div class="chips wrap papers">${PAPERS.map(x => `<button class="chip${x[0] === p.k ? ' on' : ''}" data-p="${x[0]}">${dot(x[0])}${x[1]}</button>`).join('')}</div>
+      ${p.k === 'perso' ? `<div class="cust"><label>Côtés <input type="number" id="ePw" min="2" max="2000" step="0.1" inputmode="decimal" value="${E.pw}"></label> × <label><input type="number" id="ePh" min="2" max="2000" step="0.1" inputmode="decimal" value="${E.ph}"> cm</label></div>` : ''}
+      ${R ? `<div class="sheetrow"><div class="sheetbox"><canvas id="eSheet"></canvas></div><div class="sheetinf"><b>${/^A/.test(p.n) ? p.n + ' · ' : ''}${cmLabel(R.cm)}</b><span class="q ${q.c}"><i class="qd ${q.c}"></i>${q.t}</span><span class="dim">${R.k >= UP.MIN ? `photo agrandie ×${fx1(R.k)}${q.ai ? ' par l’IA' : ''}` : 'la photo a assez de pixels'}</span></div></div>` : ''}
+      <div class="ctl-h" style="margin-top:12px"><label>Sur la feuille</label></div>${seg('fit', FITS, fitOf())}
+      <div class="hint">${{ cadre: 'Le fond du cadre remplit toute la feuille, rien n’est coupé.', remplir: 'L’image couvre toute la feuille : ce qui dépasse est coupé.', blanc: 'Image entière, le reste de la feuille reste blanc.' }[fitOf()]}</div>
+      <div class="ctl-h" style="margin-top:12px"><label>Résolution</label><output id="eDpiO">${Math.round(R ? R.dpi : E.dpi)} dpi</output></div><input type="range" id="eDpi" min="20" max="400" step="10" value="${E.dpi}">
+      <div class="hint">Conseillé pour ce format : ${p.rec} dpi${p.rec < 200 ? ', car un grand format se regarde de loin' : ''}.${R && R.full ? ` Ramené à ${Math.round(R.dpi)} dpi : limite ${IS_IOS ? 'de l’iPhone (~16 Mpx), la taille en cm reste exacte' : 'du navigateur, la taille en cm reste exacte'}.` : ''}</div>`;
+  }
   box.innerHTML = `
-    <div class="ctl"><div class="ctl-h"><label>Format</label></div><div class="seg" data-k="fmt"><button data-v="jpeg">JPEG</button><button data-v="png">PNG</button></div>
-      <div class="hint">JPEG : léger, parfait pour partager. PNG : sans perte, plus lourd, garde la transparence (coins arrondis sans marge).</div></div>
-    <div class="ctl" id="eQ" style="${E.fmt === 'png' ? 'display:none' : ''}"><div class="ctl-h"><label>Qualité JPEG</label><output>${E.q} %</output></div><input type="range" min="60" max="100" step="1" value="${E.q}"></div>
-    <div class="ctl"><div class="ctl-h"><label>Taille (plus grand côté)</label><output>${dims}</output></div>
-      <div class="seg" data-k="size"><button data-v="orig">Originale</button><button data-v="4096">4096</button><button data-v="2048">2048</button><button data-v="1080">1080</button></div>
-      <div class="hint">2048 px convient très bien à Facebook et Instagram.${IS_IOS ? ' Sur iPhone, Safari plafonne les très grandes images à ~16 Mpx.' : ''}</div></div>
-    <div class="ctl"><div class="ctl-h"><label>Nom du fichier</label><output id="eExt">.${E.fmt === 'png' ? 'png' : 'jpg'}</output></div>
+    <div class="ctl"><div class="ctl-h"><label>Taille</label><output>${R ? `${R.W} × ${R.H} px` : '—'}</output></div>${seg('size', [['orig', 'Originale'], ['web', 'Web'], ['x', 'Agrandir'], ['print', 'Imprimer']], mode)}${size}</div>
+    ${need ? '<div id="eUp"></div>' : ''}
+    <div class="ctl"><div class="ctl-h"><label>Format</label></div>${seg('fmt', [['jpeg', 'JPEG'], ['png', 'PNG'], ['tiff', 'TIFF']], F)}
+      <div class="hint">${{ jpeg: 'Léger, parfait pour partager et pour la plupart des labos photo.', png: 'Sans perte, plus lourd, garde la transparence (coins arrondis sans marge).', tiff: `Sans perte, pour l’imprimeur${R ? ` · environ ${fmtBytes(R.W * R.H * 3)}` : ''}. Il convertit en CMJN avec son propre profil.` }[F]}${mode === 'print' && F !== 'tiff' ? ' La résolution est écrite dans le fichier.' : ''}</div></div>
+    <div class="ctl" id="eQ" style="${F === 'jpeg' ? '' : 'display:none'}"><div class="ctl-h"><label>Qualité JPEG</label><output>${E.q} %</output></div><input type="range" min="60" max="100" step="1" value="${E.q}"></div>
+    <div class="ctl"><div class="ctl-h"><label>Nom du fichier</label><output id="eExt">.${{ png: 'png', tiff: 'tif' }[F] || 'jpg'}</output></div>
       <input type="text" id="eName" value="${esc(E.name || '{nom}_cadre')}" spellcheck="false" autocapitalize="off" autocomplete="off">
       <div class="tokens" style="margin-top:6px"><button data-t="{nom}">Nom d’origine</button><button data-t="{n}">Numéro</button><button data-t="{date}">Date</button></div>
       <div class="hint">Aperçu : <b id="eNameP"></b></div></div>
@@ -4610,14 +4950,14 @@ function renderExport() {
       ${S.photos.length > 1 ? `<button class="btn sec wide" id="eAll">Exporter les ${S.photos.length} photos</button>` : ''}
     </div>
     ${installHint()}
-    <p class="note" style="margin-top:14px">Encadreur ${APP_VERSION} · fonctionne hors connexion · aucune image ne quitte votre appareil.</p>`;
-  box.querySelectorAll('.seg[data-k]').forEach(seg => {
-    const k = seg.dataset.k;
-    seg.querySelectorAll('button').forEach(b => {
-      b.classList.toggle('on', String(E[k]) === b.dataset.v);
-      b.onclick = () => { E[k] = b.dataset.v; persist(); renderExport(); };
-    });
-  });
+    <p class="note" style="margin-top:14px">Encadreur ${APP_VERSION} · fonctionne hors connexion · aucune image ne quitte votre appareil.${SES.ok ? ' Votre travail est enregistré automatiquement dans ce navigateur ; pour l’effacer : bouton horloge, « Nouveau travail ».' : ''}</p>`;
+  const redo = () => { persist(); renderExport(); invalidate(); };
+  box.querySelectorAll('.seg[data-k]').forEach(sg => { const k = sg.dataset.k; sg.querySelectorAll('button').forEach(b => { b.onclick = () => { const v = b.dataset.v;
+    if (k === 'size') E.size = v === 'web' ? E.web || '2048' : v === 'x' ? E.fac || 'x2' : v; else if (k === 'web') E.size = E.web = v; else if (k === 'fac') E.size = E.fac = v; else E[k] = v; redo(); }; }); });
+  box.querySelectorAll('[data-p]').forEach(b => { b.onclick = () => { E.paper = b.dataset.p; E.dpi = paperOf().rec; redo(); }; });
+  const pw = box.querySelector('#ePw'), pq = box.querySelector('#ePh'); if (pw) pw.onchange = pq.onchange = () => { const v = i => clamp(parseFloat(String(i.value).replace(',', '.')) || 0, 2, 2000); E.pw = v(pw); E.ph = v(pq); E.dpi = paperOf().rec; redo(); };
+  const dp = box.querySelector('#eDpi'); if (dp) { setFill(dp); dp.oninput = () => { setFill(dp); box.querySelector('#eDpiO').textContent = dp.value + ' dpi'; }; dp.onchange = () => { E.dpi = +dp.value; redo(); }; }
+  const sh = box.querySelector('#eSheet'); if (sh) drawSheet(sh, ph, R); if (need) upCard(box.querySelector('#eUp'), ph, R);
   const nm = box.querySelector('#eName'), nmP = () => { box.querySelector('#eNameP').textContent = ph ? outName(ph, nm.value) : outName({ name: 'IMG_0001.jpg' }, nm.value); };
   nm.oninput = () => { E.name = nm.value; nmP(); }; nm.onchange = () => { if (!nm.value.trim()) { nm.value = E.name = '{nom}_cadre'; nmP(); } persist(); }; nmP();
   box.querySelectorAll('.tokens [data-t]').forEach(b => { b.onpointerdown = e => e.preventDefault(); b.onclick = () => {
@@ -4627,6 +4967,7 @@ function renderExport() {
   q.onchange = persist;
   const one = box.querySelector('#eOne'); if (one) one.onclick = () => exportPhotos(false);
   const all = box.querySelector('#eAll'); if (all) all.onclick = () => exportPhotos(true);
+  $('.body').scrollTop = top;
 }
 
 // ---------- démarrage ----------
@@ -4647,7 +4988,7 @@ function renderExport() {
   if (S.frame.logo && !SIGS.has(S.frame.logo)) S.frame.logo = '';
   fitStandaloneViewport();
   histReset();
-  renderGroups(); setTab('frames'); renderPStrip();
+  renderGroups(); setTab('frames'); renderPStrip(); SES.ready = sesStart();
   if (window.matchMedia && matchMedia('(hover: none)').matches) $$('.hint-desk').forEach(e => { e.style.display = 'none'; });
   if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) navigator.serviceWorker.register('sw.js').catch(() => { });
 })();

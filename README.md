@@ -19,12 +19,15 @@ Petite application web (100 % locale, hors ligne, installable) pour ajouter des 
 - **Tout est réglable** : format de sortie (libre, 1:1, 4:5, 9:16…), marges, bordures, épaisseur / matière / couleur du cadre, passe-partout, fond (couleur, texture, éclairage), ombre (intensité, douceur, distance, direction), textes et légendes avec les données de la photo ({appareil}, {reglages}, {date}…). Les couleurs dominantes de la photo sont proposées automatiquement.
 - **Signatures** : import PNG ou JPG (mémorisées sur l'appareil), suppression du fond blanc ou noir, recoloration, **17 modes de fusion façon Photoshop** (Produit, Superposition, Incrustation, Lumière tamisée…), opacité, rotation, ombre, 9 positions ou glisser / pincer directement sur l'aperçu. Textes libres aussi.
 - **Mes styles** : enregistrez une combinaison cadre + signature et réappliquez-la en un geste.
+- **Agrandissement par IA** (Export → Agrandir ou Imprimer) : ×1,5 à ×4, calculé par la carte graphique de l'appareil. Curseur « naturel ↔ net », essai sur un détail avant d'exporter. ≈ 3 Mo à télécharger au premier usage.
+- **Impression** : 10×15 à A0, 4×3 m ou sur mesure ; résolution (dpi) et profil sRGB écrits dans le fichier ; JPEG, PNG ou TIFF ; fond étendu à la feuille, image recadrée ou marges blanches ; pastille verte / orange / rouge selon la qualité que permet la photo.
+- **Reprise automatique** : photos, retouches, masques et historique sont retrouvés à la réouverture. « Nouveau travail » (bouton horloge) efface tout de l'appareil.
 - **Par lot** : plusieurs photos à la fois, export de toutes (partage iPhone ou fichier .zip).
-- **Export** JPEG (qualité réglable) ou PNG, en taille originale, 4096, 2048 ou 1080 px, avec **nom de fichier personnalisable** ({nom}, {n}, {date}). Une éventuelle réduction de dimension (limite mémoire de l'iPhone) est signalée.
+- **Export** JPEG (qualité réglable), PNG ou TIFF, en taille originale, pour le web (4096, 2048 ou 1080 px), agrandi ou au format papier, avec **nom de fichier personnalisable** ({nom}, {n}, {date}). Une éventuelle réduction de dimension (limite mémoire de l'iPhone) est signalée.
 
 ## Mettre en ligne sur GitHub Pages
 1. Sur github.com, créez un dépôt **public**, par exemple `encadreur`.
-2. Décompressez le zip, puis dans le dépôt : **Add file → Upload files** → **choose your files** et sélectionnez **tous les fichiers du dossier d'un coup** (23 fichiers, aucun sous-dossier). Validez avec **Commit changes**.
+2. Décompressez le zip, puis dans le dépôt : **Add file → Upload files** → **choose your files** et sélectionnez **tous les fichiers du dossier d'un coup** (24 fichiers, aucun sous-dossier). Validez avec **Commit changes**.
    - Sur iPhone : touchez le zip dans l'app Fichiers pour le décompresser ; dans le sélecteur de GitHub, touchez **Sélectionner** pour cocher plusieurs fichiers.
    - N'envoyez pas le zip lui-même : GitHub ne le décompresse pas.
 3. **Settings → Pages** → *Source* : **Deploy from a branch**, branche `main`, dossier `/ (root)` → **Save**.
@@ -40,12 +43,12 @@ Utilisez l'adresse en ligne plutôt que le fichier `index.html` : **https://andr
 - Pour l'avoir comme une vraie application (fenêtre à part, raccourci sur le bureau / dans le menu Démarrer, hors ligne) : **Chrome** → icône d'installation à droite de la barre d'adresse (ou menu ⋮ → Caster, enregistrer et partager → Installer…) ; **Edge** → menu ⋯ → Applications → Installer ce site en tant qu'application ; **Safari sur Mac** → Fichier → Ajouter au Dock.
 - Pourquoi pas le fichier local : ouvert directement (`file://`), le navigateur bloque le chargement des modèles de détection et le mode hors ligne. Les cadres et filtres fonctionnent, mais pas la retouche du visage, les masques ni le flou sur le sujet.
 
-## Mettre à jour vers la v1.5.0
-Dans le dépôt : **Add file → Upload files**, puis envoyez ces **7 fichiers** et validez (**Commit changes**) :
+## Mettre à jour vers la v1.6.0
+Dans le dépôt : **Add file → Upload files**, puis envoyez ces fichiers et validez (**Commit changes**) :
 - à remplacer : `index.html`, `sw.js`, `README.md`
-- nouveaux (l'IA) : `ia-sujet-1.bin`, `ia-sujet-2.bin`, `ia-profondeur.bin`, `ia-moteur.bin` — chacun fait moins de 25 Mo, la limite de l'envoi par le site GitHub.
+- nouveau depuis la v1.5.0 : `ia-agrandir.bin`
 
-Les autres fichiers ne changent pas. Pour vos propres modifications ensuite, changez le numéro dans `sw.js` (`const CACHE = 'encadreur-v1.5.0'` → `v1.5.1`) pour que les appareils déjà installés récupèrent la nouvelle version.
+Les autres fichiers ne changent pas. Pour vos propres modifications ensuite, changez le numéro dans `sw.js` (`const CACHE = 'encadreur-v1.6.0'` → `v1.6.1`) pour que les appareils déjà installés récupèrent la nouvelle version.
 Sur l'iPhone, fermez complètement l'app (balayez sa carte vers le haut), puis rouvrez-la avec une connexion : la nouvelle version se charge. Sur ordinateur, rechargez la page (ou rouvrez l'app installée).
 Pour renommer l'app : modifiez `name` / `short_name` dans `manifest.webmanifest` et la balise `<title>` de `index.html`.
 
@@ -54,20 +57,26 @@ Pour renommer l'app : modifiez `name` / `short_name` dans `manifest.webmanifest`
 - **IA locale** : elle s'active dans Flou (ou Masques). Les fichiers viennent de votre site GitHub, sont vérifiés, puis gardés sur l'appareil ; vos photos ne partent nulle part. Il faut un navigateur avec WebGPU : **Chrome ou Edge à jour** sur PC, **iOS 26 ou plus récent** sur iPhone. Sans WebGPU, un PC calcule sur le processeur (environ une minute par photo) ; un iPhone plus ancien garde la détection rapide.
 - À la première utilisation, l'app vérifie sur une image d'essai que la carte graphique calcule juste ; sinon elle change de moteur toute seule. Si un téléphone manque de mémoire, elle passe en mode allégé (vraie profondeur, détourage rapide).
 - L'IA peut se tromper (objet collé au sujet, mèches très fines, verre) : zoomez, ajustez « Contour du sujet » ou corrigez au pinceau dans Masques. Low-key et High-key restent des simulations de postproduction.
+- **Reprise automatique** : une copie de vos photos et de vos réglages reste dans le navigateur de l'appareil, nulle part ailleurs. Sur un ordinateur partagé, touchez « Nouveau travail » en partant, ou désactivez la reprise (bouton horloge). Un seul onglet enregistre à la fois.
+- **Agrandissement** : l'IA redessine des contours plausibles, elle ne retrouve pas un détail absent de la photo. Sans carte graphique compatible (WebGPU), le calcul est long : il est alors désactivé par défaut et l'agrandissement est simple.
 - Pas de correction optique (distorsion, aberrations) : les JPEG ne contiennent pas les profils d'objectif nécessaires.
 - Le zoom s'appuie sur un aperçu de 2048 px ; l'export, lui, est calculé en pleine définition.
 - Si un fichier manque (par exemple une icône), l'app fonctionne quand même ; seule l'icône d'écran d'accueil serait remplacée par une capture de la page.
 - Signatures et styles sont gardés dans le navigateur de chaque appareil. Sur iPhone, l'app installée a son propre stockage, séparé de Safari.
-- Safari sur iPhone limite une image à environ 16,7 mégapixels : un export « Originale » plus grand est réduit automatiquement.
+- Safari sur iPhone limite une image à environ 16,7 mégapixels : un export plus grand est réduit automatiquement. Pour l'impression, la taille en centimètres reste exacte et la résolution baisse un peu (A3 : 294 dpi au lieu de 300).
 - Les photos HEIC de l'iPhone sont converties en JPEG automatiquement à l'import. Sur PC, Chrome et Edge ne lisent pas le HEIC.
 - Les polices sont celles du système (la « Calligraphie » utilise Snell Roundhand sur iPhone et Mac, Segoe Script sur Windows), donc un texte peut légèrement changer d'aspect d'un appareil à l'autre.
 
 ## Licences des composants
 - Détourage : **BiRefNet-lite** — licence MIT, © 2024 ZhengPeng — https://github.com/ZhengPeng7/BiRefNet
 - Profondeur : **Depth Anything V2 Small** — licence Apache 2.0 — https://github.com/DepthAnything/Depth-Anything-V2
+- Agrandissement : **Real-ESRGAN** (modèle general-x4v3) — licence BSD 3-Clause, © 2021 Xintao Wang — https://github.com/xinntao/Real-ESRGAN
 - Calcul de secours : **ONNX Runtime Web 1.31.1** — licence MIT, © Microsoft Corporation — https://github.com/microsoft/onnxruntime
 - Visage et silhouette rapide : **MediaPipe** — licence Apache 2.0, © Google — https://github.com/google-ai-edge/mediapipe
 
-Modifications apportées aux deux modèles : poids convertis en 8 bits et graphe de calcul simplifié pour tourner dans un navigateur ; les poids d'origine ne sont pas réentraînés.
+Modifications apportées aux modèles : poids convertis en 8 bits et graphe de calcul simplifié pour tourner dans un navigateur ; les poids d'origine ne sont pas réentraînés.
 Texte de la licence MIT (BiRefNet, ONNX Runtime) : *Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions: The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software. THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.*
 Texte de la licence Apache 2.0 : https://www.apache.org/licenses/LICENSE-2.0
+Texte de la licence BSD 3-Clause (Real-ESRGAN, Copyright (c) 2021, Xintao Wang, All rights reserved) : *Redistribution and use in source and binary forms, with or without modification, are permitted provided that the following conditions are met: 1. Redistributions of source code must retain the above copyright notice, this list of conditions and the following disclaimer. 2. Redistributions in binary form must reproduce the above copyright notice, this list of conditions and the following disclaimer in the documentation and/or other materials provided with the distribution. 3. Neither the name of the copyright holder nor the names of its contributors may be used to endorse or promote products derived from this software without specific prior written permission. THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.*
+
+L'idée d'un agrandissement pour l'impression vient d'AIsary, de Toky Rakotomalala (https://github.com/trakotomalala-droid/aisary) ; aucun code n'en est repris.
