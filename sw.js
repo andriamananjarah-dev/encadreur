@@ -1,9 +1,9 @@
 // Encadreur — service worker (hors ligne). Changez CACHE à chaque mise à jour du site.
-const CACHE = 'encadreur-v1.7.0';
+const CACHE = 'encadreur-v2.0.0';
 const MPC = 'encadreur-mp-1'; // modèles de détection (≈ 16 Mo) : gardés d'une version à l'autre
 const IAC = 'encadreur-ia-1'; // IA (≈ 72 Mo) : téléchargée et vérifiée par l'app elle-même, gardée aussi
 const CORE = ['./', './index.html'];
-const EXTRA = ['./manifest.webmanifest', './icon-180.png', './icon-192.png', './icon-512.png', './icon-maskable-512.png'];
+const EXTRA = ['./manifest.webmanifest', './icon-180.png', './icon-192.png', './icon-512.png', './icon-maskable-512.png', './ia-auto.bin'];
 self.addEventListener('install', e => {
   // Les fichiers secondaires manquants (icônes…) ne bloquent pas l'installation
   e.waitUntil(caches.open(CACHE)
@@ -19,7 +19,7 @@ const fromNet = (req, ms) => new Promise((res, rej) => {
 });
 self.addEventListener('fetch', e => {
   const req = e.request;
-  if (req.method !== 'GET' || new URL(req.url).origin !== location.origin || /\/ia-[\w-]+\.bin/.test(req.url)) return;
+  if (req.method !== 'GET' || new URL(req.url).origin !== location.origin || /\/ia-(?!auto)[\w-]+\.bin/.test(req.url)) return;
   if (req.mode === 'navigate') {
     // Réseau d'abord (pour recevoir les mises à jour), cache si hors ligne
     e.respondWith(fromNet(new Request(req.url, { cache: 'no-cache' }), 4000).then(r => {
