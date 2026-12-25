@@ -3,6 +3,10 @@
 Petite application web (100 % locale, hors ligne, installable) pour ajouter des cadres personnalisables et votre signature à vos photos, puis les exporter en JPEG ou PNG. Aucune image n'est envoyée sur Internet : tout est calculé dans le navigateur.
 
 ## Ce qu'elle fait
+- **Rogner, façon Lightroom** (premier onglet, touche R sur PC), sans jamais modifier la photo d'origine ; retouches, masques et flou restent en place si vous recadrez après :
+  - **Recadrer** : libre ou aux formats 1:1, 4:5, 3:4, 2:3, 5:7, 9:16, A4 ou personnalisé, portrait / paysage ; règle de redressement au dixième de degré avec **Auto** ; quarts de tour, miroirs ; repères (tiers, nombre d'or, diagonales, grille) ; même format pour toutes les photos en un geste.
+  - **Perspective** : Niveau, Vertical et Complet automatiques, mode **Guidé** (tracez 2 à 4 traits sur des lignes qui devraient être droites), réglages vertical, horizontal, proportions et échelle. Le cadre se resserre pour ne jamais montrer de coin vide.
+  - **Objectif** : distorsion (barillet / coussinet), vignettage, franges rouge / cyan et bleu / jaune.
 - **Retouche du visage** (détection automatique, 478 points, plusieurs visages) : lissage de la peau avec texture préservée (pores, grain), teint, éclat, anti-brillance, correcteur d'imperfections au doigt ; yeux (blanc de l'œil, éclat et couleur des iris, netteté du regard, yeux rouges, cernes) ; bouche (dents, rouge à lèvres, brillance, volume, sourire) ; nez et forme du visage en manuel uniquement ; 5 retouches en un geste avec intensité (Naturel, Pro, Éclat, Glamour, Doux), **sans jamais modifier la forme du visage** ; chaque retouche (peau, yeux, dents, lèvres, forme, cheveux) s’active ou se désactive séparément.
 - **Cheveux** : sélection automatique (affinable au pinceau), couleur avec éclaircissement, dégradé racines → pointes, lissage anti-frisottis, brillance.
 - **Filtres façon Lightroom** : 61 filtres en 9 familles, dont **16 looks Portrait pro** (Corporate, Naturel pro, Chaleureux, Éditorial net, Nuancé, Caractère, Luxe, Film doux, Chrome, Teal & Orange, Moody, Fashion, Low-key, High-key, N&B Fine Art, Fine Art mat) avec description, curseur d'intensité et « Réinitialiser le look ». Recherche, **favoris**, et vos filtres perso : enregistrer, renommer, dupliquer, supprimer, **exporter / importer en .json** (pour passer de l'iPhone au PC). Les noms de marques indiquent une inspiration de rendu, pas un profil officiel.
@@ -12,7 +16,7 @@ Petite application web (100 % locale, hors ligne, installable) pour ajouter des 
   - Mise au point sur le **sujet**, sur **une seule personne** quand il y en a plusieurs, sur un **point** (tout ce qui est à la même distance devient net) ou une **bande** (effet miniature) ; quantité, progression avec la distance, contour resserré ou élargi.
   - **Formes de bokeh** (rond, bulle, 5 ou 6 lames, cœur, étoile), éclat des points lumineux, **déformations** (œil de chat, tourbillon, anamorphique, zoom, mouvement), grain, carte de profondeur affichable, 9 rendus prêts.
   - Sans l'IA : détection rapide du sujet et profondeur simulée.
-- **Historique complet** (bouton horloge) : chaque opération — curseur, filtre, trait de pinceau, point de correction, cadre, signature, photo retirée — est nommée et listée. Annuler / rétablir en série (↶ ↷, Ctrl+Z / Ctrl+Maj+Z), **revenir à une étape**, ou **annuler une seule opération** sans toucher aux suivantes, puis la rétablir.
+- **Historique complet** (bouton horloge) : chaque opération — recadrage, curseur, filtre, trait de pinceau, point de correction, cadre, signature, photo retirée — est nommée et listée. Annuler / rétablir en série (↶ ↷, Ctrl+Z / Ctrl+Maj+Z), **revenir à une étape**, ou **annuler une seule opération** sans toucher aux suivantes, puis la rétablir.
 - **Masques locaux** : sujet et arrière-plan détectés automatiquement (exposition, température, saturation du fond), masque corrigeable au pinceau et affichable en couleur ; **pinceau libre** pour éclaircir / assombrir une zone (dodge & burn), sa saturation et sa température.
 - **Avant / après** : touchez le bouton Comparer pour une vue partagée avec séparation déplaçable ; maintenez-le pour voir l'original. **Zoom** : pincer à deux doigts, double-toucher, molette ou boutons − / + / Ajuster ; déplacement à un doigt (à deux doigts quand un pinceau est actif).
 - **36 préréglages** : Simple (bordures, ombre portée, polaroid, carré / Insta 4:5), Galerie (cadre noir, noyer, chêne, blanc, doré, alu, murs colorés, tirage suspendu à pinces), Infos (bandeau façon appareil photo avec les données EXIF), Flou (fond flouté, story 9:16), Pellicule (35 mm).
@@ -43,12 +47,12 @@ Utilisez l'adresse en ligne plutôt que le fichier `index.html` : **https://andr
 - Pour l'avoir comme une vraie application (fenêtre à part, raccourci sur le bureau / dans le menu Démarrer, hors ligne) : **Chrome** → icône d'installation à droite de la barre d'adresse (ou menu ⋮ → Caster, enregistrer et partager → Installer…) ; **Edge** → menu ⋯ → Applications → Installer ce site en tant qu'application ; **Safari sur Mac** → Fichier → Ajouter au Dock.
 - Pourquoi pas le fichier local : ouvert directement (`file://`), le navigateur bloque le chargement des modèles de détection et le mode hors ligne. Les cadres et filtres fonctionnent, mais pas la retouche du visage, les masques ni le flou sur le sujet.
 
-## Mettre à jour vers la v1.6.0
+## Mettre à jour vers la v1.7.0
 Dans le dépôt : **Add file → Upload files**, puis envoyez ces fichiers et validez (**Commit changes**) :
 - à remplacer : `index.html`, `sw.js`, `README.md`
-- nouveau depuis la v1.5.0 : `ia-agrandir.bin`
+- si vous venez de la v1.5.0, ajoutez aussi `ia-agrandir.bin`
 
-Les autres fichiers ne changent pas. Pour vos propres modifications ensuite, changez le numéro dans `sw.js` (`const CACHE = 'encadreur-v1.6.0'` → `v1.6.1`) pour que les appareils déjà installés récupèrent la nouvelle version.
+Les autres fichiers ne changent pas. Pour vos propres modifications ensuite, changez le numéro dans `sw.js` (`const CACHE = 'encadreur-v1.7.0'` → `v1.7.1`) pour que les appareils déjà installés récupèrent la nouvelle version.
 Sur l'iPhone, fermez complètement l'app (balayez sa carte vers le haut), puis rouvrez-la avec une connexion : la nouvelle version se charge. Sur ordinateur, rechargez la page (ou rouvrez l'app installée).
 Pour renommer l'app : modifiez `name` / `short_name` dans `manifest.webmanifest` et la balise `<title>` de `index.html`.
 
@@ -59,7 +63,8 @@ Pour renommer l'app : modifiez `name` / `short_name` dans `manifest.webmanifest`
 - L'IA peut se tromper (objet collé au sujet, mèches très fines, verre) : zoomez, ajustez « Contour du sujet » ou corrigez au pinceau dans Masques. Low-key et High-key restent des simulations de postproduction.
 - **Reprise automatique** : une copie de vos photos et de vos réglages reste dans le navigateur de l'appareil, nulle part ailleurs. Sur un ordinateur partagé, touchez « Nouveau travail » en partant, ou désactivez la reprise (bouton horloge). Un seul onglet enregistre à la fois.
 - **Agrandissement** : l'IA redessine des contours plausibles, elle ne retrouve pas un détail absent de la photo. Sans carte graphique compatible (WebGPU), le calcul est long : il est alors désactivé par défaut et l'agrandissement est simple.
-- Pas de correction optique (distorsion, aberrations) : les JPEG ne contiennent pas les profils d'objectif nécessaires.
+- **Corrections d'objectif** : elles se règlent à la main. Il n'y a pas de profil automatique par objectif, car les JPEG ne contiennent pas les mesures nécessaires.
+- Le redressement automatique cherche des lignes nettes (murs, fenêtres, horizon). S'il n'en trouve pas, utilisez la règle ou le mode Guidé.
 - Le zoom s'appuie sur un aperçu de 2048 px ; l'export, lui, est calculé en pleine définition.
 - Si un fichier manque (par exemple une icône), l'app fonctionne quand même ; seule l'icône d'écran d'accueil serait remplacée par une capture de la page.
 - Signatures et styles sont gardés dans le navigateur de chaque appareil. Sur iPhone, l'app installée a son propre stockage, séparé de Safari.

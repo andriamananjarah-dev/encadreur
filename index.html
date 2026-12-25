@@ -80,7 +80,7 @@ body.comparing .cmp-badge{display:block}
 .body{min-width:0;height:clamp(196px,31dvh,330px);overflow-y:auto;-webkit-overflow-scrolling:touch;padding:12px 14px 16px;overscroll-behavior:contain}
 .pane{display:none}.pane.on{display:block}
 .panel.compact .body{height:auto} /* onglet Cadres : le panneau épouse son contenu, la photo gagne la place */
-.nav{display:grid;grid-template-columns:repeat(6,1fr);border-top:1px solid var(--line);padding-bottom:var(--sab);background:#000}
+.nav{display:grid;grid-template-columns:repeat(7,1fr);border-top:1px solid var(--line);padding-bottom:var(--sab);background:#000}
 .nav button{padding:8px 0 7px;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11px;font-weight:550;color:var(--mut)}
 .nav button svg{width:22px;height:22px}
 .nav button.on{color:var(--acc)}
@@ -238,7 +238,7 @@ html.vgap{min-height:calc(100% + var(--vgap))}
   .chips,.hscroll,.lib{margin:0 -18px;padding-left:18px;padding-right:18px}
   .chips{margin-bottom:14px;flex-wrap:wrap;overflow:visible}
   #pane-frames .hscroll,#pane-fx .hscroll,#pane-rt .hscroll{flex-wrap:wrap;overflow:visible;gap:14px 10px}
-  .nav button{flex-direction:column;gap:3px;font-size:12px;padding:10px 0 9px}
+  .nav button{flex-direction:column;gap:3px;font-size:11px;letter-spacing:-.01em;padding:10px 0 9px}
   .nav button svg{width:20px;height:20px}
   .modal{align-items:center}
 }
@@ -375,6 +375,22 @@ body.focusing #view{cursor:crosshair}
 .ses-ask{margin:16px auto 0;max-width:330px;padding:13px 15px;border:1px solid var(--line);border-radius:14px;background:var(--panel);display:flex;flex-direction:column;gap:5px;font-size:13px;color:var(--mut)}
 .ses-ask b{color:var(--txt);font-size:14px}
 .ses-ask .row-btns{margin-top:8px;justify-content:center}
+
+/* rogner */
+#geoCv{position:absolute;inset:0;width:100%;height:100%;touch-action:none;display:none;z-index:1}
+body.geo.has-photo #geoCv{display:block}
+body.geo #view,body.geo .zoombar{visibility:hidden}
+body.geo .pstrip{z-index:2}
+#geoDial{display:block;width:100%;height:46px;touch-action:none;cursor:grab;margin:2px 0 4px;background:#101013;border-radius:11px}
+.gar .chip.sq{padding:0;width:38px;display:inline-flex;align-items:center;justify-content:center}
+.gar .chip.sq svg{width:18px;height:18px}
+.gar .chip:disabled{opacity:.35}
+.gbtns{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:10px 0 4px}
+.gbtns button{display:flex;flex-direction:column;align-items:center;gap:4px;padding:9px 0 7px;border-radius:11px;background:var(--panel2);color:#dcd9d3;font-size:11.5px;font-weight:560}
+.gbtns svg{width:21px;height:21px}
+.seg.g3 button{flex:1}
+@media (max-width:420px){.nav button{font-size:10.5px;letter-spacing:-.015em}}
+@media (max-width:899px){.chips.wrap.gar{flex-wrap:nowrap;overflow-x:auto;margin:0 -14px 6px;padding:0 14px}.gar .chip{flex:none}}
 </style>
 </head>
 <body>
@@ -399,7 +415,7 @@ body.focusing #view{cursor:crosshair}
     <div class="empty" id="empty">
       <svg class="art" viewBox="0 0 120 120" aria-hidden="true"><rect x="14" y="10" width="92" height="100" rx="3" fill="#1d1d20" stroke="#3b3b40" stroke-width="2"/><rect x="24" y="20" width="72" height="80" fill="#f4f1ea"/><rect x="34" y="30" width="52" height="60" fill="#2a2a2e"/><circle cx="72" cy="46" r="6" fill="#f2a93b"/><path d="m34 90 18-24 12 14 7-8 15 18z" fill="#f2a93b" opacity=".85"/></svg>
       <h1>Encadrez vos photos</h1>
-      <p>Filtres et réglages façon Lightroom, cadres, passe-partout, bandeau d'infos… et votre signature par-dessus, avec les modes de fusion.</p>
+      <p>Recadrage, filtres et réglages façon Lightroom, cadres, passe-partout, bandeau d'infos… et votre signature par-dessus, avec les modes de fusion.</p>
       <button class="btn pri" id="btnOpen2" style="height:46px;padding:0 22px;font-size:15px">Choisir des photos</button>
       <p class="hint-desk" style="font-size:12.5px">ou glisser-déposer · coller (Ctrl+V)</p>
       <div class="priv"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Tout reste sur votre appareil, rien n'est envoyé.</div>
@@ -422,6 +438,10 @@ body.focusing #view{cursor:crosshair}
         <div class="subtabs scroll" id="fxSubtabs"></div>
         <div id="fxBody"></div>
       </div>
+      <div class="pane" id="pane-geo">
+        <div class="subtabs" id="geoSubtabs"></div>
+        <div id="geoBody"></div>
+      </div>
       <div class="pane" id="pane-adjust">
         <div class="subtabs" id="subtabs"></div>
         <div id="ctrls"></div>
@@ -441,6 +461,7 @@ body.focusing #view{cursor:crosshair}
       <div class="pane" id="pane-hist"><div id="histBody"></div></div>
     </div>
     <nav class="nav" id="nav">
+      <button data-tab="geo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 2.5v13a2 2 0 0 0 2 2h13"/><path d="M2.5 6.5h13a2 2 0 0 1 2 2v13"/></svg>Rogner</button>
       <button data-tab="fx"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="8.6" r="5"/><circle cx="8.6" cy="14.6" r="5"/><circle cx="15.4" cy="14.6" r="5"/></svg>Filtres</button>
       <button data-tab="rt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M12 3c-4 0-6.5 3-6.5 7.2 0 4.6 3 8.8 6.5 8.8s6.5-4.2 6.5-8.8C18.5 6 16 3 12 3z"/><path d="M9.3 10.2h.01M14.7 10.2h.01M9.8 14.6c1.3 1 3.1 1 4.4 0"/></svg>Retouche</button>
       <button data-tab="frames"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="1.5"/><rect x="7.5" y="7.5" width="9" height="9"/></svg>Cadres</button>
@@ -2556,8 +2577,148 @@ function lensApply(ph, src, out, n, guide) {
   return LENS.render(src, guide || ph.prev || src, K, S.adj.blur, out, n) || src;
 }
 
+// ===================== geo.js (rogner, redresser, perspective, corrections d'objectif) =====================
+// Non destructif : retouches, masques et IA restent attachés à la photo d'origine ; la géométrie s'applique ensuite, juste avant les filtres.
+// Repère : unité = demi-grand côté de la photo, origine au centre, y vers le bas. Le rectangle de recadrage est droit, l'image tourne dessous.
+const GEO0 = { q: 0, fh: 0, fv: 0, ang: 0, cx: 0.5, cy: 0.5, cw: 1, ch: 1, ar: '', pv: 0, ph: 0, asp: 0, scl: 100, ox: 0, oy: 0, dist: 0, lv: 0, rc: 0, by: 0 }, GEOK = Object.keys(GEO0).filter(k => k !== 'ar');
+const geoOf = ph => (ph && ph.geo) || GEO0, geoSet = (ph, o) => { ph.geo = { ...GEO0, ...ph.geo, ...o }; }, geoKey = ph => { const G = geoOf(ph); return G === GEO0 ? '' : GEOK.map(k => G[k]).join(); };
+function geoPrep(ph, G) { // constantes de la transformation « sortie → photo »
+  const U = Math.max(ph.w, ph.h) / 2, sa = ph.w / (2 * U), sb = ph.h / (2 * U), odd = G.q & 1, t = G.ang * Math.PI / 180, v = G.pv / 100 * 0.55, h = G.ph / 100 * 0.55, z = G.scl / 100, e = Math.pow(2, G.asp / 200), a = odd ? sb : sa, b = odd ? sa : sb;
+  return { U, sa, sb, a, b, W0: odd ? ph.h : ph.w, H0: odd ? ph.w : ph.h, c: Math.cos(t), s: Math.sin(t), ox: G.ox / 100 * a, oy: G.oy / 100 * b, sx: 1 / (z * e), sy: e / z, kx: Math.tan(h) / 1.5, ky: Math.tan(v) / 1.5, ix: 1 / Math.cos(h), iy: 1 / Math.cos(v), fh: G.fh, fv: G.fv, q: G.q & 3, kd: G.dist / 100 * 0.24 / (sa * sa + sb * sb), R2: sa * sa + sb * sb };
+}
+function geoSrc(K, X, Y) { // point du repère → coordonnées 0..1 dans la photo
+  let x = (K.c * X + K.s * Y - K.ox) * K.sx, y = (K.c * Y - K.s * X - K.oy) * K.sy; const w = 1 + K.kx * x + K.ky * y; if (w < 0.08) return [9, 9]; x *= K.ix / w; y *= K.iy / w;
+  if (K.fh) x = -x; if (K.fv) y = -y; for (let i = 0; i < K.q; i++) { const z = x; x = y; y = -z; } const d = 1 - K.kd * (x * x + y * y); return [x * d / (2 * K.sa) + 0.5, y * d / (2 * K.sb) + 0.5];
+}
+function geoDst(K, s, t) { // l'inverse : photo → repère
+  const p = (s - 0.5) * 2 * K.sa, q = (t - 0.5) * 2 * K.sb; let x = p, y = q; if (K.kd) for (let i = 0; i < 12; i++) { const d = 1 - K.kd * (x * x + y * y); x = p / d; y = q / d; }
+  for (let i = 0; i < K.q; i++) { const z = x; x = -y; y = z; } if (K.fh) x = -x; if (K.fv) y = -y; const w = 1 / (1 - K.kx * x / K.ix - K.ky * y / K.iy); x = x * w / K.ix / K.sx + K.ox; y = y * w / K.iy / K.sy + K.oy; return [K.c * x - K.s * y, K.s * x + K.c * y];
+}
+const rectPt = (K, R, u, v) => [((R[0] - 0.5) + (u - 0.5) * R[2]) * 2 * K.a, ((R[1] - 0.5) + (v - 0.5) * R[3]) * 2 * K.b];
+const EDGE = (() => { const a = []; for (let i = 0; i <= 8; i++) a.push([i / 8, 0], [i / 8, 1], [0, i / 8], [1, i / 8]); return a; })();
+const geoIn = (K, R) => R[2] > 0 && R[3] > 0 && EDGE.every(([u, v]) => { const p = rectPt(K, R, u, v), q = geoSrc(K, p[0], p[1]); return q[0] >= -4e-4 && q[1] >= -4e-4 && q[0] <= 1.0004 && q[1] <= 1.0004; });
+function geoFit(K, R) { // plus grand rectangle de mêmes proportions sans coin vide, au plus près de celui demandé (4 bords = 4 demi-plans, solution exacte)
+  if (geoIn(K, R)) return R; const Q = [[0, 0], [1, 0], [1, 1], [0, 1]], pt = (s, t) => { const p = geoDst(K, s, t); return [p[0] / (2 * K.a) + 0.5, p[1] / (2 * K.b) + 0.5]; }, V = Q.map(q => pt(q[0], q[1])), m = pt(0.5, 0.5);
+  const E = Q.map((q, i) => { const A = V[i], B = V[(i + 1) & 3], z = Q[(i + 1) & 3]; let x = B[1] - A[1], y = A[0] - B[0]; const l = Math.hypot(x, y) || 1; x /= l; y /= l; let d = x * A[0] + y * A[1]; if (x * m[0] + y * m[1] > d) { x = -x; y = -y; d = -d; } if (K.kd) for (let k = 1; k < 8; k++) { const p = pt(q[0] + (z[0] - q[0]) * k / 8, q[1] + (z[1] - q[1]) * k / 8); d = Math.min(d, x * p[0] + y * p[1]); } return [x, y, d, (Math.abs(x) * R[2] + Math.abs(y) * R[3]) / 2]; });
+  let f = 0; for (let o = 0; o < 4; o++) { const [a, b, c] = E.filter((_, i) => i !== o), D = a[0] * (b[1] * c[3] - b[3] * c[1]) - a[1] * (b[0] * c[3] - b[3] * c[0]) + a[3] * (b[0] * c[1] - b[1] * c[0]); if (Math.abs(D) < 1e-9) continue; // sommet où trois bords touchent le cadre
+    const x = (a[2] * (b[1] * c[3] - b[3] * c[1]) - a[1] * (b[2] * c[3] - b[3] * c[2]) + a[3] * (b[2] * c[1] - b[1] * c[2])) / D, y = (a[0] * (b[2] * c[3] - b[3] * c[2]) - a[2] * (b[0] * c[3] - b[3] * c[0]) + a[3] * (b[0] * c[2] - b[2] * c[0])) / D, z = (a[0] * (b[1] * c[2] - b[2] * c[1]) - a[1] * (b[0] * c[2] - b[2] * c[0]) + a[2] * (b[0] * c[1] - b[1] * c[0])) / D; if (z > f && E[o][0] * x + E[o][1] * y + z * E[o][3] <= E[o][2] + 1e-9) f = z; }
+  f = Math.min(1, f); const ok = c => E.every(e => e[0] * c[0] + e[1] * c[1] <= e[2] - f * e[3] + 1e-7), L = [[R[0], R[1]]]; E.forEach((e, i) => { const h = e[0] * R[0] + e[1] * R[1] - e[2] + f * e[3]; L.push([R[0] - h * e[0], R[1] - h * e[1]]); for (let k = i + 1; k < 4; k++) { const g = E[k], D = e[0] * g[1] - e[1] * g[0], p = e[2] - f * e[3], q = g[2] - f * g[3]; if (Math.abs(D) > 1e-9) L.push([(p * g[1] - q * e[1]) / D, (e[0] * q - g[0] * p) / D]); } });
+  let c = null, n = 1e9; L.forEach(p => { const d = Math.hypot(p[0] - R[0], p[1] - R[1]); if (d < n && ok(p)) { n = d; c = p; } }); if (!c || f < 0.005) { c = [m[0], m[1]]; f = 1; } const at = z => [c[0], c[1], R[2] * z, R[3] * z]; if (geoIn(K, at(f)) && (!K.kd || f === 1)) return at(f);
+  let lo = 0, hi = 1; for (let i = 0; i < 14; i++) { const z = (lo + hi) / 2; geoIn(K, at(z)) ? lo = z : hi = z; } return at(Math.max(lo, 0.005)); // bords courbes (distorsion) : ajusté sur l'image elle-même
+}
+const geoFlat = G => !G.ang && !G.pv && !G.ph && !G.asp && G.scl === 100 && !G.ox && !G.oy && !G.dist && !G.lv && !G.rc && !G.by; // recadrage, quarts de tour et miroirs seulement : aucun pixel recalculé
+function geoC(ph) { // tout ce qu'il faut pour cette photo, gardé tant que rien ne change
+  const G = geoOf(ph), key = geoKey(ph); if (ph.gC && ph.gC.key === key && ph.gC.G === G) return ph.gC; const K = geoPrep(ph, G), R = geoFit(K, [G.cx, G.cy, G.cw, G.ch]), w = Math.max(1, Math.round(R[2] * K.W0)), h = Math.max(1, Math.round(R[3] * K.H0));
+  return ph.gC = { key, G, K, R, w, h, id: key === '' || (geoFlat(G) && !G.q && !G.fh && !G.fv && w === ph.w && h === ph.h), flat: geoFlat(G) };
+}
+const geoDims = ph => { const C = geoC(ph); return [C.w, C.h]; };
+// Point de la photo affichée (0..1, recadrée) ↔ point de la photo d'origine (0..1)
+const viewToPhoto = (ph, u, v) => { const C = geoC(ph); if (C.id) return [u, v]; const p = rectPt(C.K, C.R, u, v); return geoSrc(C.K, p[0], p[1]); };
+const photoToView = (ph, s, t) => { const C = geoC(ph); if (C.id) return [s, t]; const p = geoDst(C.K, s, t); return [(p[0] / (2 * C.K.a) + 0.5 - C.R[0]) / C.R[2] + 0.5, (p[1] / (2 * C.K.b) + 0.5 - C.R[1]) / C.R[3] + 0.5]; };
+
+// ---------- rendu ----------
+const GEO_FS = `precision highp float; varying vec2 v; uniform sampler2D uI; uniform vec4 uR, uA, uB, uC, uD; uniform mat2 uQ; uniform vec4 uE; uniform vec2 uS;
+vec2 src(vec2 P, float ca, out float r2) { vec2 p = vec2(uA.x * P.x + uA.y * P.y, uA.x * P.y - uA.y * P.x) - uA.zw; p *= uB.xy; float w = 1. + dot(uB.zw, p); if (w < .08) { r2 = 0.; return vec2(9.); } p *= uC.xy / w; p *= uD.zw; p = uQ * p; r2 = dot(p, p); return p * (1. - uC.z * r2) * ca / uD.xy + .5; }
+vec4 T(float x, float y) { return texture2D(uI, vec2(x, y)); }
+vec4 cub(vec2 q) { vec2 p = q * uS - .5, i = floor(p), f = p - i, a = f * (-.5 + f * (1. - .5 * f)), b = 1. + f * f * (-2.5 + 1.5 * f), c = f * (.5 + f * (2. - 1.5 * f)), d = f * f * (-.5 + .5 * f), m = b + c, x = (i - .5) / uS, y = (i + .5 + c / m) / uS, z = (i + 2.5) / uS;
+  return clamp((T(x.x, x.y) * a.x + T(y.x, x.y) * m.x + T(z.x, x.y) * d.x) * a.y + (T(x.x, y.y) * a.x + T(y.x, y.y) * m.x + T(z.x, y.y) * d.x) * m.y + (T(x.x, z.y) * a.x + T(y.x, z.y) * m.x + T(z.x, z.y) * d.x) * d.y, 0., 1.); }
+void main() { vec2 P = mix(uR.xy, uR.zw, vec2(v.x, 1. - v.y)); float r2; vec2 q = src(P, 1., r2), e = (.5 - abs(q - .5)) * uS + .5; float a = max(uC.w, clamp(min(e.x, e.y), 0., 1.)); if (a <= 0.) { gl_FragColor = vec4(0.); return; }
+  vec4 c = cub(q); if (uE.x != 0. || uE.y != 0.) { float t; c.r = cub(src(P, 1. + uE.x, t)).r; c.b = cub(src(P, 1. + uE.y, t)).b; } c.rgb *= pow(max(1. + uE.z * r2 / uE.w, .05), .4545); c.rgb = min(c.rgb, 1.); gl_FragColor = vec4(c.rgb, c.a * a); }`;
+const GEOGL = (() => {
+  let cv = null, gl = null, L = {}, tex = null, last = null, lastK, bad = false, maxT = 4096;
+  function init() {
+    if (gl && !gl.isContextLost()) return true; if (bad) return false;
+    try {
+      cv = document.createElement('canvas'); gl = cv.getContext('webgl', { premultipliedAlpha: false, preserveDrawingBuffer: true, antialias: false, alpha: true, depth: false, stencil: false }); if (!gl) { bad = true; return false; } cv.addEventListener('webglcontextlost', e => { e.preventDefault(); gl = null; last = null; });
+      const sh = (t, s) => { const o = gl.createShader(t); gl.shaderSource(o, s); gl.compileShader(o); if (!gl.getShaderParameter(o, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(o)); return o; }, p = gl.createProgram(); gl.attachShader(p, sh(gl.VERTEX_SHADER, 'attribute vec2 p; varying vec2 v; void main() { v = p * .5 + .5; gl_Position = vec4(p, 0., 1.); }')); gl.attachShader(p, sh(gl.FRAGMENT_SHADER, GEO_FS)); gl.linkProgram(p); if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(p)); gl.useProgram(p);
+      gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW); const a = gl.getAttribLocation(p, 'p'); gl.enableVertexAttribArray(a); gl.vertexAttribPointer(a, 2, gl.FLOAT, false, 0, 0); ['uI', 'uR', 'uA', 'uB', 'uC', 'uD', 'uE', 'uQ', 'uS'].forEach(n => { L[n] = gl.getUniformLocation(p, n); });
+      tex = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, tex); [[gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE], [gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR]].forEach(([k, v]) => gl.texParameteri(gl.TEXTURE_2D, k, v)); gl.uniform1i(L.uI, 0); maxT = Math.min(gl.getParameter(gl.MAX_TEXTURE_SIZE) || 4096, ...(gl.getParameter(gl.MAX_VIEWPORT_DIMS) || [4096])); last = null; return true;
+    } catch (e) { console.warn('Géométrie :', e); bad = true; gl = null; return false; }
+  }
+  // src : photo entière ; Z : zone du repère [X0, Y0, X1, Y1] ; résultat w × h
+  function render(src, K, G, Z, w, h, out) {
+    if (!init()) return null; const k = Math.min(1, maxT / w, maxT / h); w = Math.max(1, Math.round(w * k)); h = Math.max(1, Math.round(h * k)); let sw = src.naturalWidth || src.width, sh = src.naturalHeight || src.height, tmp = null; if (sw > maxT || sh > maxT) { tmp = src = scaled(src, maxT); sw = src.width; sh = src.height; last = null; }
+    if (src !== last || src.__k !== lastK) { gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false); gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, src); last = tmp ? null : src; lastK = src.__k; }
+    if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; } gl.viewport(0, 0, w, h); const f = (n, a) => gl['uniform' + a.length + 'fv'](L[n], a); f('uR', Z); f('uA', [K.c, K.s, K.ox, K.oy]); f('uB', [K.sx, K.sy, K.kx, K.ky]); f('uC', [K.ix, K.iy, K.kd, out === 'gl' ? 0 : 1]); f('uD', [2 * K.sa, 2 * K.sb, K.fh ? -1 : 1, K.fv ? -1 : 1]); f('uS', [sw, sh]);
+    f('uE', [G.rc / 100 * 0.006, G.by / 100 * 0.006, G.lv > 0 ? G.lv / 100 * 1.6 : G.lv / 100 * 0.85, K.R2]); gl.uniformMatrix2fv(L.uQ, false, [[1, 0, 0, 1], [0, -1, 1, 0], [-1, 0, 0, -1], [0, 1, -1, 0]][K.q]); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); if (tmp) freeCanvas(tmp); if (out === 'gl') return cv;
+    if (!out || out.width !== w || out.height !== h) out = mkCanvas(w, h); const g = out.getContext('2d'); g.clearRect(0, 0, w, h); g.drawImage(cv, 0, 0); return out;
+  }
+  function release() { if (!gl) return; try { gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array(4)); } catch (e) { } last = null; cv.width = cv.height = 1; }
+  return { render, release, ok: () => init() };
+})();
+const rectZone = (K, R) => [...rectPt(K, R, 0, 0), ...rectPt(K, R, 1, 1)];
+// Applique la géométrie à une version quelconque de la photo entière (aperçu, vignette, pleine définition). Sans géométrie : rend la source telle quelle.
+function geoApply(ph, src, out) {
+  const C = geoC(ph); if (C.id) return src; const sw = src.naturalWidth || src.width, sh = src.naturalHeight || src.height, k = sw / ph.w, w = Math.max(1, Math.round(C.w * k)), h = Math.max(1, Math.round(C.h * k)), G = C.G, K = C.K;
+  if (!C.flat) { const r = GEOGL.render(src, K, G, rectZone(K, C.R), w, h, out); if (r) return r; } if (!out || out.width !== w || out.height !== h) out = mkCanvas(w, h); // sans WebGL : recadrage simple
+  const g = out.getContext('2d'), W = K.q & 1 ? sh : sw, H = K.q & 1 ? sw : sh, x = Math.round((C.R[0] - C.R[2] / 2) * W), y = Math.round((C.R[1] - C.R[3] / 2) * H); g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, w, h); g.imageSmoothingEnabled = false; g.translate(-clamp(x, 0, Math.max(0, W - w)), -clamp(y, 0, Math.max(0, H - h)));
+  if (G.fh) { g.translate(W, 0); g.scale(-1, 1); } if (G.fv) { g.translate(0, H); g.scale(1, -1); } if (K.q === 1) { g.translate(W, 0); g.rotate(Math.PI / 2); } else if (K.q === 2) { g.translate(W, H); g.rotate(Math.PI); } else if (K.q === 3) { g.translate(0, H); g.rotate(-Math.PI / 2); } g.drawImage(src, 0, 0, sw, sh); g.restore(); return out;
+}
+function geoZone(ph, src, x, y, w, h) { // une partie seulement de l'image recadrée, en pixels du résultat (loupe)
+  const C = geoC(ph), r = C.id ? null : GEOGL.render(src, C.K, C.G, [...rectPt(C.K, C.R, x / C.w, y / C.h), ...rectPt(C.K, C.R, (x + w) / C.w, (y + h) / C.h)], w, h); if (r) return r; const c = mkCanvas(w, h); ctx2d(c).drawImage(src, x, y, w, h, 0, 0, w, h); return c;
+}
+function geoView(ph, src, slot) { // même chose, gardée en mémoire pour l'aperçu
+  const C = geoC(ph); if (C.id || !src) return src; const key = C.key + '|' + (src.__k || 'p') + src.width, c = ph[slot]; if (c && c.key === key) return c.cv; const cv = geoApply(ph, src, c && c.cv); cv.__k = uid(); ph[slot] = { key, cv }; return cv;
+}
+function gThumb(ph) { const C = geoC(ph); if (C.id) return ph.thumb; if (ph.gT && ph.gT.key === C.key) return ph.gT.cv; const a = geoApply(ph, ph.prev || ph.thumb), cv = scaled(a, 360); if (a !== ph.prev && a !== ph.thumb) freeCanvas(a); ph.gT = { key: C.key, cv }; return cv; }
+const gBlur = ph => { const t = gThumb(ph); return blurOf(t === ph.thumb ? ph : t, t); };
+const geoFree = ph => { ['gB', 'gO', 'gM', 'gX'].forEach(k => { if (ph[k] && ph[k].cv) freeCanvas(ph[k].cv); ph[k] = null; }); };
+// L'aperçu gagne en définition quand on recadre serré
+const prevSize = ph => { const [w, h] = geoDims(ph), m = Math.max(ph.w, ph.h); return Math.round(Math.min(m, MOBILE ? 3000 : 4096, 2048 * m / Math.max(w, h))); };
+function geoSettle(ph) {
+  if (!ph || !ph.prev || !ph.img) return; const want = prevSize(ph), now = Math.max(ph.prev.width, ph.prev.height); if (Math.abs(want - now) < now * 0.12) return;
+  const old = ph.prev; ph.prev = scaled(ph.img, want); ph.prev.__k = uid(); [['rtCv', 'rtKey'], ['fxCv', 'fxKey'], ['lensCv', 'lensKey']].forEach(([c, k]) => { if (ph[c] && ph[c] !== old) freeCanvas(ph[c]); ph[c] = null; ph[k] = ''; }); geoFree(ph); freeCanvas(old); baseKey = obaseKey = '';
+}
+
+// ---------- redressement automatique : lignes de la photo → angle et perspective ----------
+function geoLines(ph) { // arêtes droites de la photo, suivies au sous-pixel : centre (repère), direction, poids, famille (0 = verticale, 1 = horizontale)
+  const G = { ...geoOf(ph), ang: 0, pv: 0, ph: 0, asp: 0, scl: 100, ox: 0, oy: 0 }, K = geoPrep(ph, G), n = 1000, w = Math.round(K.a * n), h = Math.round(K.b * n), red = scaled(ph.prev, n), src = GEOGL.render(red, K, G, [-K.a, -K.b, K.a, K.b], w, h, null) || red, W = src.width, H = src.height, d = src.getContext('2d', { willReadFrequently: true }).getImageData(0, 0, W, H).data, N = W * H, L = new Float32Array(N), tm = new Float32Array(N);
+  for (let i = 0; i < N; i++) L[i] = Math.pow((0.3 * d[4 * i] + 0.59 * d[4 * i + 1] + 0.11 * d[4 * i + 2]) / 255, 0.7); const bm = z => { const o = new Float32Array(N); boxMean(z, W, H, 1, o, tm); return o; }, B = bm(bm(L)), X = new Float32Array(N), Y = new Float32Array(N); let m = 0;
+  for (let y = 1; y < H - 1; y++) for (let x = 1; x < W - 1; x++) { const i = y * W + x; X[i] = B[i + 1] - B[i - 1] + 0.5 * (B[i - W + 1] - B[i - W - 1] + B[i + W + 1] - B[i + W - 1]); Y[i] = B[i + W] - B[i - W] + 0.5 * (B[i + W - 1] - B[i - W - 1] + B[i + W + 1] - B[i - W + 1]); m += X[i] * X[i] + Y[i] * Y[i]; } m = Math.sqrt(m / N);
+  const follow = (f, x0, y0) => { // f = 0 : descend et remonte une arête verticale ; f = 1 : de même sur une horizontale
+    const g = f ? Y : X, sg = Math.sign(g[y0 * W + x0]), U = f ? W : H, V = f ? H : W, u0 = f ? x0 : y0, v0 = f ? y0 : x0, at = (u, v) => f ? v * W + u : u * W + v; let e = 0, T = [];
+    for (const dir of [1, -1]) { let p = v0, sl = 0, k = 0; for (let t = dir > 0 ? 0 : 1; t < 200; t++) { const u = u0 + dir * t; if (u < 2 || u > U - 3) break; const pr = p + sl, c = Math.round(pr); if (c < 4 || c > V - 5) break; let a = 0, b = 0; for (let q = -2; q <= 2; q++) { const z = Math.max(0, sg * g[at(u, c + q)]); a += z; b += z * (c + q); } if (a < m * 2) break; const v = b / a; if (Math.abs(v - pr) > 1.3) break; sl += (v - pr) * (k < 6 ? 0.25 : 0.06); p = v; k++; T.push([dir * t, v]); e += a; } }
+    T.sort((a, b) => a[0] - b[0]); T = T.slice(4, -4); const z = T.length; if (z < 16) return null; let su = 0, sv, sl, r; // les coins arrondis sont écartés
+    T.forEach(p => { su += p[0]; }); su /= z; let uu = 0; T.forEach(p => { uu += (p[0] - su) ** 2; });
+    for (let it = 0; it < 4; it++) { // droite ajustée, puis arête relue dans une fenêtre douce centrée sur elle : sans biais vers la grille des pixels
+      if (it) T.forEach(p => { const pr = sv + sl * (p[0] - su), u = u0 + p[0]; let a = 0, b = 0; for (let v = Math.max(1, Math.ceil(pr - 3.4)); v <= Math.min(V - 2, pr + 3.4); v++) { const z = Math.max(0, sg * g[at(u, v)]) * (1 + Math.cos((v - pr) * Math.PI / 3.4)); a += z; b += z * v; } if (a > 0) p[1] = pr + (b / a - pr) * (it < 3 ? 1.4 : 1); });
+      sv = 0; let uv = 0; T.forEach(p => { sv += p[1]; }); sv /= z; T.forEach(p => { uv += (p[0] - su) * (p[1] - sv); }); sl = uv / uu; r = 0; T.forEach(p => { r += (p[1] - sv - sl * (p[0] - su)) ** 2; }); r = Math.sqrt(r / z); if (r > 0.8 || Math.abs(sl) > 0.5) return null;
+    } if (r > 0.5) return null;
+    const x = f ? u0 + su : sv, y = f ? sv : u0 + su; return { p: [((x + 0.5) / W * 2 - 1) * K.a, ((y + 0.5) / H * 2 - 1) * K.b, f ? Math.atan(sl) : -Math.atan(sl), f, (Math.min(z, 160) / 40) ** 2 * Math.min(1.6, Math.sqrt(e / z / m / 4))], T, u0 };
+  };
+  const P = [], q = 8, cw = Math.ceil(W / q), seen = [new Uint8Array(cw * Math.ceil(H / q)), new Uint8Array(cw * Math.ceil(H / q))];
+  for (let y = 4; y + q < H - 4; y += q) for (let x = 4; x + q < W - 4; x += q) for (const f of [0, 1]) { if (seen[f][Math.floor(y / q) * cw + Math.floor(x / q)]) continue; const g = f ? Y : X, o = f ? X : Y; let bx = -1, by = 0, bv = m * 1.2; for (let j = 0; j < q; j++) for (let k = 0; k < q; k++) { const i = (y + j) * W + x + k, v = Math.abs(g[i]); if (v > bv && v > Math.abs(o[i]) * 1.6) { bv = v; bx = x + k; by = y + j; } } if (bx < 0) continue; const r = follow(f, bx, by); if (!r) continue; P.push(r.p); r.T.forEach(([u, v]) => { const a = f ? r.u0 + u : v, b = f ? v : r.u0 + u; for (const s of [-3, 0, 3]) seen[f][Math.floor((f ? b + s : b) / q) * cw + Math.floor((f ? a : a + s) / q)] = 1; }); }
+  freeCanvas(src); if (red !== src) freeCanvas(red); return P;
+}
+// Cherche angle et perspectives qui rendent des segments verticaux (f = 0) ou horizontaux (f = 1). P : [x0, y0, x1, y1, f, poids], dans le repère sans correction
+function geoSolver(ph, P, pri) {
+  const G = { ...geoOf(ph), scl: 100, ox: 0, oy: 0, q: 0 }, T = P.reduce((s, p) => s + p[5], 0), at = y => geoPrep(ph, { ...G, ang: y[0], pv: y[1], ph: y[2] });
+  const dst = (K, x, y) => { const w = 1 / (1 - K.kx * x / K.ix - K.ky * y / K.iy), u = x * w / K.ix / K.sx, v = y * w / K.iy / K.sy; return [K.c * u - K.s * v, K.s * u + K.c * v]; };
+  const dev = (K, p) => { const a = dst(K, p[0], p[1]), b = dst(K, p[2], p[3]); return p[4] ? Math.atan2(b[1] - a[1], b[0] - a[0]) : Math.atan2(-(b[0] - a[0]), b[1] - a[1]); };
+  const cost = (x, tau) => { const K = at(x); let s = 0; for (const p of P) { const z = dev(K, p) / tau; s += p[5] * Math.min(1, z * z); } return s / T + pri * (x[0] * x[0] + x[1] * x[1] + x[2] * x[2]); };
+  const refine = (x, free, taus) => { // moindres carrés repondérés : les lignes qui ne suivent pas la majorité ne comptent plus
+    for (const tau of taus) for (let it = 0; it < 6; it++) {
+      const K0 = at(x), e = [0.05, 0.5, 0.5], KK = free.map(k => { const y = x.slice(); y[k] += e[k]; return at(y); }), n = free.length, M = free.map(() => new Float64Array(n + 1));
+      for (const p of P) { const d = dev(K0, p), z = d / tau, w = p[5] / T / (tau * tau) / (1 + z * z) ** 2, J = free.map((k, i) => (dev(KK[i], p) - d) / e[k]); for (let i = 0; i < n; i++) { for (let k = 0; k < n; k++) M[i][k] += w * J[i] * J[k]; M[i][n] -= w * J[i] * d; } } free.forEach((k, i) => { M[i][i] += pri; M[i][n] -= pri * x[k]; });
+      for (let i = 0; i < n; i++) for (let r = 0; r < n; r++) if (r !== i) { const f = M[r][i] / M[i][i]; for (let c = i; c <= n; c++) M[r][c] -= f * M[i][c]; } const st = [4, 20, 20]; x = x.slice(); free.forEach((k, i) => { x[k] = clamp(x[k] + clamp(M[i][n] / M[i][i], -st[k], st[k]), k ? -100 : -45, k ? 100 : 45); });
+    } return x;
+  };
+  return { T, at, dev, cost, refine };
+}
+function geoAuto(ph, mode) { // 'niveau' : angle ; 'vertical' : angle + perspective verticale ; 'complet' : les deux perspectives
+  const e = 0.02, P = geoLines(ph).filter(p => mode !== 'vertical' || p[3] === 0).map(p => { const c = Math.cos(p[2]) * e, s = Math.sin(p[2]) * e, [dx, dy] = p[3] ? [c, s] : [-s, c]; return [p[0] - dx, p[1] - dy, p[0] + dx, p[1] + dy, p[3], p[4]]; }); if (P.length < 6) return null;
+  const M = geoSolver(ph, P, 1e-5), solve = free => { let x = [0, 0, 0], best = 9; const essai = y => { const c = M.cost(y, 0.03); if (c < best) { best = c; x = y; } }; for (let a = -20; a <= 20; a += 0.5) essai([a, 0, 0]); if (free[1]) { const a = x[0]; for (const pv of [-45, -22, 0, 22, 45]) for (const hz of free[2] ? [-45, -22, 0, 22, 45] : [0]) essai([a, pv, hz]); } x = M.refine(x, free, [0.04, 0.02, 0.01, 0.006]); return { x, c: M.cost(x, 0.01) }; };
+  let S0 = solve([0]); if (mode !== 'niveau') { const a = solve([0, 1]); if (a.c < S0.c - 0.05) S0 = a; } if (mode === 'complet') { const a = solve([0, 1, 2]); if (a.c < S0.c - 0.05) S0 = a; } const x = S0.x; // la perspective n'est corrigée que si elle explique vraiment mieux les lignes
+  const K = M.at(x); let inl = 0, n = 0; P.forEach(p => { if (Math.abs(M.dev(K, p)) < 0.012) { inl += p[5] / M.T; n++; } }); if (inl < 0.25 || n < 6) return null; const r = v => Math.round(v * 10) / 10; return { ang: r(x[0]), pv: Math.round(x[1]), ph: Math.round(x[2]), sure: inl };
+}
+const geoRaw = ph => geoPrep(ph, { ...geoOf(ph), ang: 0, pv: 0, ph: 0, asp: 0, scl: 100, ox: 0, oy: 0 }); // repère sans correction (objectif compris)
+function geoGuided(ph, L) { // L : traits [s0, t0, s1, t1] en coordonnées de la photo. 1 trait : angle ; 2 et plus : perspective aussi
+  const K = geoRaw(ph), P = L.map(q => { let a = geoDst(K, q[0], q[1]), b = geoDst(K, q[2], q[3]); const f = Math.abs(b[0] - a[0]) > Math.abs(b[1] - a[1]) ? 1 : 0; if (f ? b[0] < a[0] : b[1] < a[1]) [a, b] = [b, a]; return [...a, ...b, f, 1]; }), v = P.filter(p => !p[4]).length, h = P.length - v;
+  const free = P.length < 2 ? [0] : v >= 2 && h >= 2 ? [0, 1, 2] : v && h ? [0, 1, 2] : v ? [0, 1] : [0, 2], M = geoSolver(ph, P, 1e-9), x0 = P.reduce((s, p) => s + M.dev(M.at([0, 0, 0]), p), 0) / P.length * -180 / Math.PI, x = M.refine([clamp(x0, -45, 45), 0, 0], free, [0.5, 0.2, 0.1, 0.1]), r = v => Math.round(v * 10) / 10; return { ang: r(x[0]), pv: r(x[1]), ph: r(x[2]) };
+}
+
 // ===================== app.js (état, aperçu, interactions, export) =====================
-const APP_VERSION = '1.6.0';
+const APP_VERSION = '1.7.0';
 const KEEP_KEYS = ['t1', 't2', 't3', 't4', 'logo', 'logoTint', 'filmText'];
 const S = {
   photos: [], cur: -1, frame: { ...DEF, ...PRESETS.find(p => p.id === 'g-noir').p }, layers: [], sel: null,
@@ -2607,7 +2768,7 @@ async function addFiles(files) {
     try {
       const { im, url } = await openFull(ph);
       ph.w = im.naturalWidth; ph.h = im.naturalHeight; ph.thumb = scaled(im, 360); ph.pal = paletteOf(ph.thumb);
-      if (!first) { first = ph; ph.img = im; ph.url = url; ph.prev = scaled(im, 2048); } else { im.src = ''; URL.revokeObjectURL(url); }
+      if (!first) { first = ph; ph.img = im; ph.url = url; ph.prev = scaled(im, prevSize(ph)); } else { im.src = ''; URL.revokeObjectURL(url); }
     } catch (e) { toast(`Impossible de lire « ${f.name} » (format non pris en charge ?)`); continue; }
     S.photos.push(ph); ALL.push(ph);
   }
@@ -2623,15 +2784,15 @@ function releaseFull(ph) {
   if (ph.fxCv) { freeCanvas(ph.fxCv); ph.fxCv = null; ph.fxKey = ''; }
   if (ph.rtCv) { freeCanvas(ph.rtCv); ph.rtCv = null; ph.rtKey = ''; }
   if (ph.lensCv) { freeCanvas(ph.lensCv); ph.lensCv = null; ph.lensKey = ''; }
-  freeCut(ph);
+  freeCut(ph); geoFree(ph);
 }
 async function selectPhoto(i) {
   if (i === S.cur || !S.photos[i]) return;
-  releaseFull(curPhoto()); S.cur = i;
+  if (S.tab === 'geo') geoDone(curPhoto()); releaseFull(curPhoto()); S.cur = i;
   const ph = curPhoto();
   if (!ph.img) {
     busy('Chargement…');
-    try { const { im, url } = await openFull(ph); ph.img = im; ph.url = url; ph.prev = scaled(im, 2048); } catch (e) { toast('Erreur de lecture de la photo'); }
+    try { const { im, url } = await openFull(ph); ph.img = im; ph.url = url; ph.prev = scaled(im, prevSize(ph)); } catch (e) { toast('Erreur de lecture de la photo'); }
     busy();
   }
   photoChanged(); sesSoon(1500);
@@ -2646,14 +2807,14 @@ function removePhoto(i) {
 }
 function photoChanged() {
   document.body.classList.toggle('has-photo', !!curPhoto());
-  renderPStrip(); renderPresets(); if (S.tab === 'fx') renderFx(); if (S.tab === 'rt') renderRt(); if (S.tab === 'adjust') renderAdjust(); if (S.tab === 'export') renderExport();
+  renderPStrip(); renderPresets(); if (S.tab === 'fx') renderFx(); if (S.tab === 'rt') renderRt(); if (S.tab === 'adjust') renderAdjust(); if (S.tab === 'export') renderExport(); if (S.tab === 'geo') { GS.v = null; renderGeo(); geoAim(true); }
   baseKey = ''; invalidate();
 }
 function renderPStrip() {
   const box = $('#pstrip'); box.innerHTML = '';
   S.photos.forEach((ph, i) => {
     const b = document.createElement('button'); b.className = 'pthumb' + (i === S.cur ? ' on' : ''); b.title = ph.name;
-    const c = mkCanvas(88, 88), g = ctx2d(c), t = ph.thumb, k = Math.max(88 / t.width, 88 / t.height);
+    const c = mkCanvas(88, 88), g = ctx2d(c), t = gThumb(ph), k = Math.max(88 / t.width, 88 / t.height);
     g.drawImage(t, (88 - t.width * k) / 2, (88 - t.height * k) / 2, t.width * k, t.height * k);
     b.appendChild(c); b.insertAdjacentHTML('beforeend', '<span class="x" title="Retirer">✕</span>');
     b.onclick = e => { if (e.target.closest('.x')) removePhoto(i); else selectPhoto(i); };
@@ -2668,7 +2829,8 @@ function invalidate() { if (!raf) raf = requestAnimationFrame(renderView); }
 function renderView() {
   raf = 0;
   const ph = curPhoto(); if (!ph || !ph.prev) { VL = null; return; }
-  const P = effFrame(ph), L = layoutFor(ph.w, ph.h, P), toks = toksOf(ph), st = $('#stage').getBoundingClientRect();
+  if (S.tab === 'geo') { VL = null; geoDraw(); return; }
+  const P = effFrame(ph), L = layoutFor(...geoDims(ph), P), toks = toksOf(ph), st = $('#stage').getBoundingClientRect();
   const stripH = 66, dpr = Math.min(window.devicePixelRatio || 1, 3);
   const bw = Math.max(40, st.width - 28), bh = Math.max(40, st.height - 24 - stripH);
   const s0 = Math.min(bw * dpr / L.W, bh * dpr / L.H, 2600 / Math.max(L.W, L.H)), maxS = 2600 / Math.max(L.W, L.H);
@@ -2678,7 +2840,7 @@ function renderView() {
   if (view.width !== cw || view.height !== ch) { view.width = cw; view.height = ch; }
   view.style.width = Z.fw * Z.z + 'px'; view.style.height = Z.fh * Z.z + 'px'; view.style.maxWidth = 'none'; view.style.maxHeight = 'none';
   Z.rz = Z.z; clampPan(); applyZoomCss();
-  const key = JSON.stringify(P) + adjKey(S.adj) + (rtOn(S.rt, ph) || blurOn(S.adj) ? rtViewKey(ph) : '') + ph.id + cw + 'x' + ch + '|' + sigVersion + '|' + S.photos.indexOf(ph);
+  const key = geoKey(ph) + '|' + ph.prev.width + JSON.stringify(P) + adjKey(S.adj) + (rtOn(S.rt, ph) || blurOn(S.adj) ? rtViewKey(ph) : '') + ph.id + cw + 'x' + ch + '|' + sigVersion + '|' + S.photos.indexOf(ph);
   if (key !== baseKey || base.width !== cw || base.height !== ch) {
     base.width = cw; base.height = ch;
     const bg = ctx2d(base); bg.setTransform(cw / L.W, 0, 0, ch / L.H, 0, 0);
@@ -2692,9 +2854,9 @@ function renderView() {
     vg.drawImage(base, 0, 0);
     const sx = Math.round(cw * S.splitX);
     if (S.split) { // avant / après : à gauche l'original (même cadre), à droite le résultat
-      const ok = JSON.stringify(P) + ph.id + cw + 'x' + ch + '|' + S.photos.indexOf(ph);
+      const ok = geoKey(ph) + '|' + ph.prev.width + JSON.stringify(P) + ph.id + cw + 'x' + ch + '|' + S.photos.indexOf(ph);
       if (ok !== obaseKey || obase.width !== cw || obase.height !== ch) {
-        obase.width = cw; obase.height = ch; const og = ctx2d(obase); og.setTransform(cw / L.W, 0, 0, ch / L.H, 0, 0); drawFrame(og, L, P, ph.prev, toks); obaseKey = ok;
+        obase.width = cw; obase.height = ch; const og = ctx2d(obase); og.setTransform(cw / L.W, 0, 0, ch / L.H, 0, 0); drawFrame(og, L, P, geoView(ph, ph.prev, 'gO'), toks); obaseKey = ok;
       }
       vg.save(); vg.beginPath(); vg.rect(0, 0, sx, ch); vg.clip(); vg.drawImage(obase, 0, 0); vg.restore();
     } else if (obase.width > 1) { obase.width = obase.height = 1; obaseKey = ''; }
@@ -2890,6 +3052,9 @@ document.addEventListener('keydown', e => {
   if (mod && k === 'z') { e.preventDefault(); e.shiftKey ? redo() : undo(); return; }
   if (mod && k === 'y') { e.preventDefault(); redo(); return; }
   if (e.key === 'Escape' && $('#modal').classList.contains('open')) { closeModal(); return; }
+  if (!mod && !e.altKey && curPhoto() && !$('#modal').classList.contains('open')) { // R : rogner (comme dans Lightroom)
+    if (k === 'r' && S.tab !== 'geo') { setTab('geo'); return; } if (S.tab === 'geo' && geoKeys(e, k)) { e.preventDefault(); return; }
+  }
   const ly = selLayer(); if (!ly || S.tab !== 'sign') return;
   if (e.key === 'Delete' || e.key === 'Backspace') { e.preventDefault(); removeLayer(ly.id); return; }
   const st = e.shiftKey ? 0.02 : 0.003, mv = { ArrowLeft: [-st, 0], ArrowRight: [st, 0], ArrowUp: [0, -st], ArrowDown: [0, st] }[e.key];
@@ -2907,7 +3072,7 @@ $('#btnCompare').addEventListener('pointerdown', e => {
   if (!cmpDown) return; clearTimeout(cmpT);
   if (cmpHeld) { comparing = false; cmpHeld = false; document.body.classList.remove('comparing'); invalidate(); cmpDown = false; return; }
   if (e.type !== 'pointerup') return; cmpDown = false;
-  setSplit(!S.split); if (S.split) toast('Avant / après : faites glisser la séparation. Maintenez le bouton pour voir l’original.');
+  if (S.tab === 'geo') { toast('Maintenez le bouton pour voir la photo d’origine'); return; } setSplit(!S.split); if (S.split) toast('Avant / après : faites glisser la séparation. Maintenez le bouton pour voir l’original.');
 }));
 $('#btnCompare').addEventListener('contextmenu', e => e.preventDefault());
 // iPhone : empêche le zoom de la page entière (le pincement zoome dans la photo)
@@ -2929,32 +3094,23 @@ async function renderOut(ph, img, ui) {
   }
   if (!g) throw new Error('canvas');
   if (IS_IOS) cv.width = cv.height = 1; // taille vérifiée ; la mémoire est rendue pendant le traitement de la photo
-  // Filtres appliqués à la résolution de sortie (réduction ou agrandissement préalable de qualité si besoin)
-  let src = img, tmp = null, big = null; const k = R.k, tw = Math.max(1, Math.round(ph.w * k)), th = Math.max(1, Math.round(ph.h * k));
-  const needRt = rtOn(S.rt, ph), needBlur = blurOn(S.adj), needFx = !isNeutral(S.adj);
-  if (needRt || needBlur || needFx || k > 1.001) {
-    let base = img; if (k > 1.001) { big = await growPhoto(ph, img, tw, th, ui); base = src = tmp = big.cv; } else if (tw < ph.w * 0.98) base = tmp = scaled(img, Math.max(tw, th));
-    const orig = base, B = S.adj.blur, wantSub = subWanted() || (needBlur && B.mode === 'point' && B.real && iaOn());
-    if (needRt || (needBlur && wantSub)) { // détection faite à la volée pour les autres photos du lot
-      const det = ph.prev || (ph.__det = ph.__det || scaled(img, 2048));
-      if (wantSub && iaOn() && !ph.iaErr) { try { await iaAnalyse(ph, det); } catch (e) { } }
-      const quick = wantSub && !(ph.ia && ph.ia.m); if (needRt || quick) { try { await ensureFace(ph, det); } catch (e) { } }
-      if (wantSub) cutOf(ph, det);
-      if (needRt) {
-        const r1 = rtApply(ph, base, det);
-        if (r1 !== base) { if (tmp && tmp !== r1) freeCanvas(tmp); tmp = r1; base = r1; }
-        RT.release();
-      }
-    }
-    if (needBlur) { // flou d'objectif en pleine définition
-      const r2 = lensApply(ph, base, null, 8, base === orig ? base : big && orig.width ? orig : img);
-      if (r2 !== base) { if (tmp && tmp !== r2) freeCanvas(tmp); tmp = r2; base = r2; }
-      LENS.release();
-    }
-    if (ph.__det) { freeCanvas(ph.__det); ph.__det = null; if (!ph.prev) freeCut(ph); }
-    src = needFx ? (FX.render(base, blurOf(ph, ph.thumb), tw, th, S.adj, 'gl') || base) : base;
-    if (tmp && src !== tmp) { freeCanvas(tmp); tmp = null; }
+  // Ordre : retouche et flou sur la photo entière → géométrie → agrandissement → filtres, à la résolution de sortie
+  let src = img, tmp = null, big = null; const k = R.k, kb = Math.min(1, k), [gw, gh] = geoDims(ph), tw = Math.max(1, Math.round(gw * k)), th = Math.max(1, Math.round(gh * k)), swap = c => { if (c !== src) { if (tmp && tmp !== c) freeCanvas(tmp); tmp = src = c; } };
+  const needRt = rtOn(S.rt, ph), needBlur = blurOn(S.adj), needFx = !isNeutral(S.adj), full = [Math.max(1, Math.round(ph.w * kb)), Math.max(1, Math.round(ph.h * kb))];
+  if (kb < 0.98 && (needRt || needBlur || needFx || !geoC(ph).id)) swap(scaled(img, Math.max(...full)));
+  const orig = src, B = S.adj.blur, wantSub = subWanted() || (needBlur && B.mode === 'point' && B.real && iaOn());
+  if (needRt || (needBlur && wantSub)) { // détection faite à la volée pour les autres photos du lot
+    const det = ph.prev || (ph.__det = ph.__det || scaled(img, 2048));
+    if (wantSub && iaOn() && !ph.iaErr) { try { await iaAnalyse(ph, det); } catch (e) { } }
+    const quick = wantSub && !(ph.ia && ph.ia.m); if (needRt || quick) { try { await ensureFace(ph, det); } catch (e) { } }
+    if (wantSub) cutOf(ph, det);
+    if (needRt) { swap(rtApply(ph, src, det)); RT.release(); }
   }
+  if (needBlur) { swap(lensApply(ph, src, null, 8, src === orig ? src : img)); LENS.release(); } // flou d'objectif en pleine définition
+  if (ph.__det) { freeCanvas(ph.__det); ph.__det = null; if (!ph.prev) freeCut(ph); }
+  if (!geoC(ph).id) { swap(geoApply(ph, src)); GEOGL.release(); }
+  if (k > 1.001) { big = await growPhoto(ph, src, tw, th, ui, `${geoKey(ph)}|${needRt || needBlur ? rtViewKey(ph) + JSON.stringify(S.rt) : ''}`); swap(big.cv); }
+  if (needFx) { const f = FX.render(src, gBlur(ph), tw, th, S.adj, 'gl'); if (f) { src = f; if (tmp) { freeCanvas(tmp); tmp = null; } } }
   if (IS_IOS) { cv.width = R.W; cv.height = R.H; g = cv.getContext('2d'); if (!g) throw new Error('canvas'); }
   g.imageSmoothingEnabled = true; g.imageSmoothingQuality = 'high'; g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, cv.width, cv.height);
   if (fmt !== 'png' || R.fit === 'blanc') { g.fillStyle = R.fit === 'blanc' ? '#fff' : P.bg; g.fillRect(0, 0, cv.width, cv.height); }
@@ -3400,12 +3556,12 @@ const fitOf = () => FITS.some(f => f[0] === S.exp.fit) ? S.exp.fit : plainFrame(
 // Cadre réellement utilisé : pour l'impression, le fond est étendu aux proportions de la feuille
 function effFrame(ph, key) {
   const P = S.frame; if (!ph || (S.exp.size !== 'print' && !key) || fitOf() !== 'cadre') return P;
-  const L = layoutFor(ph.w, ph.h, P), [w, h] = sheetCm(L.W / L.H, key); return { ...P, ratio: w + ':' + h };
+  const L = layoutFor(...geoDims(ph), P), [w, h] = sheetCm(L.W / L.H, key); return { ...P, ratio: w + ':' + h };
 }
 const MAX_A = IS_IOS ? 16.7e6 : 100e6, MAX_S = 16384;
 // Tout ce qu'il faut savoir du fichier à produire : k = pixels de sortie par pixel de la photo ; W × H = fichier ; dx, dy = place de la composition
 function outPlan(ph, key, dpiWant) {
-  const E = S.exp, z = key ? 'print' : String(E.size), P = effFrame(ph, key), L = layoutFor(ph.w, ph.h, P), R = { P, L, k: 1, dx: 0, dy: 0, dpi: 0, cm: null, fit: '', full: null };
+  const E = S.exp, z = key ? 'print' : String(E.size), P = effFrame(ph, key), L = layoutFor(...geoDims(ph), P), R = { P, L, k: 1, dx: 0, dy: 0, dpi: 0, cm: null, fit: '', full: null };
   if (z === 'print') {
     const p = paperOf(key), cm = sheetCm(L.W / L.H, key), dpi = clamp(dpiWant || +E.dpi || p.rec, 10, 1200), w = cm[0] / 2.54 * dpi, h = cm[1] / 2.54 * dpi, q = Math.min(1, Math.sqrt(MAX_A / (w * h)), MAX_S / Math.max(w, h));
     R.W = Math.round(w * q); R.H = Math.round(h * q); R.dpi = dpi * q; R.cm = cm; R.fit = fitOf(); R.k = R.fit === 'blanc' ? Math.min(R.W / L.W, R.H / L.H) : Math.max(R.W / L.W, R.H / L.H); R.dx = (R.W - L.W * R.k) / 2; R.dy = (R.H - L.H * R.k) / 2; R.paper = p; if (q < 0.995) R.full = [Math.round(w), Math.round(h)];
@@ -3426,7 +3582,7 @@ const upCan = () => !IA_PACK || !IA_PACK.agrandir ? 'pack' : iaCan();
 const upSlow = () => { const U = upSet(); return !HAS_GPU || U.ep === 'wasm'; }; // calcul sur le processeur : bien plus lent
 const upOn = () => !upCan() && (S.exp.ai == null ? !upSlow() && !upSet().crash : !!S.exp.ai);
 const upTiles = (w, h) => Math.ceil(w / UP.C) * Math.ceil(h / UP.C);
-const upTime = ph => { const U = upSet(), n = upTiles(ph.w, ph.h); const ms = U.ms || (upSlow() ? 9000 : 0); return ms ? n * ms / 1000 : 0; };
+const upTime = ph => { const U = upSet(), n = upTiles(...geoDims(ph)); const ms = U.ms || (upSlow() ? 9000 : 0); return ms ? n * ms / 1000 : 0; };
 const fmtDur = s => s < 55 ? `${Math.max(1, Math.round(s < 10 ? s : s / 5) * (s < 10 ? 1 : 5))} s` : `${Math.max(1, Math.round(s / 60))} min`;
 function growPlain(img, tw, th) { const c = mkCanvas(tw, th), g = ctx2d(c); if (!g) throw new Error('canvas'); g.drawImage(img, 0, 0, tw, th); return c; }
 // Agrandit une image par tuiles de 256 px (marge de 16 px jetée) ; rend une toile tw × th. ui : { on(p, reste), stop() → '' | 'sans' | 'tout' }
@@ -3465,8 +3621,8 @@ async function iaEnlarge(img, tw, th, mix, ui) {
 const iaUpKinds = () => { const e = upSet().eng; return HAS_GPU && !/^(ort|cpu)$/.test(e) ? ['agrandir'] : ['moteur', 'agrandir']; };
 const UP_ERR = { absent: 'fichier ia-agrandir.bin absent du site', reseau: 'téléchargement impossible (connexion ?)', corrompu: 'fichier d’IA abîmé, réessayez', lent: 'trop long sans carte graphique compatible', delai: 'la carte graphique ne répond pas' };
 // Photo portée à tw × th : par l'IA si elle est activée et utile, sinon agrandissement simple. Rend { cv, ai, why, s }
-async function growPhoto(ph, img, tw, th, ui) {
-  const k = tw / ph.w, mix = clamp(S.exp.mix == null ? 50 : +S.exp.mix, 0, 100) / 100, key = `${tw}x${th}|${mix}`; if (k < UP.MIN || !upOn()) return { cv: growPlain(img, tw, th), ai: false, why: '' };
+async function growPhoto(ph, img, tw, th, ui, ck) { // ck : ce dont dépend l'image reçue (retouches, recadrage)
+  const k = tw / (img.naturalWidth || img.width), mix = clamp(S.exp.mix == null ? 50 : +S.exp.mix, 0, 100) / 100, key = `${tw}x${th}|${mix}|${ck || ''}`; if (k < UP.MIN || !upOn()) return { cv: growPlain(img, tw, th), ai: false, why: '' };
   if (ph.upC && ph.upC.key === key) { try { const u = URL.createObjectURL(ph.upC.b), im = await loadImg(u), cv = growPlain(im, tw, th); im.src = ''; URL.revokeObjectURL(u); return { cv, ai: true, why: '', s: 0 }; } catch (e) { ph.upC = null; } }
   if (MOBILE) [LENS, RT, FX].forEach(e => e.release()); const t = Date.now(), run = _iaChain.then(() => iaEnlarge(img, tw, th, mix, ui)); _iaChain = run.catch(() => { });
   try {
@@ -3508,7 +3664,7 @@ async function tiffOf(cv, dpi) { // TIFF non compressé, lu par tous les imprime
 // ---------- écran d'export : feuille en réduction, carte de l'agrandissement, essai sur un détail ----------
 function drawSheet(cv, ph, R) {
   const dpr = Math.min(3, window.devicePixelRatio || 1), s = 96 * dpr / Math.max(R.W, R.H), g = (cv.width = Math.max(2, Math.round(R.W * s)), cv.height = Math.max(2, Math.round(R.H * s)), ctx2d(cv)); cv.style.width = cv.width / dpr + 'px'; cv.style.height = cv.height / dpr + 'px';
-  g.fillStyle = '#fff'; g.fillRect(0, 0, cv.width, cv.height); const src = ph === curPhoto() && ph.prev ? fxSrc(ph) || ph.prev : ph.thumb; g.save(); g.setTransform(R.k * s, 0, 0, R.k * s, R.dx * s, R.dy * s); g.beginPath(); g.rect(0, 0, R.L.W, R.L.H); g.clip(); drawFrame(g, R.L, R.P, src, toksOf(ph)); drawLayers(g, R.L, S.layers, R.k * s, toksOf(ph)); g.restore();
+  g.fillStyle = '#fff'; g.fillRect(0, 0, cv.width, cv.height); const src = ph === curPhoto() && ph.prev ? fxSrc(ph) || ph.prev : gThumb(ph); g.save(); g.setTransform(R.k * s, 0, 0, R.k * s, R.dx * s, R.dy * s); g.beginPath(); g.rect(0, 0, R.L.W, R.L.H); g.clip(); drawFrame(g, R.L, R.P, src, toksOf(ph)); drawLayers(g, R.L, S.layers, R.k * s, toksOf(ph)); g.restore();
 }
 const LP = { ph: null, x: 0.5, y: 0.5, on: false, tok: 0 };
 function upCard(box, ph, R) {
@@ -3522,13 +3678,13 @@ function upCard(box, ph, R) {
   box.appendChild(d); d.querySelector('#eAi').onchange = e => { E.ai = e.target.checked; if (E.ai) { U.crash = 0; iaSave(); } persist(); renderExport(); };
   const mx = d.querySelector('#eMix'); if (!mx) return; setFill(mx); mx.oninput = () => { setFill(mx); E.mix = +mx.value; d.querySelector('#eMixO').textContent = mx.value; }; mx.onchange = () => { persist(); if (LP.on) loupe(d, ph, R); };
   d.querySelector('#eTry').onclick = () => { LP.on = !LP.on; if (!LP.on) LP.tok++; renderExport(); };
-  if (LP.on) { if (LP.ph !== ph) { LP.ph = ph; LP.x = 0.5; LP.y = 0.45; const f = ph.face && ph.face.faces && ph.face.faces[0]; if (f) { try { const c = faceFrame(f, ph.w, ph.h).mid; LP.x = c[0] / ph.w; LP.y = c[1] / ph.h; } catch (e) { } } } loupe(d, ph, R); loupeDrag(d, ph, R); }
+  if (LP.on) { if (LP.ph !== ph) { LP.ph = ph; LP.x = 0.5; LP.y = 0.45; const f = ph.face && ph.face.faces && ph.face.faces[0]; if (f) { try { const c = faceFrame(f, ph.w, ph.h).mid, v = photoToView(ph, c[0] / ph.w, c[1] / ph.h); if (v[0] > 0 && v[1] > 0 && v[0] < 1 && v[1] < 1) [LP.x, LP.y] = v; } catch (e) { } } } loupe(d, ph, R); loupeDrag(d, ph, R); }
 }
 function loupeGeo(d, ph, R) { // zone de la photo montrée, à la taille du fichier exporté
-  const cs = d.querySelectorAll('.lp canvas'), css = Math.max(60, Math.floor((d.clientWidth - 24 - 8) / 2)), q = Math.min(1.5, window.devicePixelRatio || 1), W = Math.round(css * q), rw = Math.min(ph.w, W / R.k), rh = Math.min(ph.h, W / R.k), x = clamp(LP.x * ph.w - rw / 2, 0, ph.w - rw), y = clamp(LP.y * ph.h - rh / 2, 0, ph.h - rh), m = 18;
-  const a = Math.max(0, Math.floor(x - m)), b = Math.max(0, Math.floor(y - m)), c = Math.min(ph.w, Math.ceil(x + rw + m)), e = Math.min(ph.h, Math.ceil(y + rh + m)); return { cs, css, W, x, y, a, b, w: c - a, h: e - b, tw: Math.round((c - a) * R.k), th: Math.round((e - b) * R.k) };
+  const [gw, gh] = geoDims(ph), cs = d.querySelectorAll('.lp canvas'), css = Math.max(60, Math.floor((d.clientWidth - 24 - 8) / 2)), q = Math.min(1.5, window.devicePixelRatio || 1), W = Math.round(css * q), rw = Math.min(gw, W / R.k), rh = Math.min(gh, W / R.k), x = clamp(LP.x * gw - rw / 2, 0, gw - rw), y = clamp(LP.y * gh - rh / 2, 0, gh - rh), m = 18;
+  const a = Math.max(0, Math.floor(x - m)), b = Math.max(0, Math.floor(y - m)), c = Math.min(gw, Math.ceil(x + rw + m)), e = Math.min(gh, Math.ceil(y + rh + m)); return { gw, gh, cs, css, W, x, y, a, b, w: c - a, h: e - b, tw: Math.round((c - a) * R.k), th: Math.round((e - b) * R.k) };
 }
-const loupeCrop = (ph, G) => { const c = mkCanvas(G.w, G.h); ctx2d(c).drawImage(ph.img, G.a, G.b, G.w, G.h, 0, 0, G.w, G.h); return c; };
+const loupeCrop = (ph, G) => geoZone(ph, ph.img, G.a, G.b, G.w, G.h);
 function loupePut(cv, G, R, big) { cv.width = cv.height = G.W; cv.style.width = cv.style.height = G.css + 'px'; const g = ctx2d(cv); g.drawImage(big, -(G.x - G.a) * R.k, -(G.y - G.b) * R.k); }
 async function loupe(d, ph, R) {
   if (!ph.img) return; const my = ++LP.tok, G = loupeGeo(d, ph, R), crop = loupeCrop(ph, G), em = d.querySelector('.lp em'), old = growPlain(crop, G.tw, G.th); loupePut(G.cs[0], G, R, old); loupePut(G.cs[1], G, R, old); freeCanvas(old); em.textContent = 'calcul…'; await sleep(160); if (my !== LP.tok) return;
@@ -3537,7 +3693,7 @@ async function loupe(d, ph, R) {
 }
 function loupeDrag(d, ph, R) {
   const z = d.querySelector('.lp'); let p = null; z.onpointerdown = e => { p = [e.clientX, e.clientY, LP.x, LP.y]; z.setPointerCapture(e.pointerId); e.preventDefault(); };
-  z.onpointermove = e => { if (!p) return; const G = loupeGeo(d, ph, R), f = G.W / G.css / R.k; LP.x = clamp(p[2] - (e.clientX - p[0]) * f / ph.w, 0, 1); LP.y = clamp(p[3] - (e.clientY - p[1]) * f / ph.h, 0, 1); LP.tok++; const H = loupeGeo(d, ph, R), c = loupeCrop(ph, H), b = growPlain(c, H.tw, H.th); loupePut(H.cs[0], H, R, b); loupePut(H.cs[1], H, R, b); d.querySelector('.lp em').textContent = ''; freeCanvas(b); freeCanvas(c); };
+  z.onpointermove = e => { if (!p) return; const G = loupeGeo(d, ph, R), f = G.W / G.css / R.k; LP.x = clamp(p[2] - (e.clientX - p[0]) * f / G.gw, 0, 1); LP.y = clamp(p[3] - (e.clientY - p[1]) * f / G.gh, 0, 1); LP.tok++; const H = loupeGeo(d, ph, R), c = loupeCrop(ph, H), b = growPlain(c, H.tw, H.th); loupePut(H.cs[0], H, R, b); loupePut(H.cs[1], H, R, b); d.querySelector('.lp em').textContent = ''; freeCanvas(b); freeCanvas(c); };
   z.onpointerup = z.onpointercancel = () => { if (!p) return; const moved = p[2] !== LP.x || p[3] !== LP.y; p = null; if (moved) loupe(d, ph, R); };
 }
 
@@ -3562,12 +3718,12 @@ const normTxt = s => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').to
 // ---------- sources filtrées (aperçu, miniatures) ----------
 function fxWarn() { if (!_fxWarned) { _fxWarned = true; toast('Les filtres demandent WebGL, indisponible sur ce navigateur.'); } }
 function fxSrc(ph) {
-  const base = procBase(ph);
+  const base = geoView(ph, procBase(ph), 'gB');
   if (isNeutral(S.adj)) return base;
   const key = JSON.stringify(S.adj) + '|' + (base.__k || 'p');
   if (ph.fxKey === key && ph.fxCv) return ph.fxCv;
-  const out = FX.render(base, blurOf(ph, ph.thumb), base.width, base.height, S.adj, ph.fxCv);
-  if (!out) { fxWarn(); return ph.prev; }
+  const out = FX.render(base, gBlur(ph), base.width, base.height, S.adj, ph.fxCv);
+  if (!out) { fxWarn(); return base; }
   out.__k = uid(); ph.fxCv = out; ph.fxKey = key; return out;
 }
 function fxSmall(owner, src, A) {
@@ -3580,7 +3736,7 @@ function fxSmall(owner, src, A) {
 }
 const _tiles = new Map(); // vignettes de filtres déjà calculées (par photo et réglages)
 function fxTile(A) {
-  const ph = curPhoto(), src = ph ? ph.thumb : demoSrc(), owner = ph || src, key = (ph ? ph.id : 'demo') + '|' + JSON.stringify(A);
+  const ph = curPhoto(), src = ph ? gThumb(ph) : demoSrc(), owner = ph && src === ph.thumb ? ph : src, key = (ph ? ph.id + geoKey(ph) : 'demo') + '|' + JSON.stringify(A);
   let c = _tiles.get(key); if (c) return c;
   const small = owner.__ts || (owner.__ts = scaled(src, 150));
   if (isNeutral(A)) { c = mkCanvas(small.width, small.height); c.getContext('2d').drawImage(small, 0, 0); }
@@ -3620,7 +3776,7 @@ function fxSliders(box, list) {
 }
 function fxRange(box, label, get, set, min, max, step, kind = '', neutral = 0, trk = '') {
   const d = document.createElement('div'); d.className = 'ctl';
-  const fmt = v => kind === 'ev' ? (v > 0 ? '+' : '') + fmtNum(Math.round(v * 100) / 100) + ' EV' : kind === 'deg' ? Math.round(v) + '°' : kind === 'k' ? fmtK(v) : (min < 0 && v > 0 ? '+' : '') + Math.round(v);
+  const fmt = v => kind === 'ev' ? (v > 0 ? '+' : '') + fmtNum(Math.round(v * 100) / 100) + ' EV' : kind === 'deg' ? Math.round(v) + '°' : kind === 'k' ? fmtK(v) : kind === 'pct' ? Math.round(v) + ' %' : (min < 0 && v > 0 ? '+' : '') + Math.round(v);
   d.innerHTML = `<div class="ctl-h"><label>${label}</label><output title="Double-clic : réinitialiser">${fmt(get())}</output></div>
     <input type="range" min="${min}" max="${max}" step="${step}" value="${get()}" class="${trk ? 'trk' : min < 0 ? 'bip' : ''}" ${trk ? `style="--trk:${trk}"` : ''}>`;
   const inp = d.querySelector('input'), out = d.querySelector('output'); setFill(inp);
@@ -3789,7 +3945,7 @@ const CURVE_PRESETS = [['Linéaire', [[0, 0], [1, 1]]], ['Contraste doux', [[0, 
 let curveCh = 'm', curveSel = -1;
 function histOf(ph) {
   if (!ph) return null; if (ph.__hist) return ph.__hist;
-  const t = ph.thumb, d = t.getContext('2d', { willReadFrequently: true }).getImageData(0, 0, t.width, t.height).data, H = { m: new Float32Array(256), r: new Float32Array(256), g: new Float32Array(256), b: new Float32Array(256) };
+  const t = gThumb(ph), d = t.getContext('2d', { willReadFrequently: true }).getImageData(0, 0, t.width, t.height).data, H = { m: new Float32Array(256), r: new Float32Array(256), g: new Float32Array(256), b: new Float32Array(256) };
   for (let i = 0; i < d.length; i += 4) { H.r[d[i]]++; H.g[d[i + 1]]++; H.b[d[i + 2]]++; H.m[Math.round(0.2126 * d[i] + 0.7152 * d[i + 1] + 0.0722 * d[i + 2])]++; }
   Object.values(H).forEach(a => { let mx = 1; for (let k = 2; k < 254; k++) mx = Math.max(mx, a[k]); for (let k = 0; k < 256; k++) a[k] = Math.min(1, a[k] / mx); });
   return ph.__hist = H;
@@ -4215,8 +4371,7 @@ function applyAuto(n) {
 let rtStroke = null, focusDrag = false;
 function setFocus(q) { const B = S.adj.blur; B.fx = clamp(q[0], 0, 1); B.fy = clamp(q[1], 0, 1); invalidate(); }
 function rtToPhoto(e) {
-  if (!VL) return null; const u = toUnits(e), p = VL.photo;
-  return [(u.x - p.x) / p.w, (u.y - p.y) / p.h];
+  if (!VL) return null; const u = toUnits(e), p = VL.photo, a = (u.x - p.x) / p.w, b = (u.y - p.y) / p.h, q = viewToPhoto(curPhoto(), a, b); q.out = a < 0 || b < 0 || a > 1 || b > 1; return q;
 }
 // Outil actif sur l'aperçu : 'heal' | 'hair' | 'sub' | 'zone' | 'wb' | ''
 function activeTool() {
@@ -4228,8 +4383,8 @@ function activeTool() {
 }
 function rtPointerDown(e) {
   const t = activeTool(); if (!t || !curPhoto()) return false;
-  const q = rtToPhoto(e); if (!q || q[0] < 0 || q[1] < 0 || q[0] > 1 || q[1] > 1) return true;
-  const ph = curPhoto(), md = Math.max(ph.w, ph.h), sc = Math.min(ph.w, ph.h) / md;
+  const q = rtToPhoto(e); if (!q || q.out || q[0] < 0 || q[1] < 0 || q[0] > 1 || q[1] > 1) return true;
+  const ph = curPhoto(), md = Math.max(ph.w, ph.h), gd = geoDims(ph), sc = Math.min(...gd) / md; // taille du pinceau : relative à ce qui est affiché
   if (t === 'wb') { pickWhiteBalance(ph, q); return true; }
   if (t === 'focus') { focusDrag = true; setFocus(q); return true; }
   if (t === 'pick') { if (!(ph.ia && ph.ia.d) || regionAt(ph, q) < 0) { toast('Aucun sujet détecté à cet endroit'); return true; } S.adj.blur.pick = q.slice(); S.pickTool = false; commit(); invalidate(); renderFx(); return true; }
@@ -4278,31 +4433,37 @@ function maskOverlay(ph) {
   else { g.drawImage(m, 0, 0); g.globalCompositeOperation = 'source-in'; g.fillStyle = which === 'zone' ? 'rgba(80,230,140,.5)' : 'rgba(255,40,90,.5)'; g.fillRect(0, 0, c.width, c.height); }
   if (ph.maskOv) freeCanvas(ph.maskOv); ph.maskOv = c; ph.maskOvKey = key; return c;
 }
+// Calque calculé sur la photo d'origine (r : zone qu'il couvre) → posé sur la photo recadrée
+function geoOverlay(g, ph, ov, r, p, s) {
+  if (geoC(ph).id) { g.drawImage(ov, (p.x + r[0] * p.w) * s, (p.y + r[1] * p.h) * s, r[2] * p.w * s, r[3] * p.h * s); return; }
+  const key = geoKey(ph) + '|' + (ov.__o || (ov.__o = uid())) + r.join(); let c = ph.gM; if (!c || c.key !== key) { const k = 1200 / Math.max(ph.w, ph.h), f = mkCanvas(ph.w * k, ph.h * k); ctx2d(f).drawImage(ov, r[0] * f.width, r[1] * f.height, r[2] * f.width, r[3] * f.height); f.__k = uid(); if (c && c.cv) freeCanvas(c.cv); c = ph.gM = { key, cv: geoApply(ph, f) }; if (c.cv !== f) freeCanvas(f); }
+  g.drawImage(c.cv, p.x * s, p.y * s, p.w * s, p.h * s);
+}
 // Dessin des sélections et du trait en cours sur l'aperçu
 function rtOverlay(g, L, s) {
   const ph = curPhoto(); if (!ph) return;
-  const p = L.photo, onRt = S.tab === 'rt', onMask = S.tab === 'fx' && S.fxSub === 'masks', onBlur = S.tab === 'fx' && S.fxSub === 'blur';
-  if (onBlur) { blurOverlay(g, ph, p, s); return; }
+  const p = L.photo, md = Math.max(ph.w, ph.h) * p.w / geoDims(ph)[0], at = q => { const v = photoToView(ph, q[0], q[1]); return [(p.x + v[0] * p.w) * s, (p.y + v[1] * p.h) * s]; }, onRt = S.tab === 'rt', onMask = S.tab === 'fx' && S.fxSub === 'masks', onBlur = S.tab === 'fx' && S.fxSub === 'blur';
+  if (onBlur) { blurOverlay(g, ph, p, s, md, at); return; }
   if (!onRt && !onMask) return;
-  if (onRt && S.rtShowHair && ph.rtm) { const ov = ph.hairOv || (ph.hairOv = hairOverlay(ph.rtm)), R = ph.rtm.rect; g.drawImage(ov, (p.x + R[0] * p.w) * s, (p.y + R[1] * p.h) * s, R[2] * p.w * s, R[3] * p.h * s); }
-  if (onMask && S.showMask) { const ov = maskOverlay(ph); if (ov) g.drawImage(ov, p.x * s, p.y * s, p.w * s, p.h * s); }
-  if (rtStroke && rtStroke.t === 'heal') { const q = rtStroke.pts[0], md = Math.max(p.w, p.h); g.save(); g.strokeStyle = '#fff'; g.lineWidth = 2; g.beginPath(); g.arc((p.x + q[0] * p.w) * s, (p.y + q[1] * p.h) * s, rtStroke.r * md * s, 0, 7); g.stroke(); g.restore(); }
+  if (onRt && S.rtShowHair && ph.rtm) { const ov = ph.hairOv || (ph.hairOv = hairOverlay(ph.rtm)); geoOverlay(g, ph, ov, ph.rtm.rect, p, s); }
+  if (onMask && S.showMask) { const ov = maskOverlay(ph); if (ov) geoOverlay(g, ph, ov, [0, 0, 1, 1], p, s); }
+  if (rtStroke && rtStroke.t === 'heal') { const q = at(rtStroke.pts[0]); g.save(); g.strokeStyle = '#fff'; g.lineWidth = 2; g.beginPath(); g.arc(q[0], q[1], rtStroke.r * md * s, 0, 7); g.stroke(); g.restore(); }
   else if (rtStroke) {
-    const md = Math.max(p.w, p.h), add = rtStroke.m !== 'erase'; g.save();
+    const add = rtStroke.m !== 'erase'; g.save();
     g.strokeStyle = rtStroke.t === 'zone' ? (add ? 'rgba(80,230,140,.55)' : 'rgba(255,255,255,.45)') : add ? 'rgba(255,60,110,.55)' : 'rgba(80,200,255,.55)';
     g.lineWidth = rtStroke.r * md * 2 * s; g.lineCap = 'round'; g.lineJoin = 'round';
-    g.beginPath(); rtStroke.pts.forEach((q, i) => { const x = (p.x + q[0] * p.w) * s, y = (p.y + q[1] * p.h) * s; i ? g.lineTo(x, y) : g.moveTo(x, y); }); if (rtStroke.pts.length === 1) g.lineTo((p.x + rtStroke.pts[0][0] * p.w) * s + 0.1, (p.y + rtStroke.pts[0][1] * p.h) * s); g.stroke(); g.restore();
+    g.beginPath(); rtStroke.pts.forEach((q, i) => { const [x, y] = at(q); i ? g.lineTo(x, y) : g.moveTo(x, y); if (!i && rtStroke.pts.length === 1) g.lineTo(x + 0.1, y); }); g.stroke(); g.restore();
   }
-  if (onRt && S.rtTool === 'heal' && ph.spots && ph.spots.length) { g.save(); g.strokeStyle = 'rgba(255,255,255,.7)'; g.lineWidth = 1.5; const md = Math.max(p.w, p.h); ph.spots.forEach(q => { g.beginPath(); g.arc((p.x + q.x * p.w) * s, (p.y + q.y * p.h) * s, q.r * md * s, 0, 7); g.stroke(); }); g.restore(); }
+  if (onRt && S.rtTool === 'heal' && ph.spots && ph.spots.length) { g.save(); g.strokeStyle = 'rgba(255,255,255,.7)'; g.lineWidth = 1.5; ph.spots.forEach(q => { const c = at([q.x, q.y]); g.beginPath(); g.arc(c[0], c[1], q.r * md * s, 0, 7); g.stroke(); }); g.restore(); }
 }
 
 // Flou : carte de profondeur et repère de la zone nette (point ou bande)
-function blurOverlay(g, ph, p, s) {
+function blurOverlay(g, ph, p, s, md, at) {
   const B = S.adj.blur; if (!B) return;
-  if (S.showDepth) { const ov = depthOverlay(ph); if (ov) g.drawImage(ov, p.x * s, p.y * s, p.w * s, p.h * s); }
+  if (S.showDepth) { const ov = depthOverlay(ph); if (ov) geoOverlay(g, ph, ov, [0, 0, 1, 1], p, s); }
   if (B.mode === 'sub') return;
-  const M = Math.max(p.w, p.h) * s, Z = (0.03 + 0.42 * B.zone / 100) * M, R = (0.006 + 0.5 * Math.pow(B.depth / 100, 1.5)) * M;
-  const cx = (p.x + B.fx * p.w) * s, cy = (p.y + B.fy * p.h) * s, k = Math.max(1, g.canvas.width / 1200);
+  const M = md * s, Z = (0.03 + 0.42 * B.zone / 100) * M, R = (0.006 + 0.5 * Math.pow(B.depth / 100, 1.5)) * M;
+  const [cx, cy] = at([B.fx, B.fy]), k = Math.max(1, g.canvas.width / 1200);
   g.save(); g.beginPath(); g.rect(p.x * s, p.y * s, p.w * s, p.h * s); g.clip();
   if (B.mode === 'point' && realDepth(ph)) { // vraie profondeur : simple viseur (la zone nette suit la distance, pas un cercle)
     const r = 0.035 * M, c = r * 0.45; g.lineWidth = 2 * k; g.strokeStyle = '#ffd38f'; g.shadowColor = 'rgba(0,0,0,.7)'; g.shadowBlur = 4 * k; g.beginPath();
@@ -4312,13 +4473,155 @@ function blurOverlay(g, ph, p, s) {
   if (B.mode === 'point') {
     g.beginPath(); g.arc(cx, cy, Z, 0, 7); g.stroke(); g.setLineDash([6 * k, 6 * k]); g.beginPath(); g.arc(cx, cy, Z + R, 0, 7); g.stroke();
   } else {
-    const x0 = p.x * s, x1 = (p.x + p.w) * s;
-    [-1, 1].forEach(d => { g.setLineDash([]); g.beginPath(); g.moveTo(x0, cy + d * Z / 2); g.lineTo(x1, cy + d * Z / 2); g.stroke();
-      g.setLineDash([6 * k, 6 * k]); g.beginPath(); g.moveTo(x0, cy + d * (Z / 2 + R)); g.lineTo(x1, cy + d * (Z / 2 + R)); g.stroke(); });
+    const line = v => { g.beginPath(); for (let i = 0; i <= 16; i++) { const q = at([i / 16, v]); i ? g.lineTo(q[0], q[1]) : g.moveTo(q[0], q[1]); } g.stroke(); }, f = Math.max(ph.w, ph.h) / ph.h / M;
+    [-1, 1].forEach(d => { g.setLineDash([]); line(B.fy + d * Z / 2 * f); g.setLineDash([6 * k, 6 * k]); line(B.fy + d * (Z / 2 + R) * f); });
   }
   g.setLineDash([]); g.fillStyle = '#fff'; g.beginPath(); g.arc(cx, cy, 4 * k, 0, 7); g.fill();
   g.restore();
 }
+
+// ===================== geoui.js (onglet Rogner : cadre de recadrage sur la photo, règle d'angle, perspective, objectif) =====================
+const GS = { sub: 'crop', v: null, drag: null, pts: new Map(), fine: 0, anim: 0, on: false, guide: null, ov: LS.get('encadreur.repere', 'tiers') };
+const GEO_OV = [['tiers', 'Tiers'], ['or', 'Nombre d’or'], ['diag', 'Diagonales'], ['grille', 'Grille'], ['', 'Aucun']];
+const GEO_SUBS = [['crop', 'Recadrer'], ['persp', 'Perspective'], ['lens', 'Objectif']], GEO_AR = [['', 'Libre'], ['orig', 'Original'], ['1:1', '1:1'], ['4:5', '4:5'], ['3:4', '3:4'], ['2:3', '2:3'], ['5:7', '5:7'], ['9:16', '9:16'], ['21:29.7', 'A4']];
+const GEO_N = { ang: ['Redressement', '°'], pv: ['Perspective verticale'], ph: ['Perspective horizontale'], asp: ['Proportions'], scl: ['Échelle', '%'], ox: ['Décalage horizontal'], oy: ['Décalage vertical'], dist: ['Distorsion'], lv: ['Vignettage de l’objectif'], rc: ['Franges rouge / cyan'], by: ['Franges bleu / jaune'] };
+const GI = (d, f) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"${f ? ` style="transform:${f}"` : ''}>${d}</svg>`, G_ROT = '<path d="M4.5 9.5A8 8 0 1 1 4 14"/><path d="M4 4.5v5h5"/>', G_FLIP = '<path d="M12 3v18" stroke-dasharray="2.5 2.5"/><path d="M9 7 3.5 17H9zM15 7l5.5 10H15z"/>', G_SWAP = '<rect x="3" y="8" width="11" height="13" rx="1.5"/><path d="M13 3h5a3 3 0 0 1 3 3v5"/><path d="m18.5 8.5 2.5 2.5L23.5 8.5" transform="translate(-1 0)"/>';
+const geoCv = document.createElement('canvas'); geoCv.id = 'geoCv'; $('#stage').insertBefore(geoCv, $('#stage .pstrip'));
+const arVal = (ar, K) => ar === 'orig' ? K.W0 / K.H0 : ar === 'o2' ? K.H0 / K.W0 : ar ? parseRatio(ar) : 0, arSame = (a, b) => a === b || (/^o/.test(a) && /^o/.test(b)) || (a && b && !/^o/.test(a + b) && Math.abs(Math.log(parseRatio(a) * parseRatio(b))) < 1e-3);
+const setRect = (ph, r) => { const f = v => Math.round(v * 1e5) / 1e5; geoSet(ph, { cx: f(r[0]), cy: f(r[1]), cw: f(r[2]), ch: f(r[3]) }); };
+function geoRatio(ph, ar) { // plus grand cadre à ces proportions, autour du centre actuel
+  const C = geoC(ph), K = C.K; geoSet(ph, { ar }); if (!ar) { setRect(ph, C.R); return; } const n = arVal(ar, K) * K.H0 / K.W0, w = n >= 1 ? 1 : n, h = n >= 1 ? 1 / n : 1; setRect(ph, [clamp(C.R[0], w / 2, 1 - w / 2), clamp(C.R[1], h / 2, 1 - h / 2), w, h]);
+}
+function geoTurn(ph, d) { // quart de tour : cadre, perspective et décalages tournent avec l'image
+  const G = { ...GEO0, ...ph.geo }, r = d > 0 ? { cx: 1 - G.cy, cy: G.cx, pv: G.ph, ph: -G.pv, ox: -G.oy, oy: G.ox } : { cx: G.cy, cy: 1 - G.cx, pv: -G.ph, ph: G.pv, ox: G.oy, oy: -G.ox }, ar = /^o/.test(G.ar) ? (G.ar === 'orig' ? 'orig' : 'o2') : G.ar ? G.ar.split(':').reverse().join(':') : '';
+  geoSet(ph, { ...r, q: (G.q + (d > 0 ? 1 : 3)) % 4, fh: G.fv, fv: G.fh, cw: G.ch, ch: G.cw, asp: -G.asp, ar }); for (const k in r) if (Object.is(ph.geo[k], -0)) ph.geo[k] = 0; if (Object.is(ph.geo.asp, -0)) ph.geo.asp = 0;
+}
+function geoMirror(ph, h) { const G = { ...GEO0, ...ph.geo }, n = v => v ? -v : 0; geoSet(ph, h ? { fh: G.fh ? 0 : 1, ang: n(G.ang), cx: 1 - G.cx, ph: n(G.ph), ox: n(G.ox) } : { fv: G.fv ? 0 : 1, ang: n(G.ang), cy: 1 - G.cy, pv: n(G.pv), oy: n(G.oy) }); }
+
+// ---------- vue : le cadre reste au centre, l'image bouge dessous ----------
+function geoBox() { const r = stageEl.getBoundingClientRect(), big = r.width > 700, m = big ? 46 : 24, t = big ? 34 : 20, b = 66 + (big ? 30 : 16); return { W: r.width, H: r.height, x: r.width / 2, y: t + (r.height - t - b) / 2, w: Math.max(60, r.width - 2 * m), h: Math.max(60, r.height - t - b) }; }
+function geoTarget(ph) { const C = geoC(ph), K = C.K, B = geoBox(), w = C.R[2] * 2 * K.a, h = C.R[3] * 2 * K.b; return { cx: (C.R[0] - 0.5) * 2 * K.a, cy: (C.R[1] - 0.5) * 2 * K.b, s: Math.min(B.w / w, B.h / h) }; }
+function geoAim(now) {
+  const ph = curPhoto(); if (!ph || S.tab !== 'geo') return; const T = geoTarget(ph); cancelAnimationFrame(GS.anim); if (now || !GS.v || matchMedia('(prefers-reduced-motion: reduce)').matches) { GS.v = T; invalidate(); return; }
+  const A = { ...GS.v }, t0 = performance.now(); const step = t => { const k = Math.min(1, (t - t0) / 260), e = 1 - Math.pow(1 - k, 3); GS.v = { cx: A.cx + (T.cx - A.cx) * e, cy: A.cy + (T.cy - A.cy) * e, s: A.s * Math.pow(T.s / A.s, e) }; invalidate(); if (k < 1) GS.anim = requestAnimationFrame(step); }; GS.anim = requestAnimationFrame(step);
+}
+function geoPre(ph) { // photo entière avec retouches et filtres, sans recadrage
+  const b = procBase(ph), A = S.adj.vig ? { ...S.adj, vig: 0 } : S.adj; if (isNeutral(A)) return b; const key = JSON.stringify(A) + '|' + (b.__k || 'p') + b.width; if (ph.gX && ph.gX.key === key) return ph.gX.cv; const cv = FX.render(b, blurOf(ph, ph.thumb), b.width, b.height, A, ph.gX && ph.gX.cv); if (!cv) return b; cv.__k = uid(); ph.gX = { key, cv }; return cv;
+}
+function geoVig(g, l, t, w, h) { // vignettage des filtres : même formule que le nuanceur, posé sur le cadre pendant le recadrage
+  const A = S.adj, v = A.vig / 100 * (A.amount == null ? 1 : A.amount / 100); if (!v) return; const R = Math.hypot(w, h) / 2, st = 0.15 + A.vigSize / 100 * 0.7, wd = 0.15 + A.vigFeather / 100 * 0.85, gr = g.createRadialGradient(l + w / 2, t + h / 2, 0, l + w / 2, t + h / 2, R), a = Math.min(1, Math.abs(v)) * (v < 0 ? 0.9 : 0.85);
+  for (let i = 0; i <= 16; i++) { const d = st + (1 - st) * i / 16, x = clamp((d - st) / wd, 0, 1); gr.addColorStop(Math.min(1, d), `rgba(${v < 0 ? '0,0,0' : '255,255,255'},${(a * x * x * (3 - 2 * x)).toFixed(4)})`); } g.fillStyle = gr; g.fillRect(l, t, w, h);
+}
+const geoScreen = (ph, B) => { const C = geoC(ph), K = C.K, v = GS.v, a = rectPt(K, C.R, 0, 0), b = rectPt(K, C.R, 1, 1), f = p => [B.x + (p[0] - v.cx) * v.s, B.y + (p[1] - v.cy) * v.s]; return [...f(a), ...f(b)]; };
+function geoDraw() {
+  const ph = curPhoto(); if (!ph || !ph.prev) return; if (!GS.v) GS.v = geoTarget(ph); const B = geoBox(), v = GS.v, d = Math.min(window.devicePixelRatio || 1, 2), W = Math.max(1, Math.round(B.W * d)), H = Math.max(1, Math.round(B.H * d)), g = geoCv.getContext('2d'), C = geoC(ph); if (geoCv.width !== W || geoCv.height !== H) { geoCv.width = W; geoCv.height = H; }
+  g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, W, H); if (comparing) { const k = Math.min(B.w / ph.w, B.h / ph.h) * d; g.drawImage(ph.prev, B.x * d - ph.w * k / 2, B.y * d - ph.h * k / 2, ph.w * k, ph.h * k); return; } const src = geoPre(ph), im = GEOGL.render(src, C.K, C.G, [v.cx - B.x / v.s, v.cy - B.y / v.s, v.cx + (B.W - B.x) / v.s, v.cy + (B.H - B.y) / v.s], W, H, 'gl'); if (im) g.drawImage(im, 0, 0, W, H);
+  g.setTransform(d, 0, 0, d, 0, 0); const [l, t, r, b] = geoScreen(ph, B), w = r - l, h = b - t, act = !!GS.drag || GS.fine > performance.now(); geoVig(g, l, t, w, h); g.fillStyle = `rgba(8,8,10,${act ? 0.55 : 0.74})`; g.beginPath(); g.rect(0, 0, B.W, B.H); g.rect(l, t, w, h); g.fill('evenodd');
+  const fin = GS.fine > performance.now() || (GS.drag && GS.drag.m === 'rot') || !!GS.guide, ov = fin ? 'fin' : GS.ov, at = ov === 'fin' ? [1, 2, 3, 4, 5, 6, 7, 8].map(i => i / 9) : ov === 'grille' ? [1, 2, 3, 4, 5].map(i => i / 6) : ov === 'or' ? [0.382, 0.618] : ov === 'tiers' ? [1 / 3, 2 / 3] : []; g.lineWidth = 1; g.strokeStyle = `rgba(255,255,255,${fin ? 0.3 : act ? 0.5 : 0.26})`; g.beginPath();
+  at.forEach(i => { const x = Math.round(l + w * i) + 0.5, y = Math.round(t + h * i) + 0.5; g.moveTo(x, t); g.lineTo(x, b); g.moveTo(l, y); g.lineTo(r, y); }); if (ov === 'diag') { const c = Math.min(w, h); [[l, t, 1, 1], [r, t, -1, 1], [l, b, 1, -1], [r, b, -1, -1]].forEach(([x, y, a, d]) => { g.moveTo(x, y); g.lineTo(x + a * c, y + d * c); }); } g.stroke();
+  g.strokeStyle = 'rgba(255,255,255,.92)'; g.lineWidth = 1.2; g.strokeRect(l, t, w, h); g.lineWidth = 3.4; g.lineCap = 'butt'; const k = Math.min(22, w / 3, h / 3), o = 1.7, m = Math.min(11, w / 6, h / 6); g.beginPath();
+  [[l - o, t - o, 1, 1], [r + o, t - o, -1, 1], [r + o, b + o, -1, -1], [l - o, b + o, 1, -1]].forEach(([x, y, a, c]) => { g.moveTo(x + a * k, y); g.lineTo(x - a * o, y); g.moveTo(x, y - c * o); g.lineTo(x, y + c * k); }); const cx = (l + r) / 2, cy = (t + b) / 2; [[cx - m, t - o, cx + m, t - o], [cx - m, b + o, cx + m, b + o], [l - o, cy - m, l - o, cy + m], [r + o, cy - m, r + o, cy + m]].forEach(q => { g.moveTo(q[0], q[1]); g.lineTo(q[2], q[3]); }); g.stroke();
+  if (GS.guide) { geoGuides(g, ph, B, im, d); return; }
+  if (GS.drag && GS.drag.m !== 'rot') { const s = `${C.w} × ${C.h}`; g.font = `600 12px ${FONTS.sans}`; g.textAlign = 'center'; g.textBaseline = 'middle'; const tw = g.measureText(s).width + 16; g.fillStyle = 'rgba(0,0,0,.65)'; rrPath(g, cx - tw / 2, cy - 12, tw, 24, 12); g.fill(); g.fillStyle = '#fff'; g.fillText(s, cx, cy + 0.5); g.textAlign = 'left'; }
+}
+function geoGuides(g, ph, B, im, d) { // traits tracés sur la photo : ils suivent l'image et deviennent droits
+  const C = geoC(ph), v = GS.v, scr = (s, t) => { const p = geoDst(C.K, s, t); return [B.x + (p[0] - v.cx) * v.s, B.y + (p[1] - v.cy) * v.s]; }, T = GS.guide.tr, all = T && T.n ? [...GS.guide.L, T.q] : GS.guide.L; g.lineCap = 'round';
+  all.forEach(q => { const a = scr(q[0], q[1]), b = scr(q[2], q[3]); [['rgba(0,0,0,.55)', 4.5], ['#f2a93b', 2.2]].forEach(([c, w]) => { g.strokeStyle = c; g.lineWidth = w; g.beginPath(); g.moveTo(...a); g.lineTo(...b); g.stroke(); }); [a, b].forEach(p => { g.beginPath(); g.arc(p[0], p[1], 6, 0, 7); g.fillStyle = '#fff'; g.fill(); g.lineWidth = 2; g.strokeStyle = '#f2a93b'; g.stroke(); }); });
+  if (T && im) { const [x, y] = T.p, R = 48, Y = y > 130 ? y - 92 : y + 92, X = clamp(x, R + 6, B.W - R - 6), k = im.width / B.W, z = R / 2.6; g.save(); g.beginPath(); g.arc(X, Y, R, 0, 7); g.fillStyle = '#0a0a0c'; g.fill(); g.clip(); g.drawImage(im, (x - z) * k, (y - z) * k, 2 * z * k, 2 * z * k, X - R, Y - R, 2 * R, 2 * R); g.strokeStyle = 'rgba(242,169,59,.95)'; g.lineWidth = 1.3; g.beginPath(); g.moveTo(X - 12, Y); g.lineTo(X + 12, Y); g.moveTo(X, Y - 12); g.lineTo(X, Y + 12); g.stroke(); g.restore(); g.strokeStyle = '#fff'; g.lineWidth = 2; g.beginPath(); g.arc(X, Y, R, 0, 7); g.stroke(); } g.lineCap = 'butt';
+}
+const geoAt = (ph, p) => { const K = geoC(ph).K, B = geoBox(), v = GS.v, q = geoSrc(K, v.cx + (p[0] - B.x) / v.s, v.cy + (p[1] - B.y) / v.s); return [clamp(q[0], 0, 1), clamp(q[1], 0, 1)]; };
+function guideDown(ph, p) { // reprend une extrémité existante, sinon commence un trait
+  const K = geoC(ph).K, B = geoBox(), v = GS.v, U = GS.guide; let hit = null; U.L.forEach((q, i) => [0, 2].forEach(o => { const a = geoDst(K, q[o], q[o + 1]), dd = Math.hypot(B.x + (a[0] - v.cx) * v.s - p[0], B.y + (a[1] - v.cy) * v.s - p[1]); if (dd < 26 && (!hit || dd < hit[2])) hit = [i, o, dd]; }));
+  if (hit) { U.tr = { q: U.L[hit[0]], o: hit[1], p, n: 0 }; return; } if (U.L.length >= 4) { toast('Quatre traits au maximum : déplacez leurs extrémités ou effacez-les'); U.tr = null; return; } const a = geoAt(ph, p); U.tr = { q: [...a, ...a], o: 2, p, p0: p, n: 1 };
+}
+function guideMove(ph, p) { const T = GS.guide.tr; if (!T) return; T.p = p; [T.q[T.o], T.q[T.o + 1]] = geoAt(ph, p); invalidate(); }
+function guideUp(ph) {
+  const U = GS.guide, T = U.tr; U.tr = null; if (!T) return; if (T.n) { if (Math.hypot(T.p[0] - T.p0[0], T.p[1] - T.p0[1]) < 40) { toast('Trait trop court : suivez une ligne de la photo'); invalidate(); return; } U.L.push(T.q); }
+  geoSet(ph, geoGuided(ph, U.L)); commit('Perspective guidée'); geoAim(); renderGeo();
+}
+function guideOn(on) { GS.guide = on ? { L: [], tr: null } : null; geoCv.style.cursor = ''; renderGeo(); invalidate(); }
+const geoFine = () => { GS.fine = performance.now() + 700; clearTimeout(GS.ft); GS.ft = setTimeout(() => { if (S.tab === 'geo') invalidate(); }, 730); };
+
+// ---------- gestes : poignées, déplacement, pincement, rotation depuis l'extérieur ----------
+const geoPos = e => { const r = stageEl.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
+function geoHit(ph, p) { const [l, t, r, b] = geoScreen(ph, geoBox()), z = 26, nx = Math.abs(p[0] - l) < z ? -1 : Math.abs(p[0] - r) < z ? 1 : 0, ny = Math.abs(p[1] - t) < z ? -1 : Math.abs(p[1] - b) < z ? 1 : 0, ix = p[0] > l - z && p[0] < r + z, iy = p[1] > t - z && p[1] < b + z; if (ix && iy && (nx || ny)) return { m: 'size', hx: nx, hy: ny }; return p[0] > l && p[0] < r && p[1] > t && p[1] < b ? { m: 'pan' } : { m: 'rot' }; }
+const geoCurs = h => h.m === 'pan' ? 'grab' : h.m === 'rot' ? 'crosshair' : h.hx && h.hy ? (h.hx * h.hy > 0 ? 'nwse-resize' : 'nesw-resize') : h.hx ? 'ew-resize' : 'ns-resize';
+function geoToward(ph, to) { // va vers le cadre demandé tant que l'image le couvre, en glissant le long des bords
+  const K = geoC(ph).K, D = GS.drag, from = D.r, mix = (a, b, t) => a.map((v, i) => v + (b[i] - v) * t), max = (a, b) => { if (geoIn(K, b)) return b; let lo = 0, hi = 1; for (let i = 0; i < 11; i++) { const m = (lo + hi) / 2; geoIn(K, mix(a, b, m)) ? lo = m : hi = m; } return mix(a, b, lo); };
+  if (geoIn(K, to)) D.r = to; else if (D.lock) D.r = max(from, to); else { const x = max(from, [to[0], from[1], to[2], from[3]]); D.r = max(x, [x[0], to[1], x[2], to[3]]); } setRect(ph, D.r);
+}
+geoCv.addEventListener('pointerdown', e => {
+  const ph = curPhoto(); if (!ph || !GS.v || S.tab !== 'geo') return; e.preventDefault(); e.stopPropagation(); cancelAnimationFrame(GS.anim); try { geoCv.setPointerCapture(e.pointerId); } catch (_) { } const p = geoPos(e), C = geoC(ph), B = geoBox(); GS.pts.set(e.pointerId, p); const [l, t, r, b] = geoScreen(ph, B), base = { r: C.R.slice(), r0: C.R.slice(), v0: { ...GS.v }, sc: [(l + r) / 2, (t + b) / 2, r - l], B, K: C.K, ang0: C.G.ang };
+  if (GS.pts.size === 2) { if (GS.guide) GS.guide.tr = null; const [a, c] = [...GS.pts.values()]; GS.drag = { ...base, m: 'pinch', d0: Math.hypot(a[0] - c[0], a[1] - c[1]) || 1, p0: [(a[0] + c[0]) / 2, (a[1] + c[1]) / 2], lock: true }; return; } if (GS.pts.size > 2) return;
+  if (GS.guide) { guideDown(ph, p); invalidate(); return; }
+  const h = geoHit(ph, p); GS.drag = { ...base, ...h, p0: p, lock: h.m === 'size' && !!C.G.ar }; if (h.m === 'pan') geoCv.style.cursor = 'grabbing'; invalidate();
+});
+geoCv.addEventListener('pointermove', e => {
+  const ph = curPhoto(); if (!ph || S.tab !== 'geo') return; const p = geoPos(e); if (!GS.pts.has(e.pointerId)) { if (e.pointerType === 'mouse' && GS.v) geoCv.style.cursor = GS.guide ? 'crosshair' : geoCurs(geoHit(ph, p)); return; } e.preventDefault(); GS.pts.set(e.pointerId, p); if (GS.guide && GS.guide.tr) { guideMove(ph, p); return; } const D = GS.drag; if (!D) return; const K = D.K, v = D.v0;
+  const keep = () => { const s = D.sc[2] / (D.r[2] * 2 * K.a); GS.v = { s, cx: (D.r[0] - 0.5) * 2 * K.a - (D.sc[0] - D.B.x) / s, cy: (D.r[1] - 0.5) * 2 * K.b - (D.sc[1] - D.B.y) / s }; }; // le cadre ne bouge pas à l'écran
+  if (D.m === 'pan') { geoToward(ph, [D.r0[0] - (p[0] - D.p0[0]) / v.s / (2 * K.a), D.r0[1] - (p[1] - D.p0[1]) / v.s / (2 * K.b), D.r0[2], D.r0[3]]); keep(); }
+  else if (D.m === 'pinch') { if (GS.pts.size < 2) return; const [a, c] = [...GS.pts.values()], f = Math.hypot(a[0] - c[0], a[1] - c[1]) / D.d0, q = [(a[0] + c[0]) / 2, (a[1] + c[1]) / 2], M = [v.cx + (D.p0[0] - D.B.x) / v.s, v.cy + (D.p0[1] - D.B.y) / v.s], s = v.s * f, X = M[0] - (q[0] - D.B.x) / s + (D.sc[0] - D.B.x) / s, Y = M[1] - (q[1] - D.B.y) / s + (D.sc[1] - D.B.y) / s, z = clamp(1 / f, Math.min(1, 0.03 / Math.min(D.r0[2], D.r0[3])), 20); geoToward(ph, geoFit(K, [X / (2 * K.a) + 0.5, Y / (2 * K.b) + 0.5, D.r0[2] * z, D.r0[3] * z])); keep(); }
+  else if (D.m === 'rot') { const a = Math.atan2(p[1] - D.sc[1], p[0] - D.sc[0]) - Math.atan2(D.p0[1] - D.sc[1], D.p0[0] - D.sc[0]), w = Math.atan2(Math.sin(a), Math.cos(a)) * 180 / Math.PI; geoSet(ph, { ang: clamp(Math.round((D.ang0 + w) * 10) / 10, -45, 45) }); geoAim(true); geoDialSync(); }
+  else if (D.m === 'size') {
+    const dx = (p[0] - D.p0[0]) / v.s / (2 * K.a), dy = (p[1] - D.p0[1]) / v.s / (2 * K.b), R = D.r0, mw = Math.min(R[2], 44 / v.s / (2 * K.a)), mh = Math.min(R[3], 44 / v.s / (2 * K.b)); let w = D.hx ? Math.max(mw, R[2] + D.hx * dx) : R[2], h = D.hy ? Math.max(mh, R[3] + D.hy * dy) : R[3];
+    if (D.lock) { const n = R[2] / R[3]; if (D.hx && D.hy) { if (w / n > h) h = w / n; else w = h * n; } else if (D.hx) h = w / n; else w = h * n; } geoToward(ph, [D.hx ? R[0] + D.hx * (w - R[2]) / 2 : R[0], D.hy ? R[1] + D.hy * (h - R[3]) / 2 : R[1], w, h]);
+  }
+  invalidate(); geoDims2();
+});
+const geoUp = e => { if (!GS.pts.has(e.pointerId)) return; e.stopPropagation(); GS.pts.delete(e.pointerId); if (GS.guide && GS.guide.tr) { const ph = curPhoto(); if (e.type === 'pointercancel' || !ph) { GS.guide.tr = null; invalidate(); } else guideUp(ph); return; } if (GS.pts.size) return; const D = GS.drag; GS.drag = null; geoCv.style.cursor = ''; if (D) { commit(); geoAim(); } invalidate(); };
+geoCv.addEventListener('pointerup', geoUp); geoCv.addEventListener('pointercancel', geoUp);
+geoCv.addEventListener('wheel', e => { const ph = curPhoto(); if (!ph || GS.drag) return; e.preventDefault(); e.stopPropagation(); const C = geoC(ph), z = Math.max(Math.exp(clamp(e.deltaY, -120, 120) * (e.ctrlKey ? 0.01 : 0.0012)), Math.min(1, 0.03 / Math.min(C.R[2], C.R[3]))), r = geoFit(C.K, [C.R[0], C.R[1], C.R[2] * z, C.R[3] * z]); setRect(ph, r); geoAim(true); geoDims2(); clearTimeout(GS.wt); GS.wt = setTimeout(commit, 400); }, { passive: false });
+['gesturestart', 'gesturechange'].forEach(t => geoCv.addEventListener(t, e => { e.preventDefault(); e.stopPropagation(); }));
+
+// ---------- panneau ----------
+const geoDims2 = () => { const ph = curPhoto(), o = $('#geoPx'); if (o && ph) o.textContent = geoDims(ph).join(' × ') + ' px'; };
+const fmtAng = v => (v > 0 ? '+' : v < 0 ? '−' : '') + Math.abs(v).toLocaleString('fr-FR', { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + '°';
+function geoDialSync() { const c = $('#geoDial'), ph = curPhoto(); if (c && ph) { geoDialDraw(c, geoOf(ph).ang); $('#geoAng').textContent = fmtAng(geoOf(ph).ang); } }
+function geoDialDraw(c, a) { // règle graduée, façon table lumineuse
+  const w = c.clientWidth || 300, h = 46, d = Math.min(3, window.devicePixelRatio || 1); if (c.width !== Math.round(w * d)) { c.width = Math.round(w * d); c.height = Math.round(h * d); } const g = c.getContext('2d'); g.setTransform(d, 0, 0, d, 0, 0); g.clearRect(0, 0, w, h); const px = 9, m = w / 2; g.font = `500 10px ${FONTS.sans}`; g.textAlign = 'center';
+  for (let i = Math.max(-45, Math.ceil(a - m / px)); i <= Math.min(45, Math.floor(a + m / px)); i++) { const x = m + (i - a) * px, f = Math.pow(Math.max(0, 1 - Math.abs(x - m) / m), 0.7), big = i % 5 === 0; g.fillStyle = i === 0 ? `rgba(242,169,59,${0.35 + 0.65 * f})` : `rgba(255,255,255,${(big ? 0.75 : 0.32) * f})`; g.fillRect(x - 0.75, 26 - (big ? 14 : 8), 1.5, big ? 14 : 8); if (big) { g.fillStyle = `rgba(155,152,146,${f})`; g.fillText(String(i), x, 40); } }
+  g.fillStyle = '#f2a93b'; g.beginPath(); g.moveTo(m - 5, 2); g.lineTo(m + 5, 2); g.lineTo(m, 9); g.fill(); g.fillRect(m - 0.75, 7, 1.5, 21);
+}
+function geoSetAng(ph, a) { geoSet(ph, { ang: clamp(Math.round(a * 10) / 10, -45, 45) }); geoFine(); geoDialSync(); geoAim(true); geoDims2(); }
+function geoRunAuto(btn, mode, hint) {
+  const ph = curPhoto(); if (!ph || !ph.prev) return; const t = btn.textContent; btn.textContent = '…'; setTimeout(() => { let r = null; try { r = geoAuto(ph, mode); } catch (e) { console.warn(e); } btn.textContent = t; if (!r) { toast('Aucune ligne assez nette pour redresser cette photo'); return; } geoSet(ph, mode === 'niveau' ? { ang: r.ang } : { ang: r.ang, pv: r.pv, ph: r.ph }); commit(hint); geoFine(); geoAim(); renderGeo(); toast(Math.abs(r.ang) < 0.05 && !r.pv && !r.ph ? 'La photo est déjà droite' : `Redressé : ${fmtAng(r.ang)}`); }, 30);
+}
+function renderGeo() {
+  const st = $('#geoSubtabs'), box = $('#geoBody'), ph = curPhoto(), sx = (box.querySelector('.gar') || {}).scrollLeft || 0; st.innerHTML = GEO_SUBS.map(([k, n]) => `<button data-sub="${k}" class="${k === GS.sub ? 'on' : ''}">${n}</button>`).join(''); st.querySelectorAll('button').forEach(b => { b.onclick = () => { GS.sub = b.dataset.sub; if (GS.guide) GS.guide = null; renderGeo(); invalidate(); }; }); box.innerHTML = ''; if (!ph) { box.innerHTML = '<p class="note">Ajoutez une photo pour la recadrer.</p>'; return; }
+  const G = geoOf(ph), go = hint => { commit(hint); geoAim(); renderGeo(); }, btns = L => { const r = document.createElement('div'); r.className = 'row-btns'; L.forEach(([t, fn, c]) => { const b = document.createElement('button'); b.className = 'btn ' + (c || 'sec'); b.textContent = t; b.onclick = () => fn(b); r.appendChild(b); }); box.appendChild(r); };
+  const sl = (k, l, mn = -100, mx = 100, kind = '') => { fxRange(box, l, () => geoOf(ph)[k], v => { geoSet(ph, { [k]: v }); geoFine(); geoAim(true); geoDims2(); }, mn, mx, 1, kind, GEO0[k]); }, reset = (ks, h) => { geoSet(ph, Object.fromEntries(ks.map(k => [k, GEO0[k]]))); go(h); };
+  if (GS.sub === 'crop') {
+    const [dw, dh] = geoDims(ph), land = dw > dh * 1.02, fmtAr = a => a.replace('.', ',').replace('.', ','), perso = G.ar && !GEO_AR.some(a => a[0] && arSame(a[0], G.ar)), lab = G.ar ? (parseRatio(G.ar) || arVal(G.ar, geoC(ph).K)) : 0, d = document.createElement('div'); d.innerHTML = `<div class="ctl-h" style="margin-top:8px"><label>Format</label><output id="geoPx">${geoDims(ph).join(' × ')} px</output></div><div class="chips wrap gar">${[...GEO_AR, ...(perso ? [[G.ar, fmtAr(G.ar)]] : [])].map(([k, n]) => `<button class="chip${arSame(k, G.ar) ? ' on' : ''}" data-ar="${k}">${/^\d+:\d+$/.test(n) && land && k !== G.ar ? n.split(':').reverse().join(':') : k && arSame(k, G.ar) && /^\d+:\d+$/.test(n) ? fmtAr(G.ar) : n}</button>`).join('')}<button class="chip" id="geoPerso">Perso…</button><button class="chip sq" id="geoSwap" title="Portrait / paysage" aria-label="Portrait ou paysage"${G.ar && Math.abs(lab - 1) > 1e-3 ? '' : ' disabled'}>${GI(G_SWAP)}</button></div>
+      <div class="ctl-h" style="margin-top:12px"><label>Redresser</label><output id="geoAng" title="Double-clic : 0°">${fmtAng(G.ang)}</output></div><canvas id="geoDial" aria-label="Angle de redressement"></canvas>
+      <div class="gbtns"><button data-g="auto">${GI('<path d="M3 17h18"/><path d="m6 13 12-5"/><path d="M12 3v2M5 6l1.4 1.4M19 6l-1.4 1.4"/>')}<span>Auto</span></button><button data-g="ccw">${GI(G_ROT)}<span>−90°</span></button><button data-g="cw">${GI(G_ROT, 'scaleX(-1)')}<span>+90°</span></button><button data-g="fh">${GI(G_FLIP)}<span>Miroir</span></button><button data-g="fv">${GI(G_FLIP, 'rotate(90deg)')}<span>Retourner</span></button></div>`; box.appendChild(d); d.querySelector('.gar').scrollLeft = sx;
+    d.querySelectorAll('[data-ar]').forEach(b => { b.onclick = () => { let k = b.dataset.ar; const [w, h] = geoDims(ph); if (k && !/^o/.test(k) && w > h * 1.02) k = k.split(':').reverse().join(':'); geoRatio(ph, k); go(k ? `Format ${b.textContent}` : 'Format libre'); }; });
+    d.querySelector('#geoPerso').onclick = () => { const v = prompt('Format, largeur : hauteur (par exemple 16:10 ou 50 x 70)', perso ? G.ar : '16:10'); if (!v) return; const m = v.replace(/,/g, '.').match(/(\d+(?:\.\d+)?)\s*[:x×/]\s*(\d+(?:\.\d+)?)/i) || (/^\s*\d+(\.\d+)?\s*$/.test(v.replace(/,/g, '.')) ? [0, v.replace(/,/g, '.').trim(), '1'] : null), z = m ? m[1] / m[2] : 0; if (!(z > 0.1 && z < 10)) { toast('Format non reconnu. Exemple : 16:10'); return; } geoRatio(ph, `${+m[1]}:${+m[2]}`); go('Format personnalisé'); };
+    d.querySelector('#geoSwap').onclick = () => geoSwap(ph); d.querySelector('#geoAng').ondblclick = () => { geoSetAng(ph, 0); commit(); };
+    const c = d.querySelector('#geoDial'); let p = null, last = 0; c.onpointerdown = e => { p = [e.clientX, geoOf(ph).ang]; c.setPointerCapture(e.pointerId); e.preventDefault(); if (Date.now() - last < 300) { geoSetAng(ph, 0); commit(); p = null; } last = Date.now(); }; c.onpointermove = e => { if (p) { let a = p[1] - (e.clientX - p[0]) / 9; if (Math.abs(a) < 0.25) a = 0; geoSetAng(ph, a); } }; c.onpointerup = c.onpointercancel = () => { if (p) { p = null; commit(); } }; c.onwheel = e => { e.preventDefault(); geoSetAng(ph, geoOf(ph).ang + (e.deltaY > 0 ? 0.1 : -0.1)); clearTimeout(GS.wt); GS.wt = setTimeout(commit, 400); }; geoDialDraw(c, G.ang);
+    d.querySelectorAll('[data-g]').forEach(b => { b.onclick = () => { const k = b.dataset.g; if (k === 'auto') return geoRunAuto(b.querySelector('span'), 'niveau', 'Redressement automatique'); if (k === 'cw' || k === 'ccw') { geoTurn(ph, k === 'cw' ? 1 : -1); GS.v = null; go(k === 'cw' ? 'Rotation +90°' : 'Rotation −90°'); } else { geoMirror(ph, k === 'fh'); go(k === 'fh' ? 'Miroir horizontal' : 'Miroir vertical'); } }; });
+    btns([['Réinitialiser', () => { ph.geo = null; GS.v = null; go('Recadrage réinitialisé'); }], ['Terminer', geoEnd, 'pri']]); if (S.photos.length > 1 && G.ar) btns([['Même format pour toutes les photos', () => { S.photos.forEach(q => { if (q !== ph) { const [w, h] = geoDims(q), f = parseRatio(G.ar); geoRatio(q, f && (f > 1) !== (w > h) && Math.abs(f - 1) > 1e-3 ? G.ar.split(':').reverse().join(':') : G.ar); } }); renderPStrip(); go('Même format pour toutes les photos'); toast('Format appliqué à toutes les photos'); }]]);
+    const rp = document.createElement('div'); rp.className = 'ctl'; rp.innerHTML = `<div class="ctl-h"><label>Repères</label></div><div class="chips wrap gar">${GEO_OV.map(([k, n]) => `<button class="chip${k === GS.ov ? ' on' : ''}" data-ov="${k}">${n}</button>`).join('')}</div>`; box.appendChild(rp); rp.querySelectorAll('button').forEach(b => { b.onclick = () => geoOv(b.dataset.ov); });
+    box.insertAdjacentHTML('beforeend', `<p class="note">${MOBILE ? 'Tirez les coins, déplacez l’image d’un doigt, pincez pour l’agrandir.' : 'Tirez les bords, déplacez l’image dans le cadre, molette pour l’agrandir, glissez hors du cadre pour la tourner. Clavier : R ouvre l’outil, X passe de portrait à paysage, O change les repères, Entrée termine.'} La photo d’origine n’est jamais modifiée.</p>`);
+  } else if (GS.sub === 'persp') {
+    const d = document.createElement('div'); d.className = 'ctl'; d.innerHTML = '<div class="ctl-h"><label>Automatique</label></div><div class="seg g3"><button>Niveau</button><button>Vertical</button><button>Complet</button></div>'; if (!GS.guide) box.appendChild(d); d.querySelectorAll('button').forEach((b, i) => { b.onclick = () => { GS.guide = null; geoRunAuto(b, ['niveau', 'vertical', 'complet'][i], 'Perspective automatique'); }; });
+    const u = document.createElement('div'); u.className = 'ctl'; u.innerHTML = GS.guide ? `<div class="callout">${GS.guide.L.length === 1 ? 'Photo redressée. Un deuxième trait corrige aussi la perspective.' : GS.guide.L.length ? 'Ajoutez un trait ou déplacez les extrémités pour affiner (4 au maximum).' : 'Tracez 2 à 4 traits le long de lignes qui devraient être droites : un mur, une porte, l’horizon.'}</div>` : ''; box.appendChild(u); const ub = document.createElement('div'); ub.className = 'row-btns'; ub.innerHTML = GS.guide ? `<button class="btn sec" ${GS.guide.L.length ? '' : 'disabled'}>Effacer les traits</button><button class="btn sec">Quitter le mode guidé</button>` : '<button class="btn sec">Guidé : tracer des traits</button>'; u.appendChild(ub); const [b0, b1] = ub.children; if (GS.guide) { b0.onclick = () => { geoSet(ph, { ang: 0, pv: 0, ph: 0 }); guideOn(true); go('Traits effacés'); }; b1.onclick = () => guideOn(false); } else b0.onclick = () => { geoSet(ph, { ang: 0, pv: 0, ph: 0 }); commit('Perspective réinitialisée'); guideOn(true); geoAim(); };
+    sl('pv', 'Verticale'); sl('ph', 'Horizontale'); sl('asp', 'Proportions'); sl('scl', 'Échelle', 100, 200, 'pct'); btns([['Réinitialiser', () => reset(['pv', 'ph', 'asp', 'scl', 'ox', 'oy'], 'Perspective réinitialisée')], ['Terminer', geoEnd, 'pri']]); box.insertAdjacentHTML('beforeend', '<p class="note">Vertical redresse les immeubles qui penchent, Complet corrige aussi la perspective de côté. Le cadre se resserre tout seul pour ne jamais montrer de coin vide.</p>');
+  } else {
+    sl('dist', 'Distorsion <small class="dim">coussinet ↔ barillet</small>'); sl('lv', 'Vignettage <small class="dim">bords plus sombres ↔ plus clairs</small>'); sl('rc', 'Franges rouge / cyan'); sl('by', 'Franges bleu / jaune'); btns([['Réinitialiser', () => reset(['dist', 'lv', 'rc', 'by'], 'Objectif réinitialisé')], ['Terminer', geoEnd, 'pri']]); box.insertAdjacentHTML('beforeend', '<p class="note">Lignes bombées au grand-angle : montez la distorsion jusqu’à ce qu’elles soient droites, la grille aide à juger.</p>');
+  }
+}
+function geoKeys(e, k) { // flèches : déplacer l'image ; X : portrait / paysage ; Entrée : terminer
+  const ph = curPhoto(), G = geoOf(ph), C = geoC(ph), st = e.shiftKey ? 0.02 : 0.002, mv = { ArrowLeft: [st, 0], ArrowRight: [-st, 0], ArrowUp: [0, st], ArrowDown: [0, -st] }[e.key]; if (e.target.closest && e.target.closest('button') && !mv && k !== 'x') return false;
+  if (mv) { setRect(ph, geoFit(C.K, [C.R[0] + mv[0] * C.R[2], C.R[1] + mv[1] * C.R[3], C.R[2], C.R[3]])); geoAim(true); clearTimeout(GS.wt); GS.wt = setTimeout(commit, 400); return true; }
+  if (k === 'x' && G.ar) { geoSwap(ph); return true; } if (k === 'o') { geoOv(GEO_OV[(GEO_OV.findIndex(a => a[0] === GS.ov) + 1) % GEO_OV.length][0]); return true; } if (e.key === 'Enter') { geoEnd(); return true; } return false;
+}
+function geoOv(k) { GS.ov = k; LS.set('encadreur.repere', k); if (GS.sub === 'crop') renderGeo(); invalidate(); }
+function geoSwap(ph) { const a = geoOf(ph).ar; geoRatio(ph, a === 'orig' ? 'o2' : a === 'o2' ? 'orig' : a.split(':').reverse().join(':')); commit('Portrait / paysage'); geoAim(); renderGeo(); }
+const geoEnd = () => setTab(GS.from && GS.from !== 'geo' ? GS.from : 'fx');
+function geoDone(ph) { GS.guide = null; if (!ph) return; if (ph.gX && ph.gX.cv) freeCanvas(ph.gX.cv); ph.gX = null; geoSettle(ph); renderPStrip(); }
+function geoEnter() { GS.v = null; GS.guide = null; GS.pts.clear(); GS.drag = null; GS.on = true; document.body.classList.add('geo'); if (S.split) setSplit(false); renderGeo(); requestAnimationFrame(() => { geoAim(true); geoDialSync(); }); }
+function geoLeave() { GS.on = false; GS.guide = null; GS.drag = null; cancelAnimationFrame(GS.anim); document.body.classList.remove('geo'); resetZoom(); geoDone(curPhoto()); }
+window.addEventListener('resize', () => { if (S.tab === 'geo') { geoAim(true); geoDialSync(); } });
 
 // ===================== history.js (historique complet : chaque opération peut être annulée, rétablie, seule ou en série) =====================
 // L'état du projet est aplati en « chemins → valeurs ». Une opération = les chemins qu'elle a changés. L'état courant est l'état d'ouverture
@@ -4334,21 +4637,22 @@ function histFlat() {
     else if (k === 'curves' && v) for (const c in v) put('a.curves.' + c, v[c]); else put('a.' + k, v); }
   for (const k in S.rt) if (k === 'off') for (const g in S.rt.off) put('r.off.' + g, !!S.rt.off[g]); else put('r.' + k, S.rt[k]);
   put('l.order', S.layers.map(l => l.id)); S.layers.forEach(l => { for (const k in l) if (k !== 'id') put('l.' + l.id + '.' + k, l[k]); });
-  ALL.forEach(p => { if (p.removed) put('x.' + p.id, 1); EDITS.forEach(n => (p[n] || []).forEach(e => put('p.' + p.id + '.' + n + '.' + editId(e), e))); });
+  ALL.forEach(p => { if (p.geo) for (const k in GEO0) if (p.geo[k] !== GEO0[k]) put('g.' + p.id + '.' + k, p.geo[k]); if (p.removed) put('x.' + p.id, 1); EDITS.forEach(n => (p[n] || []).forEach(e => put('p.' + p.id + '.' + n + '.' + editId(e), e))); });
   return m;
 }
 function histApply(m) { // reconstruit le projet à partir des chemins
-  const V = k => m.has(k) ? JSON.parse(m.get(k)) : undefined, F = {}, A = {}, B = {}, G = {}, C = {}, hsl = [], R = {}, off = {}, L = new Map(), E = new Map(), X = new Set();
+  const V = k => m.has(k) ? JSON.parse(m.get(k)) : undefined, F = {}, A = {}, B = {}, G = {}, C = {}, hsl = [], R = {}, off = {}, L = new Map(), E = new Map(), X = new Set(), Q = new Map();
   m.forEach((j, k) => { const v = JSON.parse(j), p = k.split('.');
     if (p[0] === 'f') F[k.slice(2)] = v; else if (p[0] === 'r') p[1] === 'off' ? off[p[2]] = v : R[p[1]] = v;
     else if (p[0] === 'a') { if (p[1] === 'blur' && p[2]) B[p[2]] = v; else if (p[1] === 'hsl') hsl[+p[2]] = v; else if (p[1] === 'grade') G[p[2]] = v; else if (p[1] === 'curves' && p[2]) C[p[2]] = v; else A[p[1]] = v; }
     else if (p[0] === 'l' && p[1] !== 'order') { const o = L.get(p[1]) || { id: p[1] }; o[p.slice(2).join('.')] = v; L.set(p[1], o); }
-    else if (p[0] === 'x') X.add(p[1]); else if (p[0] === 'p') { const q = p[1] + '.' + p[2]; if (!E.has(q)) E.set(q, []); E.get(q).push(v); } });
+    else if (p[0] === 'g') { if (!Q.has(p[1])) Q.set(p[1], {}); Q.get(p[1])[p[2]] = v; } else if (p[0] === 'x') X.add(p[1]); else if (p[0] === 'p') { const q = p[1] + '.' + p[2]; if (!E.has(q)) E.set(q, []); E.get(q).push(v); } });
   if (Object.keys(B).length) A.blur = B; if (hsl.length) A.hsl = hsl; if (Object.keys(G).length) A.grade = G; if (Object.keys(C).length) A.curves = C; R.off = off;
   S.frame = F; S.presetId = V('id') === undefined ? null : V('id'); S.adj = normAdj(A); S.rt = normRt(R);
   const has = o => o && o.type, ord = (V('l.order') || []).filter(id => has(L.get(id))); L.forEach((o, id) => { if (has(o) && !ord.includes(id)) ord.push(id); });
   S.layers = ord.map(id => ({ ...LAYER_DEF, ...L.get(id) })).filter(l => l.type !== 'img' || SIGS.has(l.sig)); if (!selLayer()) S.sel = null;
   ALL.forEach(p => EDITS.forEach(n => { const now = (E.get(p.id + '.' + n) || []).sort((a, b) => a.n - b.n); if (now.map(editId).join() !== (p[n] || []).map(editId).join()) { p[n] = now; p[n + 'V'] = (p[n + 'V'] || 0) + 1; p.maskOv = null; } }));
+  ALL.forEach(p => { const g = Q.get(p.id); if (g || p.geo) p.geo = g ? { ...GEO0, ...g } : null; });
   if (ALL.some(p => !!p.removed !== X.has(p.id))) { // photos retirées / remises
     const cur = curPhoto(); let back = null; ALL.forEach(p => { const r = X.has(p.id); if (p.removed && !r) back = p; p.removed = r; });
     S.photos = ALL.filter(p => !p.removed); const want = back || (cur && !cur.removed ? cur : S.photos[0]) || null; if (cur && cur !== want) releaseFull(cur);
@@ -4368,8 +4672,8 @@ function commit(hint) {
   H.i = H.list.length; H.cur = now; persist(); updUndo(); if (S.tab === 'hist') renderHist();
 }
 function histGo(e) { // applique l'état demandé, puis montre la photo concernée si l'opération portait sur une autre
-  histApply(histState(H.i)); H.cur = histFlat(); baseKey = ''; refreshAll(); persist(); updUndo();
-  const pid = e && e.d.every(x => x[0].startsWith('p.')) ? e.d[0][0].split('.')[1] : '', k = pid ? S.photos.findIndex(p => p.id === pid) : -1; if (k >= 0 && k !== S.cur) selectPhoto(k);
+  histApply(histState(H.i)); H.cur = histFlat(); baseKey = ''; if (S.tab === 'geo') { GS.guide = null; geoAim(true); } else if (curPhoto()) geoSettle(curPhoto()); renderPStrip(); refreshAll(); persist(); updUndo();
+  const pid = e && e.d.every(x => /^[pg]\./.test(x[0])) ? e.d[0][0].split('.')[1] : '', k = pid ? S.photos.findIndex(p => p.id === pid) : -1; if (k >= 0 && k !== S.cur) selectPhoto(k);
 }
 function undo() { if (!H.i) return; let e; do e = H.list[--H.i]; while (e.off && H.i); histGo(e); toast('Annulé : ' + e.n); }
 function redo() { if (H.i >= H.list.length) return; let e; do e = H.list[H.i++]; while (e.off && H.i < H.list.length); histGo(e); toast('Rétabli : ' + e.n); }
@@ -4405,6 +4709,10 @@ function histLabel(d, hint) { // → { n : nom, s : détail }
     const [, pid, list] = P[0].split('.'), ph = ALL.find(q => q.id === pid), s = ph && S.photos.length > 1 ? ph.name : '', added = d.filter(x => x[1] === undefined), e = added.length ? J(added[0][2]) : null, er = e && e.m === 'erase';
     if (e) return { n: { spots: 'Correcteur : point', hairEdits: er ? 'Cheveux : zone retirée' : 'Cheveux : zone ajoutée', subEdits: er ? 'Masque : retiré du sujet' : 'Masque : ajouté au sujet', zoneEdits: er ? 'Pinceau : gommage' : 'Pinceau : zone peinte' }[list], s };
     return { n: d.length > 1 ? { spots: 'Points du correcteur effacés', hairEdits: 'Sélection des cheveux automatique', subEdits: 'Masque du sujet automatique', zoneEdits: 'Zone peinte effacée' }[list] : { spots: 'Correcteur : point retiré' }[list] || 'Dernier trait retiré', s };
+  }
+  if (all(/^g\./)) {
+    const ks = [...new Set(P.map(p => p.split('.')[2]))], who = ALL.find(q => q.id === P[0].split('.')[1]), nm = who && S.photos.length > 1 ? who.name : '', v = (x, i) => x[i] === undefined ? GEO0[x[0].split('.')[2]] : J(x[i]), f = (k, z) => k === 'ang' ? fmtAng(z) : (z > 0 && k !== 'scl' ? '+' : '') + fmtNum(z) + (k === 'scl' ? ' %' : '');
+    if (ks.length === 1 && GEO_N[ks[0]] && P.length === 1) return { n: GEO_N[ks[0]][0], s: `${f(ks[0], v(d[0], 1))} → ${f(ks[0], v(d[0], 2))}` }; return { n: ks.every(k => /^c[xywh]$|^ar$/.test(k)) ? 'Recadrage' : 'Géométrie', s: nm };
   }
   const id = g.get('id'); if (id && id[2]) { const v = J(id[2]) || '', st = S.styles.find(x => 'st:' + x.id === v), p = PRESETS.find(x => x.id === v); if (st) return { n: `Style « ${st.name} »`, s: '' }; if (p) return { n: `Cadre « ${p.name} »`, s: '' }; }
   const fx = g.get('a.fxId'); if (fx) { const it = fxFind(J(fx[2]) || ''); return { n: it ? `Filtre « ${it.n} »` : 'Filtre retiré', s: '' }; }
@@ -4492,6 +4800,7 @@ async function sesLoad(st) {
   const k = Math.max(0, S.photos.findIndex(p => p.id === st.cur)); if (S.photos.length) await selectPhoto(k); else photoChanged(); refreshAll(); renderPStrip(); return S.photos.length;
 }
 // Au lancement. Si la reprise précédente a fait fermer la page, on ne recommence pas toute seule : la boucle serait sans fin.
+addEventListener('pagehide', () => { if (!SES.held) LS.set('encadreur.reprise', 0); }); // page quittée ou rechargée normalement : ce n'était pas un plantage
 async function sesStart() {
   if (!SES.on) return; if (!(await sesLock())) { SES.why = 'onglet'; if (S.tab === 'hist') renderHist(); return; } SES.ok = true; let st = null; try { st = await SDB.get('etat', 's'); } catch (e) { SES.ok = false; sesFail(e); return; }
   if (!st || st.v !== 1 || !st.all.length || ALL.length) return; if (LS.get('encadreur.reprise', 0)) { SES.held = st; SES.ok = false; SES.why = 'pause'; sesAsk(); return; }
@@ -4585,17 +4894,17 @@ const blendName = v => ((BLENDS.find(b => b[0] === v) || BLENDS[0])[1]).split(' 
 
 // ---------- onglets ----------
 function setTab(t) {
-  if (S.tab !== t) $('.body').scrollTop = 0; S.tab = t;
+  const was = S.tab; if (was !== t) $('.body').scrollTop = 0; S.tab = t; if (t === 'geo' && was !== 'geo') GS.from = was; if (was === 'geo' && t !== 'geo') geoLeave();
   $$('#nav button').forEach(b => b.classList.toggle('on', b.dataset.tab === t));
   $$('.pane').forEach(p => p.classList.toggle('on', p.id === 'pane-' + t));
   $('.panel').classList.toggle('compact', t === 'frames');
   S.pickTool = false; document.body.classList.toggle('focusing', t === 'fx' && S.fxSub === 'blur' && !!S.adj.blur && S.adj.blur.mode !== 'sub');
-  if (t === 'rt') renderRt(); if (t === 'fx') renderFx(); if (t === 'frames') renderPresets(); if (t === 'adjust') renderAdjust(); if (t === 'sign') renderSign(); if (t === 'export') renderExport(); if (t === 'hist') renderHist(); $('#btnHist').classList.toggle('on', t === 'hist');
+  if (t === 'rt') renderRt(); if (t === 'fx') renderFx(); if (t === 'frames') renderPresets(); if (t === 'adjust') renderAdjust(); if (t === 'sign') renderSign(); if (t === 'export') renderExport(); if (t === 'hist') renderHist(); if (t === 'geo') geoEnter(); $('#btnHist').classList.toggle('on', t === 'hist');
   invalidate();
 }
 $$('#nav button').forEach(b => b.onclick = () => setTab(b.dataset.tab));
 function refreshAll() {
-  markPreset(); if (S.tab === 'rt') renderRt(); if (S.tab === 'fx') renderFx(); if (S.tab === 'adjust') renderAdjust(); if (S.tab === 'sign') renderSign(); if (S.tab === 'export') renderExport(); if (S.tab === 'hist') renderHist(); if (S.tab === 'frames') renderPresets(); invalidate();
+  markPreset(); if (S.tab === 'rt') renderRt(); if (S.tab === 'fx') renderFx(); if (S.tab === 'adjust') renderAdjust(); if (S.tab === 'sign') renderSign(); if (S.tab === 'export') renderExport(); if (S.tab === 'hist') renderHist(); if (S.tab === 'geo') renderGeo(); if (S.tab === 'frames') renderPresets(); invalidate();
 }
 
 // ---------- couleurs ----------
@@ -4634,7 +4943,7 @@ function demoSrc() {
   return _demo = c;
 }
 function thumbFor(p, layers) {
-  const ph = curPhoto(), raw = ph ? ph.thumb : demoSrc(), src = fxSmall(ph || raw, raw, S.adj), P = { ...DEF, ...p }, toks = toksOf(ph);
+  const ph = curPhoto(), raw = ph ? gThumb(ph) : demoSrc(), src = fxSmall(ph && raw === ph.thumb ? ph : raw, raw, S.adj), P = { ...DEF, ...p }, toks = toksOf(ph);
   const L = layoutFor(src.width, src.height, P), s = 140 / Math.max(L.W, L.H);
   const c = mkCanvas(L.W * s, L.H * s), g = ctx2d(c);
   g.setTransform(c.width / L.W, 0, 0, c.height / L.H, 0, 0);
@@ -4649,7 +4958,7 @@ function tileFor(id, name, p, layers, onPick, onDel) {
   b.onclick = onPick; return b;
 }
 function renderPresets() {
-  const ph = curPhoto(), key = (ph ? ph.id : '-') + S.group + S.styles.map(s => s.id).join() + sigVersion + adjKey(S.adj);
+  const ph = curPhoto(), key = (ph ? ph.id + geoKey(ph) : '-') + S.group + S.styles.map(s => s.id).join() + sigVersion + adjKey(S.adj);
   if (key === presetsKey && $('#presets').children.length) { markPreset(); return; }
   presetsKey = key;
   const box = $('#presets'); box.innerHTML = '';
