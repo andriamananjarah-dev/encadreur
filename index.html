@@ -286,6 +286,45 @@ body.picking .stage::before{content:"Pipette : touchez une zone grise ou blanche
 .shapes.dimmed{opacity:.45}
 #blurPre{margin-bottom:4px}
 body.focusing #view{cursor:crosshair}
+/* v1.5 : IA locale, historique */
+.ia-card{background:#141a17;border:1px solid #24382d;border-radius:13px;padding:11px 12px;margin:4px 0 8px}
+.ia-t{display:flex;flex-direction:column;gap:3px;font-size:12.5px;line-height:1.42;color:var(--mut)}
+.ia-t b{color:var(--txt);font-size:13.5px;font-weight:640}
+.ia-t .ok{color:#9fdcb5;font-weight:600;font-size:13px}
+.ia-t .run{color:var(--txt);font-weight:600;font-size:13px}
+.ia-t .err{color:#f0b48a}
+.ia-t .err b{font-size:inherit}
+.ia-card .row-btns{flex-wrap:wrap}
+.ia-card .btn{margin:0}
+.ia-card .bar{height:6px;border-radius:6px;background:#26302a;overflow:hidden;margin:5px 0 3px}
+.ia-card .bar i{display:block;height:100%;width:0;background:var(--acc);border-radius:6px;transition:width .2s}
+.ia-off{align-self:flex-start;font-size:11.5px;font-weight:500;margin-top:2px}
+.linkbtn.dim{color:var(--dim)}
+.ib.on{background:var(--panel3);color:var(--acc)}
+.hist-h{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:6px}
+.hist-h b{font-size:16px;font-weight:650}
+.hist-h small{color:var(--dim);margin-left:8px;font-size:12.5px}
+.hist-h .btn{height:34px;margin:0}
+.hist{display:flex;flex-direction:column;margin-top:8px}
+.hrow{display:flex;align-items:center;gap:4px;border-radius:11px;position:relative}
+.hrow .hgo{flex:1;min-width:0;display:flex;align-items:center;gap:11px;padding:7px 8px 7px 9px;text-align:left;border-radius:11px}
+.hrow .hgo i{flex:none;width:10px;height:10px;border-radius:50%;background:#5a5960;position:relative;z-index:1;box-shadow:0 0 0 3px var(--panel)}
+.hrow:not(.base) .hgo i::after{content:"";position:absolute;left:4px;top:10px;width:2px;height:44px;background:#2f2f35;z-index:-1}
+.hrow .hgo span{min-width:0;display:flex;flex-direction:column;gap:1px}
+.hrow b{font-size:13.5px;font-weight:580;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hrow small{font-size:11.5px;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hrow.cur{background:var(--panel2)}
+.hrow.cur .hgo i{background:var(--acc);box-shadow:0 0 0 3px var(--panel2)}
+.hrow.fut b,.hrow.fut small{opacity:.45}
+.hrow.fut .hgo i{background:transparent;border:2px solid #4a4a50}
+.hrow.off b{text-decoration:line-through;color:var(--dim)}
+.hrow.old b{color:var(--mut)}
+.hrow .ib{width:38px;height:38px;color:var(--mut)}
+.hrow .ib svg{width:18px;height:18px}
+.hrow.off .ib{color:var(--acc)}
+@media (hover:hover){.hrow:hover{background:#1d1d21}.hrow.cur:hover{background:var(--panel2)}}
+@media (max-width:430px){.top{gap:2px}.top .ib{width:38px}}
+@media (max-width:379px){.top .ib{width:35px}.top .btn{padding:0 10px}}
 </style>
 </head>
 <body>
@@ -297,6 +336,7 @@ body.focusing #view{cursor:crosshair}
     </div>
     <button class="ib" id="btnUndo" title="Annuler (Ctrl+Z)" aria-label="Annuler" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg></button>
     <button class="ib" id="btnRedo" title="Rétablir (Ctrl+Maj+Z)" aria-label="Rétablir" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 14 5-5-5-5"/><path d="M20 9H9.5a5.5 5.5 0 0 0 0 11H13"/></svg></button>
+    <button class="ib" id="btnHist" title="Historique des opérations" aria-label="Historique"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 9a9 9 0 1 1-.4 4.5"/><path d="M3 4v5h5"/><path d="M12 7.5V12l3 2"/></svg></button>
     <button class="ib" id="btnCompare" title="Avant / après — toucher : vue partagée · maintenir : original" aria-label="Avant / après"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M12 2v20"/></svg></button>
     <button class="ib" id="btnOpen" title="Ajouter des photos" aria-label="Ajouter des photos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2.5"/><circle cx="9" cy="9" r="2"/><path d="m21 15-5-5L5 21"/></svg></button>
     <button class="btn pri" id="btnExportTop"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3"/><path d="m7 8 5-5 5 5"/><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>Exporter</button>
@@ -348,6 +388,7 @@ body.focusing #view{cursor:crosshair}
         <div id="lctrls"></div>
       </div>
       <div class="pane" id="pane-export"><div id="expCtrls"></div></div>
+      <div class="pane" id="pane-hist"><div id="histBody"></div></div>
     </div>
     <nav class="nav" id="nav">
       <button data-tab="fx"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="8.6" r="5"/><circle cx="8.6" cy="14.6" r="5"/><circle cx="15.4" cy="14.6" r="5"/></svg>Filtres</button>
@@ -1837,8 +1878,8 @@ const rtWarpOn = r => RT_WARP.some(k => +r[k]);
 const rtLocalOn = r => RT_LOCAL.some(k => +r[k]);
 const rtOn = (r, ph) => { const e = rtEff(r); return rtWarpOn(e) || rtLocalOn(e) || locOn(S.adj) || !!(ph && ph.spots && ph.spots.length && !(r.off || {}).skin); };
 // Clé de cache de la retouche d'une photo (réglages, points, pinceaux, détection, masques locaux)
-const rtKeyOf = ph => JSON.stringify(S.rt) + '|' + JSON.stringify(ph.spots || []) + '|' + (ph.hairEditsV || 0) + '|' + (ph.face ? ph.face.faces.length + (ph.face.pm ? 'p' : '') : -1)
-  + '|' + locKey(S.adj) + '|' + (ph.subEditsV || 0) + '|' + (ph.zoneEditsV || 0);
+const rtKeyOf = ph => JSON.stringify(S.rt) + '|' + JSON.stringify(ph.spots || []) + '|' + (ph.hairEditsV || 0) + '|' + (ph.face ? ph.face.faces.length : -1)
+  + '|' + locKey(S.adj) + '|' + (ph.zoneEditsV || 0) + (SUB_KEYS.some(k => +S.adj[k]) ? '|' + (ph.subEditsV || 0) + maskSrcKey(ph) + (pickOn(ph) ? S.adj.blur.pick.join() : '') : '');
 
 const RT_FS = `precision highp float;
 varying vec2 vUv;
@@ -2001,22 +2042,14 @@ function rtMasks(ph, src) {
   ph.rtm = buildMasks(ph.face, src, S.rt, ph.hairEdits); ph.rtmKey = key; ph.hairOv = null;
   return ph.rtm;
 }
-// Masque du sujet (silhouette + retouches au pinceau)
-function subMask(ph) {
-  const pm = ph.face && ph.face.pm; if (!pm) return null;
-  const ed = ph.subEdits || []; if (!ed.length) return pm;
-  const key = ed.length + '|' + (ph.subEditsV || 0); if (ph.subM && ph.subMKey === key) return ph.subM;
-  const c = mkCanvas(pm.width, pm.height); c.getContext('2d').drawImage(pm, 0, 0); drawStrokes(c, ed);
-  blurCanvas(c, Math.max(1, Math.min(...ed.map(e => e.r)) * Math.max(c.width, c.height) * 0.3));
-  ph.subM = c; ph.subMKey = key; ph.maskOv = null; return c;
-}
-// Traits de pinceau (coordonnées normalisées ; r relatif au plus grand côté) : 'add' peint, 'erase' gomme
+// Traits de pinceau (coordonnées normalisées ; r relatif au plus grand côté) : 'add' peint, 'erase' gomme ; bord doux (traits emboîtés)
 function drawStrokes(c, edits) {
-  const g = c.getContext('2d'), md = Math.max(c.width, c.height); g.lineCap = 'round'; g.lineJoin = 'round'; g.strokeStyle = '#fff';
-  edits.forEach(e => { g.globalCompositeOperation = e.m === 'erase' ? 'destination-out' : 'source-over'; g.lineWidth = e.r * md * 2; g.beginPath();
-    e.pts.forEach((p, i) => i ? g.lineTo(p[0] * c.width, p[1] * c.height) : g.moveTo(p[0] * c.width, p[1] * c.height));
-    if (e.pts.length === 1) g.lineTo(e.pts[0][0] * c.width + 0.1, e.pts[0][1] * c.height); g.stroke(); });
-  g.globalCompositeOperation = 'source-over';
+  const g = c.getContext('2d'), md = Math.max(c.width, c.height), K = 6; g.save(); g.lineCap = 'round'; g.lineJoin = 'round'; g.strokeStyle = '#fff';
+  edits.forEach(e => { g.globalCompositeOperation = e.m === 'erase' ? 'destination-out' : 'source-over';
+    for (let k = 0; k < K; k++) { g.globalAlpha = 1 / (K - k); g.lineWidth = e.r * md * 2 * (1.08 - 0.36 * k / (K - 1)); g.beginPath();
+      e.pts.forEach((p, i) => i ? g.lineTo(p[0] * c.width, p[1] * c.height) : g.moveTo(p[0] * c.width, p[1] * c.height));
+      if (e.pts.length === 1) g.lineTo(e.pts[0][0] * c.width + 0.1, e.pts[0][1] * c.height); g.stroke(); } });
+  g.restore();
 }
 // Zone peinte librement (réglages locaux au pinceau), bords adoucis
 function zoneMask(ph) {
@@ -2030,7 +2063,7 @@ function rtApply(ph, base, maskSrc, out) {
   const r = rtEff(S.rt), w = base.width, h = base.height;
   let src = (S.rt.off || {}).skin ? base : healSpots(base, ph.spots);
   const has = ph.face && ph.face.faces && ph.face.faces.length;
-  const subOn = SUB_KEYS.some(k => +S.adj[k]) && !!(ph.face && ph.face.pm), zoneOn = ZONE_KEYS.some(k => +S.adj[k]) && !!(ph.zoneEdits && ph.zoneEdits.length), loc = subOn || zoneOn;
+  const subOn = SUB_KEYS.some(k => +S.adj[k]) && !!baseMask(ph), zoneOn = ZONE_KEYS.some(k => +S.adj[k]) && !!(ph.zoneEdits && ph.zoneEdits.length), loc = subOn || zoneOn;
   if ((has && (rtWarpOn(r) || rtLocalOn(r))) || loc) {
     const mk = has && rtLocalOn(r) ? rtMasks(ph, maskSrc || base) : null, dp = has && rtWarpOn(r) ? dispMap(ph.face, r, w, h) : null;
     const fw = has ? faceFrame(ph.face.faces[0], w, h).W : Math.min(w, h) * 0.3;
@@ -2041,24 +2074,200 @@ function rtApply(ph, base, maskSrc, out) {
   return src;
 }
 
-// ===================== lens.js (flou d'objectif : profondeur simulée, formes de bokeh, déformations) =====================
-// Pas de vraie carte de profondeur dans un JPEG : la profondeur est simulée à partir du masque du sujet
-// (ou d'un point / d'une bande de netteté), puis un flou à rayon variable est calculé sur la carte graphique.
-const BLUR0 = { amt: 0, mode: 'sub', depth: 5, zone: 30, fx: 0.5, fy: 0.5, shape: 'round', boost: 35, def: 'none', defK: 50, angle: 0, grain: 0 };
+// ===================== cut.js (du masque brut au contour net : détourage affiné, choix de la personne, profondeur du sujet et du fond) =====================
+// Le masque (IA ou rapide) est affiné par un filtre guidé couleur : l'opacité devient une fonction locale de la photo (α ≈ a·RVB + b),
+// évaluée ensuite pixel par pixel en pleine définition. Les cheveux, les doigts et les objets fins suivent donc la photo elle-même.
+const CUT_N = 1024, DEP_N = 512; // grands côtés des calculs : contour, profondeur
+
+// ---------- petits outils sur tableaux ----------
+function boxMean(a, w, h, r, out, tmp) { // moyenne glissante séparable, bords répliqués
+  const k = 1 / (2 * r + 1);
+  for (let y = 0; y < h; y++) {
+    const o = y * w; let s = a[o] * (r + 1); for (let x = 1; x <= r; x++) s += a[o + (x < w ? x : w - 1)];
+    for (let x = 0; x < w; x++) { tmp[o + x] = s * k; s += a[o + (x + r + 1 < w ? x + r + 1 : w - 1)] - a[o + (x > r ? x - r : 0)]; }
+  }
+  const S0 = new Float64Array(w); for (let x = 0; x < w; x++) S0[x] = tmp[x] * (r + 1);
+  for (let y = 1; y <= r; y++) { const o = (y < h ? y : h - 1) * w; for (let x = 0; x < w; x++) S0[x] += tmp[o + x]; }
+  for (let y = 0; y < h; y++) {
+    const o = y * w, p = (y + r + 1 < h ? y + r + 1 : h - 1) * w, m = (y > r ? y - r : 0) * w;
+    for (let x = 0; x < w; x++) { out[o + x] = S0[x] * k; S0[x] += tmp[p + x] - tmp[m + x]; }
+  }
+  return out;
+}
+function extremum(a, w, h, r, max) { // dilatation (max) ou érosion (min) carrée, coût indépendant du rayon ; chaque passe traite les lignes et transpose
+  const K = 2 * r + 1, sg = max ? 1 : -1, pass = (src, w, h, k) => {
+    const L = w + 2 * r, s = new Float32Array(L), f = new Float32Array(L), g = new Float32Array(L), out = new Float32Array(w * h);
+    for (let y = 0; y < h; y++) {
+      const o = y * w; for (let x = 0; x < w; x++) s[x + r] = src[o + x] * k; for (let i = 0; i < r; i++) { s[i] = s[r]; s[w + r + i] = s[w + r - 1]; }
+      for (let b = 0; b < L; b += K) { const e = b + K < L ? b + K : L; let v = f[b] = s[b]; for (let i = b + 1; i < e; i++) { if (s[i] > v) v = s[i]; f[i] = v; } v = g[e - 1] = s[e - 1]; for (let i = e - 2; i >= b; i--) { if (s[i] > v) v = s[i]; g[i] = v; } }
+      for (let x = 0, p = y; x < w; x++, p += h) { const u = g[x], v = f[x + 2 * r]; out[p] = u > v ? u : v; }
+    } return out; };
+  const o = pass(pass(a, w, h, sg), h, w, 1); if (!max) for (let i = 0; i < o.length; i++) o[i] = -o[i]; return o;
+}
+const sstep = (a, b, x) => { const t = clamp((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); };
+const F16 = (() => { const f = new Float32Array(1), u = new Uint32Array(f.buffer); // nombre → demi-précision (textures du GPU)
+  return v => { f[0] = v; const x = u[0], s = (x >>> 16) & 0x8000, e = ((x >>> 23) & 255) - 112, m = x & 0x7fffff; if (e >= 31) return s | 0x7bff; if (e <= 0) return e < -10 ? s : s | ((m | 0x800000) >> (14 - e)); return s | (e << 10) | (m >> 13); }; })();
+
+// Filtre guidé couleur : coefficients (aR, aV, aB, b) lissés, entrelacés, en demi-précision
+function guidedCoef(rgba, p, w, h, r, eps) {
+  const n = w * h, A = () => new Float32Array(n), tmp = A(), t = A(), C = [A(), A(), A()], M = [A(), A(), A()], mp = boxMean(p, w, h, r, A(), tmp);
+  for (let i = 0, j = 0; i < n; i++, j += 4) { C[0][i] = rgba[j] / 255; C[1][i] = rgba[j + 1] / 255; C[2][i] = rgba[j + 2] / 255; }
+  for (let c = 0; c < 3; c++) boxMean(C[c], w, h, r, M[c], tmp);
+  const cov = (x, y, mx, my) => { for (let i = 0; i < n; i++) t[i] = x[i] * y[i]; const o = boxMean(t, w, h, r, A(), tmp); for (let i = 0; i < n; i++) o[i] -= mx[i] * my[i]; return o; };
+  const cp = [0, 1, 2].map(c => cov(C[c], p, M[c], mp)), rr = cov(C[0], C[0], M[0], M[0]), rg = cov(C[0], C[1], M[0], M[1]), rb = cov(C[0], C[2], M[0], M[2]), gg = cov(C[1], C[1], M[1], M[1]), gb = cov(C[1], C[2], M[1], M[2]), bb = cov(C[2], C[2], M[2], M[2]);
+  for (let i = 0; i < n; i++) { // (Σ + ε·Id)·a = cov(I, p), résolu par les cofacteurs
+    const a = rr[i] + eps, b = rg[i], c = rb[i], d = gg[i] + eps, e = gb[i], f = bb[i] + eps, x = cp[0][i], y = cp[1][i], z = cp[2][i];
+    const A0 = d * f - e * e, A1 = c * e - b * f, A2 = b * e - c * d, D = 1 / (a * A0 + b * A1 + c * A2);
+    const u = (A0 * x + A1 * y + A2 * z) * D, v = (A1 * x + (a * f - c * c) * y + (b * c - a * e) * z) * D, q = (A2 * x + (b * c - a * e) * y + (a * d - b * b) * z) * D;
+    t[i] = mp[i] - u * M[0][i] - v * M[1][i] - q * M[2][i]; cp[0][i] = u; cp[1][i] = v; cp[2][i] = q;
+  }
+  const out = new Float32Array(4 * n), o = A();
+  [cp[0], cp[1], cp[2], t].forEach((s, c) => { boxMean(s, w, h, r, o, tmp); for (let i = 0; i < n; i++) out[4 * i + c] = o[i]; });
+  return out;
+}
+
+// ---------- masque de base (canevas dont l'opacité est le masque) : IA si disponible, sinon détection rapide ----------
+function aiMask(ph) {
+  const I = ph.ia; if (!I || !I.m) return null; if (I.cv) return I.cv;
+  const n = 1024, m = I.m, c = mkCanvas(n, n), g = c.getContext('2d'), id = g.createImageData(n, n), d = id.data;
+  for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) d[(y * n + x) * 4 + 3] = m[clamp(y, 1, n - 2) * n + clamp(x, 1, n - 2)]; // l'anneau du bord (moins fiable) copie son voisin
+  for (let i = 0; i < d.length; i += 4) d[i] = d[i + 1] = d[i + 2] = 255;
+  g.putImageData(id, 0, 0); return I.cv = c;
+}
+const baseMask = ph => aiMask(ph) || (ph.face && ph.face.pm) || null;
+const maskSrcKey = ph => (ph.ia && ph.ia.m ? 'ia' : ph.face && ph.face.pm ? 'mp' : '-');
+const pickOn = ph => { const B = S.adj.blur; return !!(B && B.pick && B.mode === 'sub' && ph.ia && ph.ia.d); };
+
+// Opacité du masque (retouches au pinceau comprises) sur une grille w × h
+function maskGrid(ph, w, h) {
+  const b = baseMask(ph), c = mkCanvas(w, h), g = c.getContext('2d', { willReadFrequently: true }), o = new Float32Array(w * h); g.imageSmoothingQuality = 'high'; g.drawImage(b, 0, 0, w, h); if (ph.subEdits && ph.subEdits.length) drawStrokes(c, ph.subEdits);
+  const d = g.getImageData(0, 0, w, h).data; for (let i = 0; i < w * h; i++) o[i] = d[4 * i + 3] / 255; freeCanvas(c); return o;
+}
+// Sujets distincts : régions du masque séparées par un saut de profondeur (personnes côte à côte ou l'une devant l'autre)
+function regionsOf(ph) {
+  const key = maskSrcKey(ph) + '|' + (ph.subEditsV || 0) + '|' + ph.ia.v; if (ph.reg && ph.reg.key === key) return ph.reg;
+  const k0 = DEP_N / Math.max(ph.w, ph.h), w = Math.max(8, Math.round(ph.w * k0)), h = Math.max(8, Math.round(ph.h * k0)), n = w * h, S0 = maskGrid(ph, w, h), D = depthGrid(ph, w, h);
+  // 1. découpage fin : pixels voisins de profondeur presque égale
+  const lab = new Int32Array(n).fill(-1), st = new Int32Array(n), size = [], tol = 0.0035, near = (i, f) => { const x = i % w; if (x > 0) f(i - 1); if (x < w - 1) f(i + 1); if (i >= w) f(i - w); if (i < n - w) f(i + w); }; let k = 0, tot = 0;
+  for (let i0 = 0; i0 < n; i0++) { if (lab[i0] >= 0 || S0[i0] < 0.4) continue; let sp = 0, sz = 0; st[sp++] = i0; lab[i0] = k; while (sp) { const i = st[--sp], d = D[i]; sz++; near(i, j => { if (lab[j] < 0 && S0[j] >= 0.4 && Math.abs(D[j] - d) < tol) { lab[j] = k; st[sp++] = j; } }); } size[k++] = sz; tot += sz; }
+  // 2. les miettes rejoignent la grande région la plus proche
+  const px = new Int32Array(n).fill(-1); let a = 0, z = 0; for (let i = 0; i < n; i++) if (lab[i] >= 0 && size[lab[i]] > 0.03 * tot) { px[i] = lab[i]; st[z++] = i; }
+  while (a < z) { const i = st[a++]; near(i, j => { if (px[j] < 0 && S0[j] >= 0.4) { px[j] = px[i]; st[z++] = j; } }); }
+  // 3. deux régions sont un même sujet si une bonne part de leur frontière est continue (bras et épaule) ; sinon ce sont deux sujets
+  const up = new Map(), root = r => { while (up.has(r)) r = up.get(r); return r; }, C = new Map(); for (let i = 0; i < n; i++) { const see = j => { const p = px[i], q = px[j]; if (p < 0 || q < 0 || p === q) return; const key = p < q ? p + ',' + q : q + ',' + p, c = C.get(key) || [0, 0]; c[0]++; if (Math.abs(D[i] - D[j]) < 0.008) c[1]++; C.set(key, c); }; if (i % w < w - 1) see(i + 1); if (i < n - w) see(i + w); }
+  const join = (p, q) => { p = root(p); q = root(q); if (p !== q) up.set(p, q); }; C.forEach((c, key) => { if (c[0] >= 8 && c[1] > 0.22 * c[0]) join(...key.split(',').map(Number)); });
+  const area = () => { const m = new Map(); for (let i = 0; i < n; i++) if (px[i] >= 0) { const r = root(px[i]); m.set(r, (m.get(r) || 0) + 1); } return m; }, min = Math.max(0.1 * tot, 0.004 * n);
+  let A = area(); A.forEach((s, r) => { if (s >= min) return; let best = -1, bc = 0; C.forEach((c, key) => { const [p, q] = key.split(',').map(v => root(+v)); if (p !== q && (p === r || q === r) && c[0] > bc) { bc = c[0]; best = p === r ? q : p; } }); if (best >= 0) join(r, best); }); // petites parties : au voisin le plus attenant
+  A = area(); for (let i = 0; i < n; i++) if (px[i] >= 0) px[i] = root(px[i]);
+  return ph.reg = { key, w, h, px, big: [...A.entries()].filter(e => e[1] >= min).map(e => e[0]) };
+}
+function regionAt(ph, q) { // sujet touché (tolérance : 4 % de l'image), ou -1
+  const R = regionsOf(ph), qx = q[0] * R.w, qy = q[1] * R.h; let best = -1, bd = 0.04 * Math.max(R.w, R.h); const r = Math.ceil(bd);
+  for (let y = Math.max(0, qy - r | 0); y <= Math.min(R.h - 1, qy + r); y++) for (let x = Math.max(0, qx - r | 0); x <= Math.min(R.w - 1, qx + r); x++) { const l = R.px[y * R.w + x], d = Math.hypot(x + 0.5 - qx, y + 0.5 - qy); if (l >= 0 && d < bd && R.big.includes(l)) { bd = d; best = l; } }
+  return best;
+}
+function pickWeight(ph, w, h, q) { // poids 1 sur le sujet choisi, 0 sur les autres ; les franges (cheveux) suivent la région voisine
+  const best = regionAt(ph, q), R = ph.reg; if (best < 0 || R.big.length < 2) return null;
+  const n = R.w * R.h, A = () => new Float32Array(n), t = A(), K = A(), O = A(); for (let i = 0; i < n; i++) if (R.px[i] >= 0) { if (R.px[i] === best) K[i] = 1; else O[i] = 1; }
+  const k = boxMean(K, R.w, R.h, 4, A(), t), o = boxMean(O, R.w, R.h, 4, A(), t), W = new Float32Array(w * h);
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { const i = Math.min(R.h - 1, (y + 0.5) * R.h / h | 0) * R.w + Math.min(R.w - 1, (x + 0.5) * R.w / w | 0); W[y * w + x] = R.px[i] === best ? 1 : R.px[i] >= 0 ? 0 : k[i] >= o[i] && k[i] > 0 ? 1 : 0; }
+  return W;
+}
+
+// ---------- détourage affiné d'une photo ----------
+// → { w, h, a : opacité 1024 px, coef : Uint16 (demi-précision) RVBA, lim : Uint8 (mini, maxi) }
+function cutOf(ph, guide) {
+  const b = baseMask(ph); if (!b) return null;
+  const pk = pickOn(ph) ? S.adj.blur.pick.join() : '', key = [maskSrcKey(ph), (ph.subEdits || []).length, ph.subEditsV || 0, pk].join('|');
+  if (ph.cut && ph.cut.key === key) return ph.cut;
+  const src = guide || ph.prev || ph.__det; if (!src) return ph.cut || null;
+  const k = CUT_N / Math.max(ph.w, ph.h), w = Math.max(8, Math.round(ph.w * k)), h = Math.max(8, Math.round(ph.h * k)), n = w * h, ia = b === (ph.ia && ph.ia.cv);
+  const c = mkCanvas(w, h), g = c.getContext('2d', { willReadFrequently: true }); g.imageSmoothingQuality = 'high';
+  g.drawImage(b, 0, 0, w, h); if (ph.subEdits && ph.subEdits.length) drawStrokes(c, ph.subEdits);
+  let d = g.getImageData(0, 0, w, h).data; const S0 = new Float32Array(n); let mx = 0, sum = 0; for (let i = 0; i < n; i++) { const v = S0[i] = d[4 * i + 3] / 255; sum += v; if (v > mx) mx = v; }
+  if (mx < 0.5 || sum < 0.0008 * n) { freeCanvas(c); return ph.cut = { key, empty: true }; } // aucun sujet
+  if (pk) { const W = pickWeight(ph, w, h, S.adj.blur.pick); if (W) for (let i = 0; i < n; i++) S0[i] *= W[i]; }
+  g.globalCompositeOperation = 'copy'; const gs = src.width > 1.5 * w ? scaled(src, CUT_N) : src; g.drawImage(gs, 0, 0, w, h); d = g.getImageData(0, 0, w, h).data; if (gs !== src) freeCanvas(gs); freeCanvas(c);
+  // Limites : l'opacité ne s'écarte du masque que de quelques pixels, davantage dans les zones floues du masque (cheveux)
+  const tmp = new Float32Array(n), mid = new Float32Array(n), r = ia ? 5 : 11, near = ia ? 2 : 9, far = ia ? 11 : 14;
+  for (let i = 0; i < n; i++) mid[i] = 4 * S0[i] * (1 - S0[i]);
+  boxMean(mid, w, h, 6, mid, tmp);
+  const lo = extremum(S0, w, h, near, false), h1 = extremum(S0, w, h, ia ? 1 : near, true), h2 = extremum(S0, w, h, far, true); boxMean(h1, w, h, 1, h1, tmp); boxMean(h2, w, h, 2, h2, tmp);
+  const cf = guidedCoef(d, S0, w, h, r, ia ? 1e-3 : 4e-4), a = new Uint8Array(n), lim = new Uint8Array(2 * n), coef = new Uint16Array(4 * n);
+  for (let i = 0; i < n; i++) {
+    const f = ia ? sstep(0.16, 0.36, mid[i]) : 0.5, l = sstep(0.5, 0.97, lo[i]), u = sstep(0.02, 0.45, h1[i] + (h2[i] - h1[i]) * f);
+    const v = clamp((cf[4 * i] * d[4 * i] + cf[4 * i + 1] * d[4 * i + 1] + cf[4 * i + 2] * d[4 * i + 2]) / 255 + cf[4 * i + 3], l, Math.max(l, u));
+    a[i] = Math.round(255 * clamp((v - 0.04) / 0.92, 0, 1)); lim[2 * i] = Math.round(255 * l); lim[2 * i + 1] = Math.round(255 * Math.max(l, u));
+  }
+  for (let i = 0; i < 4 * n; i++) coef[i] = F16(cf[i]);
+  ph.dl = null; return ph.cut = { key, w, h, a, coef, lim, ia };
+}
+function freeCut(ph) { ph.cut = ph.dl = ph.cocM = ph.reg = ph.depOv = null; if (ph.subM) { freeCanvas(ph.subM); ph.subM = null; } if (ph.ia && ph.ia.cv) { freeCanvas(ph.ia.cv); ph.ia.cv = null; } }
+// Masque du sujet pour les réglages locaux (Masques) et l'affichage : canevas dont l'opacité est le détourage affiné
+function subMask(ph) {
+  const C = cutOf(ph); if (!C) return null; if (ph.subM && ph.subMKey === C.key) return ph.subM;
+  const w = C.w || 8, h = C.h || 8, c = mkCanvas(w, h), g = c.getContext('2d'), id = g.createImageData(w, h), d = id.data; d.fill(255); for (let i = 0; i < w * h; i++) d[4 * i + 3] = C.a ? C.a[i] : 0;
+  g.putImageData(id, 0, 0); if (ph.subM) freeCanvas(ph.subM); ph.subM = c; ph.subMKey = C.key; ph.maskOv = null; return c;
+}
+
+// ---------- profondeur réelle (IA) ----------
+// Carte 518² (0 = loin, 1 = près), rééchantillonnée sur une grille w × h
+function depthGrid(ph, w, h) {
+  const d = ph.ia.d, n = 518, o = new Float32Array(w * h);
+  for (let y = 0; y < h; y++) { const v = clamp((y + 0.5) / h * n - 0.5, 0, n - 1.001), y0 = v | 0, fy = v - y0;
+    for (let x = 0; x < w; x++) { const u = clamp((x + 0.5) / w * n - 0.5, 0, n - 1.001), x0 = u | 0, fx = u - x0, i = y0 * n + x0; o[y * w + x] = ((d[i] * (1 - fx) + d[i + 1] * fx) * (1 - fy) + (d[i + n] * (1 - fx) + d[i + n + 1] * fx) * fy) / 65535; } }
+  return o;
+}
+// Prolonge une carte connue seulement là où le poids est non nul (moyennes de plus en plus larges, puis retour au fin)
+function pushPull(v, wt, w, h) {
+  const L = [{ v: Float32Array.from(v, (x, i) => x * wt[i]), a: Float32Array.from(wt), w, h }];
+  while (L[L.length - 1].w > 1 || L[L.length - 1].h > 1) { const p = L[L.length - 1], W = Math.max(1, (p.w + 1) >> 1), H = Math.max(1, (p.h + 1) >> 1), V = new Float32Array(W * H), A = new Float32Array(W * H);
+    for (let y = 0; y < p.h; y++) for (let x = 0; x < p.w; x++) { const i = y * p.w + x, j = (y >> 1) * W + (x >> 1); V[j] += p.v[i]; A[j] += p.a[i]; }
+    for (let j = 0; j < W * H; j++) if (A[j] > 1) { V[j] /= A[j]; A[j] = 1; }
+    L.push({ v: V, a: A, w: W, h: H }); }
+  let P = L.pop(), F = P.v.map((x, i) => x / Math.max(P.a[i], 1e-6)), W = P.w, H = P.h;
+  while (L.length) { P = L.pop(); const O = new Float32Array(P.w * P.h);
+    for (let y = 0; y < P.h; y++) { const vv = clamp((y + 0.5) / 2 - 0.5, 0, H - 1), y0 = vv | 0, y1 = Math.min(H - 1, y0 + 1), fy = vv - y0;
+      for (let x = 0; x < P.w; x++) { const uu = clamp((x + 0.5) / 2 - 0.5, 0, W - 1), x0 = uu | 0, x1 = Math.min(W - 1, x0 + 1), fx = uu - x0, i = y * P.w + x;
+        O[i] = P.v[i] + (1 - Math.min(1, P.a[i])) * ((F[y0 * W + x0] * (1 - fx) + F[y0 * W + x1] * fx) * (1 - fy) + (F[y1 * W + x0] * (1 - fx) + F[y1 * W + x1] * fx) * fy); } }
+    F = O; W = P.w; H = P.h; }
+  return F;
+}
+const wMedian = (v, wt, q = 0.5) => { const H = new Float64Array(1024); let t = 0; for (let i = 0; i < v.length; i++) if (wt[i] > 0) { H[clamp(v[i] * 1023 | 0, 0, 1023)] += wt[i]; t += wt[i]; } let c = 0; for (let k = 0; k < 1024; k++) { c += H[k]; if (c >= q * t) return (k + 0.5) / 1024; } return 1; };
+// Deux profondeurs complètes : celle du fond (prolongée derrière le sujet) et celle du sujet (prolongée autour)
+function depthLayers(ph, C) {
+  const key = (C ? C.key : 'tout') + '|' + ph.ia.v; if (ph.dl && ph.dl.key === key) return ph.dl;
+  const k = DEP_N / Math.max(ph.w, ph.h), w = Math.max(8, Math.round(ph.w * k)), h = Math.max(8, Math.round(ph.h * k)), n = w * h, D = depthGrid(ph, w, h), A = new Float32Array(n), t = new Float32Array(n);
+  if (C && C.a) { for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { const X = Math.min(C.w - 1, Math.round((x + 0.5) * C.w / w - 0.5)), Y = Math.min(C.h - 1, Math.round((y + 0.5) * C.h / h - 0.5)); A[y * w + x] = C.a[Y * C.w + X] / 255; } }
+  const up = extremum(A, w, h, 3, true), dn = extremum(A, w, h, 2, false), wb = new Float32Array(n), ws = new Float32Array(n); let nb = 0, ns = 0;
+  for (let i = 0; i < n; i++) { nb += wb[i] = 1 - sstep(0.03, 0.2, up[i]); ns += ws[i] = sstep(0.8, 0.98, dn[i]); }
+  const Db = nb > 4 ? pushPull(D, wb, w, h) : D.slice(), Ds = ns > 4 ? pushPull(D, ws, w, h) : D.slice(); boxMean(Db, w, h, 1, Db, t); boxMean(Ds, w, h, 1, Ds, t); const Dn = boxMean(boxMean(Ds, w, h, 9, new Float32Array(n), t), w, h, 9, new Float32Array(n), t); // profondeur du sujet au plus proche
+  // profondeur de mise au point du sujet : celle du visage s'il est détecté, sinon la médiane
+  let df = ns > 4 ? wMedian(D, ws) : wMedian(D, new Float32Array(n).fill(1));
+  if (ns > 4 && ph.face && ph.face.faces.length) { const fw = new Float32Array(n); let q = 0; ph.face.faces.forEach(f => { const F = faceFrame(f, w, h), r = F.W * 0.42; for (let y = Math.max(0, F.c[1] - r | 0); y < Math.min(h, F.c[1] + r); y++) for (let x = Math.max(0, F.c[0] - r | 0); x < Math.min(w, F.c[0] + r); x++) if (Math.hypot(x - F.c[0], y - F.c[1]) < r) { q += (fw[y * w + x] = ws[y * w + x]) ? 1 : 0; } }); if (q > 12) df = wMedian(D, fw); }
+  return ph.dl = { key, w, h, D, A, Db, Ds, Dn, df, lo: wMedian(D, nb > 4 ? wb : new Float32Array(n).fill(1), 0.03), hi: wMedian(D, new Float32Array(n).fill(1), 0.985) };
+}
+
+// ===================== lens.js (flou d'objectif : profondeur → rayon de flou, formes de bokeh, déformations, recomposition propre) =====================
+// Principe : le fond est d'abord séparé du sujet et reconstitué derrière lui, puis flouté seul en lumière linéaire ; le sujet est reposé dessus avec son
+// contour affiné et ses couleurs de bord nettoyées. Aucune couleur du sujet ne bave donc dans le flou (pas de halo), et inversement.
+const BLUR0 = { amt: 0, mode: 'sub', depth: 5, prog: 50, zone: 30, fx: 0.5, fy: 0.5, shape: 'round', boost: 35, def: 'none', defK: 50, angle: 0, grain: 0, edge: 0, all: true, real: true, pick: null };
 const BLUR_SHAPES = [['round', 'Rond'], ['bubble', 'Bulle'], ['penta', '5 lames'], ['hexa', '6 lames'], ['heart', 'Cœur'], ['star', 'Étoile']];
 const BLUR_DEFS = [['none', 'Aucune'], ['cateye', 'Œil de chat'], ['swirl', 'Tourbillon'], ['anamorph', 'Anamorphique'], ['zoom', 'Zoom'], ['motion', 'Mouvement']];
 function normBlur(b, legacy) {
   const o = { ...BLUR0, ...(b && typeof b === 'object' ? b : {}) };
   if (!(b && +b.amt) && legacy > 0) o.amt = legacy; // ancien réglage « Flou d'arrière-plan » des Masques
-  ['amt', 'depth', 'zone', 'boost', 'defK', 'grain'].forEach(k => { o[k] = clamp(+o[k] || 0, 0, 100); });
-  o.fx = clamp(+o.fx || 0, 0, 1); o.fy = clamp(+o.fy || 0, 0, 1); o.angle = clamp(+o.angle || 0, -90, 90);
+  ['amt', 'depth', 'prog', 'zone', 'boost', 'defK', 'grain'].forEach(k => { o[k] = clamp(+o[k] || 0, 0, 100); });
+  o.fx = clamp(+o.fx || 0, 0, 1); o.fy = clamp(+o.fy || 0, 0, 1); o.angle = clamp(+o.angle || 0, -90, 90); o.edge = clamp(+o.edge || 0, -100, 100);
+  o.all = o.all !== false; o.real = o.real !== false; o.pick = Array.isArray(o.pick) && o.pick.length === 2 ? o.pick.map(v => clamp(+v || 0, 0, 1)) : null;
   if (!BLUR_SHAPES.some(s => s[0] === o.shape)) o.shape = 'round';
   if (!BLUR_DEFS.some(s => s[0] === o.def)) o.def = 'none';
   if (!/^(sub|point|band)$/.test(o.mode)) o.mode = 'sub';
   return o;
 }
 const blurOn = A => !!(A && A.blur && +A.blur.amt > 0);
-const blurKey = ph => JSON.stringify(S.adj.blur) + '|' + (ph.subEditsV || 0) + '|' + (ph.face ? (ph.face.pm ? 'p' : 'n') : '-');
+const blurKey = ph => JSON.stringify(S.adj.blur) + '|' + (ph.subEditsV || 0) + '|' + maskSrcKey(ph) + (ph.ia && ph.ia.d ? 'd' : '') + (ph.face ? 'f' : '');
+const realDepth = ph => !!(ph && ph.ia && ph.ia.d && S.adj.blur && (S.adj.blur.mode === 'sub' || (S.adj.blur.mode === 'point' && S.adj.blur.real)));
 
 // Distance (en pixels de la carte) au sujet : transformée de chanfrein en deux passes
 function chamfer(Sm, w, h) {
@@ -2078,221 +2287,227 @@ function chamfer(Sm, w, h) {
   }
   return d;
 }
-// Carte de profondeur simulée (0 = net, 1 = flou maximal), basse résolution, lissée
-function depthMap(ph) {
+// Rayon de flou relatif (0 = net, 1 = maximum) en chaque point, pour le fond et pour le sujet → { w, h, data: [fond, sujet]…, cut }
+// Avec l'IA : profondeur mesurée, le flou croît comme |1/z − 1/z₀| (optique réelle), plus ou moins vite saturé selon « Progression ».
+function cocOf(ph) {
   const B = S.adj.blur; if (!B) return null;
-  const sub = B.mode === 'sub', m = sub ? subMask(ph) : null;
-  if (sub && !m) return null;
-  const key = [B.mode, B.depth, B.zone, B.fx, B.fy, sub ? (ph.subEditsV || 0) + ':' + (ph.face && ph.face.pm ? ph.face.pm.width : 0) : '', ph.w, ph.h].join('|');
-  if (ph.dep && ph.depKey === key) return ph.dep;
-  const n = 384, k = n / Math.max(ph.w, ph.h), w = Math.max(8, Math.round(ph.w * k)), h = Math.max(8, Math.round(ph.h * k));
-  const D = new Float32Array(w * h), R = 0.006 + 0.5 * Math.pow(B.depth / 100, 1.5); // longueur de transition (fraction du grand côté)
-  const ss = t => t <= 0 ? 0 : t >= 1 ? 1 : t * t * (3 - 2 * t);
-  if (sub) {
-    const c = mkCanvas(w, h), g = c.getContext('2d', { willReadFrequently: true }); g.drawImage(m, 0, 0, w, h);
-    const a = g.getImageData(0, 0, w, h).data; freeCanvas(c);
-    const Sm = new Float32Array(w * h); let mx = 0;
-    for (let i = 0; i < w * h; i++) { Sm[i] = a[i * 4 + 3] / 255; if (Sm[i] > mx) mx = Sm[i]; }
-    if (mx < 0.5) { ph.dep = { empty: true }; ph.depKey = key; return ph.dep; } // aucun sujet détecté
-    const dist = chamfer(Sm, w, h), Rp = R * n;
-    for (let i = 0; i < w * h; i++) D[i] = (1 - Sm[i]) * ss(dist[i] / Rp);
-  } else {
-    const Z = 0.03 + 0.42 * B.zone / 100, fx = B.fx * w / n, fy = B.fy * h / n;
-    for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
-      const px = (x + 0.5) / n, py = (y + 0.5) / n;
-      const dd = B.mode === 'band' ? Math.abs(py - fy) - Z * 0.5 : Math.hypot(px - fx, py - fy) - Z;
-      D[y * w + x] = ss(dd / R);
+  const sub = B.mode === 'sub', real = realDepth(ph), C = sub || real ? cutOf(ph) : null;
+  if (sub && !C) return null; if (sub && C.empty) return { empty: true };
+  const cut = C && !C.empty ? C : null, key = [B.mode, real ? 'r' + B.prog + ',' + B.all : 's' + B.depth, sub ? '' : [B.zone, B.fx, B.fy].join(), cut ? cut.key : '-', real ? ph.ia.v : '', ph.face ? 1 : 0].join('|');
+  if (ph.cocM && ph.cocM.key === key) return ph.cocM;
+  let w, h, o; const sat = x => x / Math.pow(1 + x * x * x * x, 0.25);
+  if (real) {
+    const L = depthLayers(ph, cut), kk = Math.pow(2, 3.6 * (1 - B.prog / 100)), n = L.w * L.h; w = L.w; h = L.h; o = new Float32Array(2 * n);
+    if (sub) { const nr = Math.max(L.df - L.lo, 0.12);
+      for (let i = 0; i < n; i++) { const f = ((B.all ? L.Dn[i] : L.df) - L.Db[i]) / nr; o[2 * i] = sat(kk * (f > 0 ? f : -0.45 * f)); // sujet entièrement net : on compte à partir de sa partie la plus proche (table sous les bras, sol sous les pieds)
+        if (!B.all) o[2 * i + 1] = sat(kk * Math.max(0, Math.abs(L.Ds[i] - L.df) / nr - 0.1)); }
+    } else { // mise au point sur la profondeur du point touché (dans le sujet ou dans le fond)
+      const X = clamp(Math.round(B.fx * w - 0.5), 0, w - 1), Y = clamp(Math.round(B.fy * h - 0.5), 0, h - 1), T = L.A[Y * w + X] > 0.5 ? L.Ds : L.Db, near = []; for (let y = -2; y <= 2; y++) for (let x = -2; x <= 2; x++) near.push(T[clamp(Y + y, 0, h - 1) * w + clamp(X + x, 0, w - 1)]);
+      const d0 = near.sort((a, b) => a - b)[12], tol = 0.008 + 0.3 * Math.pow(B.zone / 100, 1.7), nr = Math.max(d0 - L.lo, L.hi - d0, 0.12);
+      for (let i = 0; i < n; i++) { o[2 * i] = sat(kk * Math.max(0, Math.abs(L.Db[i] - d0) - tol) / nr); o[2 * i + 1] = sat(kk * Math.max(0, Math.abs(L.Ds[i] - d0) - tol) / nr); }
     }
+  } else { // sans l'IA : profondeur simulée (distance au sujet, à un point ou à une bande)
+    const n = 384, k = n / Math.max(ph.w, ph.h), R = 0.5 * Math.pow(B.depth / 100, 1.5), e = 0.012, ss = t => t <= 0 ? 0 : t >= 1 ? 1 : t * t * (3 - 2 * t); w = Math.max(8, Math.round(ph.w * k)); h = Math.max(8, Math.round(ph.h * k)); o = new Float32Array(2 * w * h);
+    if (sub) { const A = new Float32Array(w * h); for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) A[y * w + x] = cut.a[Math.min(cut.h - 1, Math.round((y + 0.5) * cut.h / h - 0.5)) * cut.w + Math.min(cut.w - 1, Math.round((x + 0.5) * cut.w / w - 0.5))] / 255;
+      const dist = chamfer(A, w, h); for (let i = 0; i < w * h; i++) o[2 * i] = ss((dist[i] / n + e) / (R + e));
+    } else { const Z = 0.03 + 0.42 * B.zone / 100, fx = B.fx * w / n, fy = B.fy * h / n, r = R + 0.006;
+      for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { const px = (x + 0.5) / n, py = (y + 0.5) / n, dd = B.mode === 'band' ? Math.abs(py - fy) - Z * 0.5 : Math.hypot(px - fx, py - fy) - Z; o[2 * (y * w + x)] = ss(dd / r); } }
   }
-  const cv = mkCanvas(w, h), g = cv.getContext('2d'), id = g.createImageData(w, h), o = id.data;
-  for (let i = 0; i < w * h; i++) { const v = Math.round(D[i] * 255); o[i * 4] = o[i * 4 + 1] = o[i * 4 + 2] = v; o[i * 4 + 3] = 255; }
-  g.putImageData(id, 0, 0); blurCanvas(cv, 1);
-  if (ph.dep && ph.dep.cv) freeCanvas(ph.dep.cv);
-  ph.dep = { cv, w, h }; ph.depKey = key; ph.depOv = null; return ph.dep;
+  ph.depOv = null; return ph.cocM = { key, w, h, data: o, cut, real, subj: !sub || !B.all };
 }
-// Calque bleu montrant la profondeur (transparent = net)
+// Calque bleu montrant le flou appliqué (transparent = net)
 function depthOverlay(ph) {
-  const d = depthMap(ph); if (!d || !d.cv) return null;
-  if (ph.depOv && ph.depOvKey === ph.depKey) return ph.depOv;
-  const c = mkCanvas(d.w, d.h), g = c.getContext('2d', { willReadFrequently: true }), src = d.cv.getContext('2d', { willReadFrequently: true }).getImageData(0, 0, d.w, d.h).data, id = g.createImageData(d.w, d.h), o = id.data;
-  for (let i = 0; i < d.w * d.h; i++) { const v = src[i * 4] / 255; o[i * 4] = 40; o[i * 4 + 1] = 120; o[i * 4 + 2] = 255; o[i * 4 + 3] = Math.round(v * 150); }
-  g.putImageData(id, 0, 0); ph.depOv = c; ph.depOvKey = ph.depKey; return c;
+  const K = cocOf(ph); if (!K || K.empty) return null; if (ph.depOv && ph.depOvKey === K.key) return ph.depOv;
+  const c = mkCanvas(K.w, K.h), g = c.getContext('2d'), id = g.createImageData(K.w, K.h), o = id.data, C = K.cut;
+  for (let y = 0; y < K.h; y++) for (let x = 0; x < K.w; x++) { const i = y * K.w + x, a = C ? C.a[Math.min(C.h - 1, Math.round((y + 0.5) * C.h / K.h - 0.5)) * C.w + Math.min(C.w - 1, Math.round((x + 0.5) * C.w / K.w - 0.5))] / 255 : 0;
+    o[4 * i] = 40; o[4 * i + 1] = 120; o[4 * i + 2] = 255; o[4 * i + 3] = Math.round(170 * (K.data[2 * i] * (1 - a) + K.data[2 * i + 1] * a)); }
+  g.putImageData(id, 0, 0); ph.depOv = c; ph.depOvKey = K.key; return c;
 }
 
-// Pyramide préfiltrée (1/2 → 1/16) en lumière linéaire, hautes lumières renforcées, encodée sur 8 bits :
-// t = sqrt(e / (1 + e))  ⇄  e = t² / (1 − t²)  (garde la précision des tons courants et l'énergie des points lumineux)
-const LENS_DOWN0 = `precision highp float;
-varying vec2 vUv;
-uniform sampler2D uSrc;
-uniform vec2 uTexel;
-uniform float uBoost, uRing;
+// ---------- moteur GPU (WebGL 2, calculs en virgule flottante 16 bits) ----------
+const LG_VS = `#version 300 es
+in vec2 aPos; out vec2 vUv; void main(){ vUv = aPos * 0.5 + 0.5; gl_Position = vec4(aPos, 0.0, 1.0); }`;
+const LG_H = `#version 300 es
+precision highp float; precision highp sampler2D;
+in vec2 vUv;
+`;
+const LG_ALPHA = `uniform sampler2D uCoef, uLim; uniform float uHasCut; uniform vec2 uEdge;
+float alphaAt(vec2 uv, vec3 I){
+  if (uHasCut < 0.5) return 0.0;
+  vec4 k = texture(uCoef, uv); vec2 L = texture(uLim, uv).rg;
+  return clamp((clamp(dot(k.rgb, I) + k.a, L.x, L.y) - uEdge.x) / (uEdge.y - uEdge.x), 0.0, 1.0);
+}
+`;
+// 1. Séparation : couleurs du fond seul (ou du sujet seul), en lumière linéaire, poids = appartenance ; petits points lumineux renforcés
+const LG_PLATE = LG_H + LG_ALPHA + `uniform sampler2D uSrc, uGuide; uniform vec2 uPx, uRing; uniform float uBoost, uLayer; out vec4 o;
 float lum(vec3 c){ return max(c.r, max(c.g, c.b)); }
+float wt(vec2 q){ float a = alphaAt(q, texture(uGuide, q).rgb); return uLayer < 0.5 ? 1.0 - smoothstep(0.02, 0.25, a) : smoothstep(0.75, 0.97, a); }
 void main(){
-  vec3 a = texture2D(uSrc, vUv + vec2(-0.5, -0.5) * uTexel).rgb, b = texture2D(uSrc, vUv + vec2(0.5, -0.5) * uTexel).rgb,
-       c = texture2D(uSrc, vUv + vec2(-0.5, 0.5) * uTexel).rgb, d = texture2D(uSrc, vUv + vec2(0.5, 0.5) * uTexel).rgb;
-  // éclat : fort pour les petits points lumineux isolés (lampes, reflets), faible pour les grandes zones claires (fenêtre, ciel)
-  float Lc = (lum(a) + lum(b) + lum(c) + lum(d)) * 0.25, Ln = 0.0;
-  for (int i = 0; i < 8; i++) { float an = float(i) * 0.7853982; Ln += lum(texture2D(uSrc, vUv + vec2(cos(an), sin(an)) * uRing * uTexel).rgb); }
-  float iso = clamp((Lc - Ln * 0.125) / 0.55, 0.0, 1.0), k = uBoost * (2.0 + 40.0 * iso * iso);
-  vec3 e = a * a * (1.0 + k * pow(smoothstep(0.8, 1.0, lum(a)), 2.0)) + b * b * (1.0 + k * pow(smoothstep(0.8, 1.0, lum(b)), 2.0))
-         + c * c * (1.0 + k * pow(smoothstep(0.8, 1.0, lum(c)), 2.0)) + d * d * (1.0 + k * pow(smoothstep(0.8, 1.0, lum(d)), 2.0));
-  e *= 0.25;
-  gl_FragColor = vec4(sqrt(e / (1.0 + e)), 1.0);
+  vec3 c[4]; float Lc = 0.0, Ln = 0.0, w = 1.0;
+  for (int i = 0; i < 4; i++) { vec2 q = vUv + (vec2(float(i & 1), float(i >> 1)) - 0.5) * 0.5 * uPx; c[i] = texture(uSrc, q).rgb; Lc += lum(c[i]) * 0.25; }
+  if (uHasCut > 0.5) { w = 0.0; for (int i = 0; i < 4; i++) w += wt(vUv + (vec2(float(i & 1), float(i >> 1)) - 0.5) * 0.5 * uPx) * 0.25;
+    if (w > 0.0) w = min(w, min(min(wt(vUv + vec2(uPx.x, 0.0)), wt(vUv - vec2(uPx.x, 0.0))), min(wt(vUv + vec2(0.0, uPx.y)), wt(vUv - vec2(0.0, uPx.y))))); }
+  if (uBoost > 0.0) for (int i = 0; i < 8; i++) { float an = float(i) * 0.7853982; Ln += lum(texture(uSrc, vUv + vec2(cos(an), sin(an)) * uRing).rgb) * 0.125; }
+  float iso = clamp((Lc - Ln) / 0.55, 0.0, 1.0), k = uBoost * (0.3 + 42.0 * iso * iso); vec3 e = vec3(0.0); // fort pour les petits points isolés (lampes, reflets), presque nul pour les grandes zones claires
+  for (int i = 0; i < 4; i++) { float s = smoothstep(0.8, 1.0, lum(c[i])); e += c[i] * c[i] * (1.0 + k * s * s); }
+  o = vec4(e * 0.25 * w, w);
 }`;
-const LENS_DOWN = `precision highp float;
-varying vec2 vUv;
-uniform sampler2D uSrc;
-uniform vec2 uTexel;
-vec3 de(vec4 t){ vec3 q = min(t.rgb, vec3(0.998)); q *= q; return q / (1.0 - q); }
+// 2. Reconstitution : les trous sont comblés par les couleurs voisines, de proche en proche (pyramide)
+const LG_FILL = LG_H + `uniform sampler2D uP; uniform float uLv; out vec4 o;
+void main(){ vec4 t = textureLod(uP, vUv, uLv); vec3 f = t.rgb / max(t.a, 1e-4);
+  for (int i = 0; i < 14; i++) { float l = uLv - 1.0 - float(i); if (l < 0.0) break; vec4 s = textureLod(uP, vUv, l); f = mix(f, s.rgb / max(s.a, 1e-4), clamp(s.a * 4.0, 0.0, 1.0)); } // la couleur connue la plus proche l'emporte
+  o = vec4(f, 1.0); }`;
+// 3. Flou à rayon variable : la forme du bokeh est un noyau de points posés en anneaux réguliers (bord net, aucun tramage aléatoire)
+const LG_GATHER = LG_H + `uniform sampler2D uP, uFill, uCoc, uKer; uniform vec2 uAsp, uDir; uniform float uMaxR, uMp, uDef, uDefK, uChan, uSoft, uSubj; uniform int uN; out vec4 o;
+float coc(vec2 q){ vec2 k = texture(uCoc, q).rg; return (uChan < 0.5 ? k.r : k.g) * uMaxR; }
 void main(){
-  vec3 e = (de(texture2D(uSrc, vUv + vec2(-0.5, -0.5) * uTexel)) + de(texture2D(uSrc, vUv + vec2(0.5, -0.5) * uTexel))
-          + de(texture2D(uSrc, vUv + vec2(-0.5, 0.5) * uTexel)) + de(texture2D(uSrc, vUv + vec2(0.5, 0.5) * uTexel))) * 0.25;
-  gl_FragColor = vec4(sqrt(e / (1.0 + e)), 1.0);
-}`;
-const LENS_FS1 = `precision highp float;
-varying vec2 vUv;
-uniform sampler2D uImg, uDep, uL1, uL2, uL3, uL4;
-uniform vec2 uAsp, uDir;
-uniform float uMaxR, uM, uN, uShape, uBlades, uRot, uDef, uDefK;
-float hash(vec2 p){ return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453); }
-float polyR(float th, float n, float rot){ float s = 6.2831853 / n; float a = mod(th - rot, s) - s * 0.5; return cos(s * 0.5) / cos(a); }
-float starR(float th, float rot){ float s = 1.2566371, ri = 0.42; float a = mod(th - rot, s); if (a > s * 0.5) a = s - a; return ri * sin(s * 0.5) / (sin(a) + ri * sin(s * 0.5 - a)); }
-vec3 samp(vec2 uv, float k){ vec4 t; if (k < 1.5) t = texture2D(uL1, uv); else if (k < 2.5) t = texture2D(uL2, uv); else if (k < 3.5) t = texture2D(uL3, uv); else t = texture2D(uL4, uv);
-  vec3 q = min(t.rgb, vec3(0.998)); q *= q; return q / (1.0 - q); }
-void main(){
-  vec3 c0 = texture2D(uImg, vUv).rgb;
-  float R0 = texture2D(uDep, vUv).r * uMaxR;           // rayon de flou de ce point (fraction du grand côté)
-  if (R0 < 0.0005) { gl_FragColor = vec4(c0, 1.0); return; }
-  vec2 p = (vUv - 0.5) * uAsp;                        // position centrée (unités du grand côté)
-  float rc = clamp(length(p) / length(uAsp * 0.5), 0.0, 1.0);
-  vec2 dc = length(p) > 1e-5 ? normalize(p) : vec2(1.0, 0.0);
-  float jit = hash(gl_FragCoord.xy);
+  float R0 = coc(vUv), Rp = R0 * uMp, N = float(uN); vec4 c0 = uChan < 0.5 ? vec4(textureLod(uFill, vUv, 0.0).rgb, 1.0) : textureLod(uP, vUv, 0.0);
+  if (Rp < 0.3) { o = c0; return; }
+  vec2 p = (vUv - 0.5) * uAsp; p.y = -p.y; // position centrée, axe vertical vers le haut
+  float rc = clamp(length(p) / length(uAsp * 0.5), 0.0, 1.0); vec2 dc = length(p) > 1e-5 ? normalize(p) : vec2(1.0, 0.0);
   bool line = uDef > 3.5;
-  // niveau de la pyramide : chaque échantillon doit couvrir sa part du disque (pas de « pointillés »)
-  float f = line ? R0 * uM * 3.2 / uN : R0 * uM * sqrt(6.2832 / uN), lv = clamp(log2(max(f, 1.0)) - 0.3, 1.0, 4.0), k0 = floor(lv), ka = lv - k0;
-  vec3 acc = vec3(0.0); float ws = 0.0;
-  for (int i = 0; i < 160; i++) {
-    if (float(i) >= uN) break;
-    float fi = float(i) + 0.5, r = sqrt(fi / uN), th = fi * 2.3999632 + jit * 6.2831853, wsh = 1.0;
-    vec2 o = vec2(cos(th), sin(th)) * r;
-    if (uShape > 1.5 && uShape < 2.5) o *= polyR(th, uBlades, uRot);
-    else if (uShape > 3.5) o *= starR(th, uRot);
-    else if (uShape > 2.5) { vec2 q = -o * 1.25 + vec2(0.0, 0.12); float hh = q.x * q.x + q.y * q.y - 1.0; if (hh * hh * hh - q.x * q.x * q.y * q.y * q.y > 0.0) continue; }
-    if (uShape > 0.5 && uShape < 1.5) wsh = 0.35 + 1.3 * r * r * r;                        // bulle : bord lumineux
-    if (uDef > 0.5 && uDef < 1.5) { if (length(o - dc * rc * uDefK * 0.95) > 1.0) continue; } // œil de chat (vignetage mécanique)
-    else if (uDef > 1.5 && uDef < 2.5) { vec2 rad = dc * dot(o, dc); o = rad * (1.0 - 0.85 * uDefK * rc) + (o - rad) * (1.0 + 0.3 * uDefK * rc); } // tourbillon
-    else if (uDef > 2.5 && uDef < 3.5) { o.x *= 1.0 - 0.6 * uDefK; }                         // anamorphique : ovales verticaux
-    else if (line) {                                                                       // zoom / mouvement : traînées
-      float t = (fi + jit - 0.5) / uN * 2.0 - 1.0;
-      o = uDef < 4.5 ? dc * t * (0.25 + 1.6 * rc) * (0.5 + uDefK) : uDir * t * (0.6 + 1.4 * uDefK); wsh = 1.0;
-    }
-    vec2 off = o * R0, uv = vUv + off / uAsp;
-    float ds = texture2D(uDep, uv).r * uMaxR, dist = length(off);
-    float w = wsh * clamp((ds - dist * (line ? 0.35 : 1.0)) / (0.15 * R0 + 1e-5) + 1.0, 0.0, 1.0); // un point net (sujet) ne bave pas sur le fond
-    float k = k0 + step(fract(jit * 7.31 + fi * 0.6180339), ka);                          // mélange tramé de deux niveaux
-    acc += samp(uv, k) * w; ws += w;
+  float sp = line ? Rp * 5.0 / N : Rp * sqrt(3.1415927 / N), lod = max(0.0, log2(max(sp, 1.0)) + 0.1); // chaque échantillon couvre sa part du disque
+  vec4 acc = vec4(0.0); vec3 fil = vec3(0.0); float ws = 0.0; bool deep = uChan < 0.5 && uSubj > 0.5; // sujet flou : on voit un peu à travers son bord, le fond reconstitué compte aussi
+  for (int i = 0; i < uN; i++) {
+    vec4 k = texelFetch(uKer, ivec2(i, 0), 0); vec2 q = k.xy; float wsh = k.z;
+    if (uDef > 0.5 && uDef < 1.5) { wsh *= 1.0 - smoothstep(1.0 - uSoft, 1.0 + uSoft, length(q - dc * rc * uDefK * 0.95)); if (wsh <= 0.0) continue; } // œil de chat (vignetage mécanique)
+    else if (uDef > 1.5 && uDef < 2.5) { vec2 rad = dc * dot(q, dc); q = rad * (1.0 - 0.85 * uDefK * rc) + (q - rad) * (1.0 + 0.3 * uDefK * rc); } // tourbillon
+    else if (uDef > 2.5 && uDef < 3.5) q.x *= 1.0 - 0.6 * uDefK;                             // anamorphique : ovales verticaux
+    else if (line) { float t = (float(i) + 0.5) / N * 2.0 - 1.0; q = uDef < 4.5 ? dc * t * (0.25 + 1.6 * rc) * (0.5 + uDefK) : uDir * t * (0.6 + 1.4 * uDefK); wsh = 1.0; } // zoom / mouvement : traînées
+    vec2 off = q * R0, uv = vUv + vec2(off.x, -off.y) / uAsp;
+    float w = wsh * clamp((coc(uv) - length(off) * (line ? 0.35 : 1.0)) / (0.15 * R0 + 1e-5) + 1.0, 0.0, 1.0); // un point net ne bave pas sur ses voisins flous
+    acc += textureLod(uP, uv, lod) * w; ws += w; if (deep) fil += textureLod(uFill, uv, lod).rgb * w;
   }
-  vec3 res = ws > 1e-3 ? acc / ws : c0 * c0;
-  gl_FragColor = vec4(sqrt(min(res, vec3(1.0))), 1.0);
+  if (ws < 1e-3) { o = c0; return; } acc /= ws;
+  // fond : seuls comptent les points du vrai fond (rien de ce que cache le sujet) ; loin derrière lui, on garde le fond reconstitué
+  o = uChan < 0.5 ? vec4(mix(deep ? fil / ws : textureLod(uFill, vUv, lod).rgb, acc.rgb / max(acc.a, 1e-4), smoothstep(0.0, deep ? 0.45 : 0.05, acc.a)), 1.0) : acc;
 }`;
-const LENS_FS2 = `precision highp float;
-varying vec2 vUv;
-uniform sampler2D uImg, uBlur, uDep;
-uniform vec2 uPxB;
-uniform float uMix, uGrain;
-float hash(vec2 p){ return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453); }
+// Noyau d'une forme : K anneaux de 8k points, dilatés jusqu'au contour ρ(θ) de la forme ; poids = surface représentée
+function bokehKernel(shape, K) {
+  const P = 6.2831853, poly = (th, n, rot) => { const s = P / n, a = ((th - rot) % s + s) % s - s / 2; return Math.cos(s / 2) / Math.cos(a); };
+  const star = th => { const s = P / 5, ri = 0.42; let a = ((th - 0.9424778) % s + s) % s; if (a > s / 2) a = s - a; return ri * Math.sin(s / 2) / (Math.sin(a) + ri * Math.sin(s / 2 - a)); };
+  const heart = th => { const c = Math.cos(th), q = Math.sin(th), k = c * c * q * q * q, f = r => Math.pow(r * r - 1, 3) - Math.pow(r, 5) * k; let a = 0, b = 0; while (b < 1.7 && f(b) < 0) { a = b; b += 0.02; } for (let i = 0; i < 20; i++) { const m = (a + b) / 2; if (f(m) < 0) a = m; else b = m; } return a; }; // courbe (x²+y²−1)³ = x²y³
+  const rho = { penta: t => poly(t, 5, 0.9424778), hexa: t => poly(t, 6, 0), star, heart }[shape] || (() => 1), o = [], H = shape === 'heart', put = (r, th) => { const e = rho(th) * (H ? 0.86 : 1), t = H ? -1 : 1; // un point lumineux dessine le noyau retourné : le cœur est donc posé tête en bas
+    o.push(t * Math.cos(th) * r * e, t * Math.sin(th) * r * e + (H ? 0.1 : 0), (shape === 'bubble' ? 0.35 + 1.3 * r * r * r : 1) * e * e, 1); };
+  put(0, 0); for (let k = 1; k <= K; k++) for (let j = 0; j < 8 * k; j++) put(k / (K + 0.5), (j + (k % 2) * 0.5) * P / (8 * k)); return new Float32Array(o);
+}
+// 4. Finition du flou : efface la trame d'échantillonnage
+const LG_POST = LG_H + `uniform sampler2D uP, uCoc; uniform vec2 uPx; uniform float uMaxR, uMp, uChan, uK; out vec4 o;
+void main(){ vec2 k = texture(uCoc, vUv).rg; float r = (uChan < 0.5 ? k.r : k.g) * uMaxR * uMp * uK; vec4 s = texture(uP, vUv) * 1.5; if (r < 0.25) { o = s / 1.5; return; }
+  for (int i = 0; i < 12; i++) { float a = float(i) * 0.7853982; s += texture(uP, vUv + (i < 8 ? vec2(cos(a), sin(a)) : vec2(cos(a * 2.0 + 0.4), sin(a * 2.0 + 0.4)) * 0.5) * r * uPx); }
+  o = s / 13.5; }`;
+// 5. Recomposition en pleine définition : sujet net + fond flou, bords décontaminés, grain et tramage anti-bandes
+const LG_COMP = LG_H + LG_ALPHA + `uniform sampler2D uImg, uGd, uBb, uB0, uF0, uFb, uCoc; uniform vec4 uTile; uniform vec2 uFull; uniform float uMaxPx, uGrain, uSubj; out vec4 o;
+float hash(vec2 p){ vec3 q = fract(vec3(p.xyx) * 0.1031); q += dot(q, q.yzx + 33.33); return fract((q.x + q.y) * q.z); }
+vec3 tone(vec3 e){ float m = max(e.r, max(e.g, e.b)); return m > 1.0 ? mix(min(e, 1.0), e / m, 0.45) : e; }
 void main(){
-  vec3 c = texture2D(uImg, vUv).rgb;
-  float d = texture2D(uDep, vUv).r, m = smoothstep(0.0, uMix, d);
-  vec3 b = (texture2D(uBlur, vUv + vec2(0.5, 0.5) * uPxB).rgb + texture2D(uBlur, vUv + vec2(-0.5, 0.5) * uPxB).rgb
-          + texture2D(uBlur, vUv + vec2(0.5, -0.5) * uPxB).rgb + texture2D(uBlur, vUv - vec2(0.5) * uPxB).rgb) * 0.25;
-  vec3 o = mix(c, b, m);
-  o += (hash(gl_FragCoord.xy) + hash(gl_FragCoord.yx + 17.3) - 1.0) * uGrain * 0.07 * m; // grain réinjecté dans le flou
-  gl_FragColor = vec4(clamp(o, 0.0, 1.0), 1.0);
+  vec2 t = vec2(vUv.x, 1.0 - vUv.y), uv = uTile.xy + t * uTile.zw, px = floor(uv * uFull);
+  vec3 c = texture(uImg, t).rgb, I = texture(uGd, t).rgb; vec2 q = 0.85 / (uFull * uTile.zw); // couleur guide légèrement lissée : le bruit de la photo ne dentelle pas le contour
+  if (uHasCut > 0.5) I = I * 0.32 + 0.17 * (texture(uGd, t + q).rgb + texture(uGd, t - q).rgb + texture(uGd, t + vec2(q.x, -q.y)).rgb + texture(uGd, t + vec2(-q.x, q.y)).rgb);
+  float a = alphaAt(uv, I);
+  vec2 k = texture(uCoc, uv).rg * uMaxPx; float m = smoothstep(0.35, 2.2, k.r), ms = uSubj * smoothstep(0.35, 2.2, k.g);
+  vec3 Bl = tone(texture(uBb, uv).rgb), Bb = sqrt(Bl), res = c; float g = m;
+  if (uHasCut > 0.5) {
+    vec3 Bh = sqrt(min(textureLod(uB0, uv, 1.0).rgb, 1.0)), Fh = sqrt(min(texture(uF0, uv).rgb, 1.0)), d = c - a * Fh - (1.0 - a) * Bh, B = Bh + (1.0 - a) * d; // couleurs pures du fond et du sujet au bord
+    res = clamp(c + (1.0 - a) * m * (Bb - B), 0.0, 1.0); g = m * (1.0 - a);
+    if (ms > 0.0) { // sujet (en partie) flou : son contour s'étale sur le fond reconstitué
+      vec4 f = texture(uFb, uv); vec3 bs = mix(clamp(B, 0.0, 1.0), Bh, smoothstep(0.0, 0.3, max(a, 0.6 * texture(uLim, uv).g))), bk = mix(bs, Bb, m); vec3 s = sqrt(max(tone(f.rgb) + (1.0 - f.a) * bk * bk, 0.0));
+      res = mix(res, s, ms); g = mix(g, 1.0, ms * f.a); }
+  } else res = mix(c, Bb, m);
+  float n = hash(px + 0.5) + hash(px + 91.7) - 1.0;
+  res += n * (uGrain * 0.07 * g + g / 255.0);
+  o = vec4(clamp(res, 0.0, 1.0), 1.0);
 }`;
 const LENS = (() => {
-  let cv = null, gl = null, P0 = null, PD = null, P1 = null, P2 = null, tImg = null, tDep = null, failed = false, maxTex = 4096, maxVp = [4096, 4096], last = {}, buf = null;
-  const lv = [], half = { t: null, fb: null, w: 0, h: 0 }; // lv[0..3] : 1/2, 1/4, 1/8, 1/16
-  const U1 = ['uImg', 'uDep', 'uL1', 'uL2', 'uL3', 'uL4', 'uAsp', 'uDir', 'uMaxR', 'uM', 'uN', 'uShape', 'uBlades', 'uRot', 'uDef', 'uDefK'], U2 = ['uImg', 'uBlur', 'uDep', 'uPxB', 'uMix', 'uGrain'];
+  let cv = null, gl = null, P = null, failed = false, maxTex = 4096, buf = null, X = {}, last = {};
+  const UNIT = { src: 0, guide: 1, coef: 2, lim: 3, coc: 4, bp: 5, b0: 6, bg: 7, bb: 8, fp: 9, f0: 10, fg: 11, fb: 12, img: 13, gd: 14, ker: 15 };
   function init() {
     if (gl && !gl.isContextLost()) return true; if (failed) return false;
     try {
-      cv = document.createElement('canvas');
-      gl = cv.getContext('webgl', { premultipliedAlpha: false, preserveDrawingBuffer: true, antialias: false, depth: false, stencil: false });
-      if (!gl) { failed = true; return false; }
-      cv.addEventListener('webglcontextlost', e => { e.preventDefault(); gl = null; last = {}; lv.length = 0; half.w = half.h = 0; }, false);
+      cv = document.createElement('canvas'); gl = cv.getContext('webgl2', { premultipliedAlpha: false, preserveDrawingBuffer: true, antialias: false, depth: false, stencil: false, powerPreference: 'high-performance' });
+      if (!gl || !(gl.getExtension('EXT_color_buffer_float') || gl.getExtension('EXT_color_buffer_half_float'))) { failed = true; gl = null; return false; }
+      cv.addEventListener('webglcontextlost', e => { e.preventDefault(); gl = null; X = {}; last = {}; }, false);
       const sh = (t, s) => { const o = gl.createShader(t); gl.shaderSource(o, s); gl.compileShader(o); if (!gl.getShaderParameter(o, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(o)); return o; };
-      const prog = (fs, names) => { const pr = gl.createProgram(); gl.attachShader(pr, sh(gl.VERTEX_SHADER, FX_VS)); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, fs)); gl.linkProgram(pr);
-        if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(pr)); const loc = { aPos: gl.getAttribLocation(pr, 'aPos') }; names.forEach(n => { loc[n] = gl.getUniformLocation(pr, n); }); return { pr, loc }; };
-      P0 = prog(LENS_DOWN0, ['uSrc', 'uTexel', 'uBoost', 'uRing']); PD = prog(LENS_DOWN, ['uSrc', 'uTexel']); P1 = prog(LENS_FS1, U1); P2 = prog(LENS_FS2, U2);
-      buf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, buf); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
-      tImg = tex(0); tDep = tex(1);
-      for (let i = 0; i < 4; i++) lv.push(target(2 + i)); const h = target(6); half.t = h.t; half.fb = h.fb; half.unit = 6;
-      maxTex = gl.getParameter(gl.MAX_TEXTURE_SIZE) || maxTex; maxVp = gl.getParameter(gl.MAX_VIEWPORT_DIMS) || maxVp;
+      const prog = fs => { const pr = gl.createProgram(); gl.attachShader(pr, sh(gl.VERTEX_SHADER, LG_VS)); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, fs)); gl.bindAttribLocation(pr, 0, 'aPos'); gl.linkProgram(pr); if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(pr));
+        const loc = {}, n = gl.getProgramParameter(pr, gl.ACTIVE_UNIFORMS); for (let i = 0; i < n; i++) { const u = gl.getActiveUniform(pr, i).name; loc[u] = gl.getUniformLocation(pr, u); } return { pr, loc }; };
+      P = { plate: prog(LG_PLATE), fill: prog(LG_FILL), gather: prog(LG_GATHER), post: prog(LG_POST), comp: prog(LG_COMP) };
+      buf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, buf); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW); gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
+      maxTex = Math.min(gl.getParameter(gl.MAX_TEXTURE_SIZE) || 4096, ...(gl.getParameter(gl.MAX_VIEWPORT_DIMS) || [4096]));
+      if (gl.getParameter(gl.MAX_TEXTURE_IMAGE_UNITS) < 16) throw new Error('unités de texture');
+      const t = target('fg', 8, 8, false); gl.bindFramebuffer(gl.FRAMEBUFFER, t.fb); if (gl.checkFramebufferStatus(gl.FRAMEBUFFER) !== gl.FRAMEBUFFER_COMPLETE) throw new Error('RGBA16F');
       return true;
     } catch (e) { console.warn('Flou indisponible :', e); failed = true; gl = null; return false; }
   }
-  function tex(unit) { const t = gl.createTexture(); gl.activeTexture(gl.TEXTURE0 + unit); gl.bindTexture(gl.TEXTURE_2D, t);
-    [[gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE], [gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR]].forEach(([a, b]) => gl.texParameteri(gl.TEXTURE_2D, a, b));
-    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array([0, 0, 0, 255])); return t; }
-  function target(unit) { const t = tex(unit), fb = gl.createFramebuffer(); gl.bindFramebuffer(gl.FRAMEBUFFER, fb); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, t, 0); gl.bindFramebuffer(gl.FRAMEBUFFER, null); return { t, fb, unit, w: 0, h: 0 }; }
-  const size = (T, w, h) => { if (T.w === w && T.h === h) return; gl.activeTexture(gl.TEXTURE0 + T.unit); gl.bindTexture(gl.TEXTURE_2D, T.t); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, w, h, 0, gl.RGBA, gl.UNSIGNED_BYTE, null); T.w = w; T.h = h; };
-  const up = (k, t, unit, src) => { const id = src.__k || src; if (last[k] === src && last[k + 'k'] === id) return; gl.activeTexture(gl.TEXTURE0 + unit); gl.bindTexture(gl.TEXTURE_2D, t);
-    gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true); gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, src); last[k] = src; last[k + 'k'] = id; };
-  const use = P => { gl.useProgram(P.pr); gl.bindBuffer(gl.ARRAY_BUFFER, buf); gl.enableVertexAttribArray(P.loc.aPos); gl.vertexAttribPointer(P.loc.aPos, 2, gl.FLOAT, false, 0, 0); };
-  const draw = (fb, w, h) => { gl.bindFramebuffer(gl.FRAMEBUFFER, fb); gl.viewport(0, 0, w, h); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); };
-  // src : image nette (canvas) ; dep : carte de profondeur ; B : réglages ; n : nombre d'échantillons
-  function render(src, dep, B, out, n) {
+  const bind = (k, t) => { gl.activeTexture(gl.TEXTURE0 + UNIT[k]); gl.bindTexture(gl.TEXTURE_2D, t); };
+  function tex(k, mip, rep) { const t = gl.createTexture(); bind(k, t); const w = rep ? gl.MIRRORED_REPEAT : gl.CLAMP_TO_EDGE;
+    [[gl.TEXTURE_WRAP_S, w], [gl.TEXTURE_WRAP_T, w], [gl.TEXTURE_MIN_FILTER, mip ? gl.LINEAR_MIPMAP_LINEAR : gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR]].forEach(([a, b]) => gl.texParameteri(gl.TEXTURE_2D, a, b)); return t; }
+  const drop = k => { const x = X[k]; if (!x) return; if (x.fb) gl.deleteFramebuffer(x.fb); gl.deleteTexture(x.t); delete X[k]; delete last[k]; };
+  function target(k, w, h, mip) { // cible de rendu en virgule flottante 16 bits, avec ou sans pyramide
+    const x = X[k]; if (x && x.w === w && x.h === h && x.mip === mip) return x; drop(k);
+    const t = tex(k, mip, mip), lv = mip ? Math.floor(Math.log2(Math.max(w, h))) + 1 : 1; gl.texStorage2D(gl.TEXTURE_2D, lv, gl.RGBA16F, w, h);
+    const fb = gl.createFramebuffer(); gl.bindFramebuffer(gl.FRAMEBUFFER, fb); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, t, 0);
+    return X[k] = { t, fb, w, h, mip, lv };
+  }
+  function image(k, src, id) { if (X[k] && last[k] === id) return false; if (!X[k]) X[k] = { t: tex(k) }; bind(k, X[k].t); gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false); gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false); gl.pixelStorei(gl.UNPACK_ALIGNMENT, 4); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, src); last[k] = id; return true; }
+  function data(k, id, w, h, inter, fmt, type, arr) { if (X[k] && last[k] === id) return false; if (!X[k]) X[k] = { t: tex(k) }; bind(k, X[k].t); gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false); gl.pixelStorei(gl.UNPACK_ALIGNMENT, 1); gl.texImage2D(gl.TEXTURE_2D, 0, inter, w, h, 0, fmt, type, arr); last[k] = id; return true; }
+  const use = (p, u) => { gl.useProgram(p.pr); for (const k in u) { const l = p.loc[k]; if (l == null) continue; const v = u[k]; if (typeof v === 'string') gl.uniform1i(l, UNIT[v]); else if (k === 'uN') gl.uniform1i(l, v); else if (Array.isArray(v)) v.length === 2 ? gl.uniform2f(l, ...v) : gl.uniform4f(l, ...v); else gl.uniform1f(l, v); } };
+  const draw = (T, w, h) => { gl.bindFramebuffer(gl.FRAMEBUFFER, T ? T.fb : null); gl.viewport(0, 0, w, h); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); };
+  const strips = (T, w, h) => { const n = Math.max(1, Math.ceil(w * h / 9e5)); gl.enable(gl.SCISSOR_TEST); for (let i = 0; i < n; i++) { const y0 = Math.floor(i * h / n), y1 = Math.floor((i + 1) * h / n); gl.scissor(0, y0, w, y1 - y0); draw(T, w, h); gl.flush(); } gl.disable(gl.SCISSOR_TEST); }; // par bandes : le GPU reste réactif
+  const mips = k => { bind(k, X[k].t); gl.generateMipmap(gl.TEXTURE_2D); };
+  const kOf = s => s.__k || (s.__k = uid());
+  // src : image nette (toile à la taille voulue) ; guide : photo d'origine (pour le contour) ; K : rayons de flou ; n : anneaux du noyau (6 : 169 points, 8 : 289)
+  function render(src, guide, K, B, out, n) {
     if (!init()) return null;
-    const w = src.width, h = src.height, M = Math.max(w, h);
-    if (w > maxTex || h > maxTex || w > maxVp[0] || h > maxVp[1]) return null;
+    const w = src.width, h = src.height, M = Math.max(w, h), C = K.cut, big = M > 2600, cap = big ? (IS_IOS ? 1536 : 2048) : 1024;
+    let tmpS = null, tmpG = null;
     try {
-      up('img', tImg, 0, src); up('dep', tDep, 1, dep);
-      // pyramide (la pré-passe applique l'éclat des hautes lumières pixel par pixel)
-      let pw = w, phh = h;
-      lv.forEach((T, i) => {
-        const W = Math.max(1, Math.ceil(pw / 2)), H = Math.max(1, Math.ceil(phh / 2)); size(T, W, H);
-        const P = i ? PD : P0; use(P); gl.uniform1i(P.loc.uSrc, i ? lv[i - 1].unit : 0); gl.uniform2f(P.loc.uTexel, 1 / pw, 1 / phh);
-        if (!i) { gl.uniform1f(P.loc.uBoost, (+B.boost || 0) / 100); gl.uniform1f(P.loc.uRing, Math.max(3, 0.0025 * M)); }
-        draw(T.fb, W, H); pw = W; phh = H;
-      });
-      const W2 = lv[0].w, H2 = lv[0].h; size(half, W2, H2);
-      const maxR = (+B.amt / 100) * 0.045, shape = { round: 0, bubble: 1, penta: 2, hexa: 2, heart: 3, star: 4 }[B.shape] || 0;
-      const def = { none: 0, cateye: 1, swirl: 2, anamorph: 3, zoom: 4, motion: 5 }[B.def] || 0, an = (+B.angle || 0) * Math.PI / 180;
-      // flou à demi-résolution
-      use(P1); const l1 = P1.loc;
-      gl.uniform1i(l1.uImg, 0); gl.uniform1i(l1.uDep, 1); ['uL1', 'uL2', 'uL3', 'uL4'].forEach((u, i) => gl.uniform1i(l1[u], lv[i].unit));
-      gl.uniform2f(l1.uAsp, w / M, h / M); gl.uniform2f(l1.uDir, Math.cos(an), Math.sin(an)); gl.uniform1f(l1.uM, M);
-      gl.uniform1f(l1.uMaxR, maxR); gl.uniform1f(l1.uN, clamp(n || 96, 16, 160)); gl.uniform1f(l1.uShape, shape); gl.uniform1f(l1.uBlades, B.shape === 'penta' ? 5 : 6);
-      gl.uniform1f(l1.uRot, B.shape === 'hexa' ? 0 : 0.9424778); gl.uniform1f(l1.uDef, def); gl.uniform1f(l1.uDefK, (+B.defK || 0) / 100);
-      draw(half.fb, W2, H2);
-      // composition pleine résolution (net ↔ flou selon la profondeur) + grain
-      if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; }
-      use(P2); const l2 = P2.loc;
-      gl.uniform1i(l2.uImg, 0); gl.uniform1i(l2.uBlur, 6); gl.uniform1i(l2.uDep, 1); gl.uniform2f(l2.uPxB, 1 / W2, 1 / H2);
-      gl.uniform1f(l2.uMix, clamp(3 / Math.max(1e-3, maxR * M), 0.02, 0.5)); gl.uniform1f(l2.uGrain, (+B.grain || 0) / 100);
-      draw(null, w, h);
+      const kp = Math.min(1, clamp(M * 0.5, Math.min(M, 720), cap) / M), r16 = v => Math.max(16, Math.round(v / 16) * 16), pw = r16(w * kp), ph = r16(h * kp), Mp = Math.max(pw, ph), same = guide === src;
+      // toujours via une toile : les photos y sont déjà orientées et converties en sRVB, à l'identique dans tous les navigateurs
+      if (M > 2.2 * Mp || !src.getContext) tmpS = scaled(src, Math.min(M, 2 * Mp)); const sS = tmpS || src, own = same || !C;
+      if (!own && (tmpS || !guide.getContext)) { tmpG = mkCanvas(sS.width, sS.height); ctx2d(tmpG).drawImage(guide, 0, 0, tmpG.width, tmpG.height); }
+      const gS = own ? sS : (tmpG || guide), sid = kOf(src) + '|' + sS.width, gid = own ? sid : kOf(guide) + '|' + gS.width;
+      image('src', sS, sid); if (!own) image('guide', gS, gid);
+      if (!C) { const z = new Uint16Array(4); data('coef', '-', 1, 1, gl.RGBA16F, gl.RGBA, gl.HALF_FLOAT, z); data('lim', '-', 1, 1, gl.RG8, gl.RG, gl.UNSIGNED_BYTE, new Uint8Array(2)); }
+      else { data('coef', C.key + C.w + kOf(C), C.w, C.h, gl.RGBA16F, gl.RGBA, gl.HALF_FLOAT, C.coef); data('lim', C.key + C.w + kOf(C), C.w, C.h, gl.RG8, gl.RG, gl.UNSIGNED_BYTE, C.lim); }
+      data('coc', kOf(K), K.w, K.h, gl.RG16F, gl.RG, gl.FLOAT, K.data);
+      const e = (+B.edge || 0) / 100, edge = [0.04 + 0.5 * Math.max(0, e), 0.96 - 0.5 * Math.max(0, -e)], cut = { uCoef: 'coef', uLim: 'lim', uHasCut: C ? 1 : 0, uEdge: edge }, boost = (+B.boost || 0) / 100, asp = [w / M, h / M];
+      const pk = [sid, gid, C ? kOf(C) : '-', edge, boost, pw, ph].join('|'), subj = !!(C && K.subj), maxR = (+B.amt / 100) * 0.045, K8 = clamp(n || 6, 3, 9), N = 1 + 4 * K8 * (K8 + 1);
+      if (data('ker', B.shape + K8, N, 1, gl.RGBA16F, gl.RGBA, gl.FLOAT, bokehKernel(B.shape, K8))) [gl.TEXTURE_MIN_FILTER, gl.TEXTURE_MAG_FILTER].forEach(f => gl.texParameteri(gl.TEXTURE_2D, f, gl.NEAREST));
+      const plate = (layer, a, b, lv0) => { // couche séparée (a) puis reconstituée (b)
+        const A = target(a, pw, ph, true), F = target(b, pw, ph, lv0); if (last[a] === pk) return;
+        use(P.plate, { uSrc: 'src', uGuide: own ? 'src' : 'guide', uPx: [1 / pw, 1 / ph], uRing: [0.0025 * Math.max(1, 1200 / M) * M / w, 0.0025 * Math.max(1, 1200 / M) * M / h], uBoost: boost, uLayer: layer, ...cut }); draw(A, pw, ph); mips(a);
+        use(P.fill, { uP: a, uLv: C ? A.lv - 1 : 0 }); draw(F, pw, ph); if (lv0) mips(b); last[a] = pk; };
+      plate(0, 'bp', 'b0', true); if (C) plate(1, 'fp', 'f0', false);
+      const an = (+B.angle || 0) * Math.PI / 180, line = /^(zoom|motion)$/.test(B.def), G = { uSubj: subj ? 1 : 0, uCoc: 'coc', uAsp: asp, uDir: [Math.cos(an), Math.sin(an)], uMaxR: maxR, uMp: Mp, uKer: 'ker', uSoft: 0.6 / (K8 + 0.5),
+        uDef: { none: 0, cateye: 1, swirl: 2, anamorph: 3, zoom: 4, motion: 5 }[B.def] || 0, uDefK: (+B.defK || 0) / 100, uN: N }, post = { uCoc: 'coc', uPx: [1 / pw, 1 / ph], uMaxR: maxR, uMp: Mp, uK: line ? 0 : 0.85 * Math.sqrt(Math.PI / N) };
+      const gather = (chan, s, a, b) => { const T1 = target(a, pw, ph, false), T2 = target(b, pw, ph, false); use(P.gather, { ...G, uP: s, uFill: 'b0', uChan: chan }); strips(T1, pw, ph); use(P.post, { ...post, uP: a, uChan: chan }); draw(T2, pw, ph); };
+      gather(0, 'bp', 'bg', 'bb'); if (subj) gather(1, 'fp', 'fg', 'fb');
       if (!out || out.width !== w || out.height !== h) out = mkCanvas(w, h);
-      const g = out.getContext('2d'); g.clearRect(0, 0, w, h); g.drawImage(cv, 0, 0);
+      const og = out.getContext('2d'), T = big ? Math.min(2048, maxTex) : M, U = { uImg: 'img', uGd: 'gd', uBb: 'bb', uB0: 'b0', uF0: C ? 'f0' : 'b0', uFb: subj ? 'fb' : 'b0', uCoc: 'coc', uFull: [w, h], uMaxPx: maxR * M, uGrain: (+B.grain || 0) / 100, uSubj: subj ? 1 : 0, ...cut };
+      og.clearRect(0, 0, w, h); let tc = null, tg = null;
+      for (let y = 0; y < h; y += T) for (let x = 0; x < w; x += T) { // composition (par tuiles pour les grandes images)
+        const tw = Math.min(T, w - x), th = Math.min(T, h - y); if (cv.width !== tw || cv.height !== th) { cv.width = tw; cv.height = th; }
+        if (big) { tc = tc && tc.width === tw && tc.height === th ? tc : mkCanvas(tw, th); const g = tc.getContext('2d'); g.globalCompositeOperation = 'copy'; g.drawImage(src, -x, -y); image('img', tc, uid());
+          if (own) U.uGd = 'img'; else { tg = tg && tg.width === tw && tg.height === th ? tg : mkCanvas(tw, th); const q = ctx2d(tg), gw = guide.naturalWidth || guide.width, gh = guide.naturalHeight || guide.height; q.globalCompositeOperation = 'copy'; if (gw === w && gh === h) q.drawImage(guide, -x, -y); else { q.setTransform(1, 0, 0, 1, -x, -y); q.drawImage(guide, 0, 0, w, h); q.setTransform(1, 0, 0, 1, 0, 0); } image('gd', tg, uid()); } }
+        else { U.uImg = tmpS ? 'img' : 'src'; if (tmpS) image('img', src, sid + 'f'); U.uGd = own ? U.uImg : tmpG ? 'gd' : 'guide'; if (U.uGd === 'gd') image('gd', guide, gid + 'f'); }
+        use(P.comp, { ...U, uTile: [x / w, y / h, tw / w, th / h] }); draw(null, tw, th); og.drawImage(cv, x, y);
+      }
+      if (tc) { freeCanvas(tc); drop('img'); } if (tg) { freeCanvas(tg); drop('gd'); }
       return out;
-    } catch (e) { console.warn(e); return null; }
+    } catch (e) { console.warn(e); return null; } finally { if (tmpS && tmpS !== src) freeCanvas(tmpS); if (tmpG) freeCanvas(tmpG); }
   }
-  function release() { // libère la mémoire GPU après un export
-    if (!gl) return;
-    try { up('img', tImg, 0, mkCanvas(1, 1)); lv.concat([half]).forEach(T => size(T, 1, 1)); } catch (e) { }
-    last = {}; if (cv) { cv.width = 1; cv.height = 1; }
-  }
-  return { render, release };
+  function release() { if (!gl) return; try { Object.keys(X).forEach(drop); } catch (e) { } last = {}; if (cv) { cv.width = 1; cv.height = 1; } } // libère la mémoire du GPU après un export
+  return { render, release, ok: init };
 })();
 // Applique le flou d'objectif à une image (renvoie src si rien à faire ou si le sujet n'est pas encore détecté)
-function lensApply(ph, src, out, n) {
+function lensApply(ph, src, out, n, guide) {
   if (!blurOn(S.adj)) return src;
-  const d = depthMap(ph); if (!d || !d.cv) return src;
-  return LENS.render(src, d.cv, S.adj.blur, out, n) || src;
+  const K = cocOf(ph); if (!K || K.empty) return src;
+  return LENS.render(src, guide || ph.prev || src, K, S.adj.blur, out, n) || src;
 }
 
 // ===================== app.js (état, aperçu, interactions, export) =====================
-const APP_VERSION = '1.4.0';
+const APP_VERSION = '1.5.0';
 const KEEP_KEYS = ['t1', 't2', 't3', 't4', 'logo', 'logoTint', 'filmText'];
 const S = {
   photos: [], cur: -1, frame: { ...DEF, ...PRESETS.find(p => p.id === 'g-noir').p }, layers: [], sel: null,
@@ -2304,6 +2519,7 @@ const S = {
 const view = $('#view'), vg = view.getContext('2d'), base = mkCanvas(1, 1), obase = mkCanvas(1, 1);
 let VL = null, VS = 1, comparing = false, raf = 0, baseKey = '', obaseKey = '', splitDrag = false;
 
+const ALL = []; // toutes les photos ouvertes, y compris retirées (l'historique peut les remettre)
 const curPhoto = () => S.photos[S.cur] || null;
 const selLayer = () => S.layers.find(l => l.id === S.sel) || null;
 const toksOf = ph => exifTokens(ph ? ph.exif : {}, ph ? ph.name : '', ph ? Math.max(0, S.photos.indexOf(ph)) : 0);
@@ -2339,7 +2555,7 @@ async function addFiles(files) {
       ph.w = im.naturalWidth; ph.h = im.naturalHeight; ph.thumb = scaled(im, 360); ph.pal = paletteOf(ph.thumb);
       if (!first) { first = ph; ph.img = im; ph.url = url; ph.prev = scaled(im, 2048); } else { im.src = ''; URL.revokeObjectURL(url); }
     } catch (e) { toast(`Impossible de lire « ${f.name} » (format non pris en charge ?)`); continue; }
-    S.photos.push(ph);
+    S.photos.push(ph); ALL.push(ph);
   }
   busy();
   if (first) { const old = curPhoto(); if (old && old !== first) releaseFull(old); S.cur = S.photos.indexOf(first); Z.z = 1; Z.px = Z.py = 0; photoChanged(); }
@@ -2351,6 +2567,8 @@ function releaseFull(ph) {
   if (ph.url) { URL.revokeObjectURL(ph.url); ph.url = null; }
   if (ph.fxCv) { freeCanvas(ph.fxCv); ph.fxCv = null; ph.fxKey = ''; }
   if (ph.rtCv) { freeCanvas(ph.rtCv); ph.rtCv = null; ph.rtKey = ''; }
+  if (ph.lensCv) { freeCanvas(ph.lensCv); ph.lensCv = null; ph.lensKey = ''; }
+  freeCut(ph);
 }
 async function selectPhoto(i) {
   if (i === S.cur || !S.photos[i]) return;
@@ -2366,14 +2584,14 @@ async function selectPhoto(i) {
 function removePhoto(i) {
   const ph = S.photos[i]; if (!ph) return;
   const wasCur = i === S.cur;
-  releaseFull(ph); freeCanvas(ph.thumb); S.photos.splice(i, 1);
+  releaseFull(ph); ph.removed = true; S.photos.splice(i, 1); setTimeout(() => { commit(); toast('Photo retirée — ↶ pour la remettre'); });
   if (!S.photos.length) { S.cur = -1; photoChanged(); return; }
   if (wasCur) { S.cur = -1; selectPhoto(Math.min(i, S.photos.length - 1)); }
   else { if (i < S.cur) S.cur--; photoChanged(); }
 }
 function photoChanged() {
   document.body.classList.toggle('has-photo', !!curPhoto());
-  renderPStrip(); renderPresets(); if (S.tab === 'fx') renderFx(); if (S.tab === 'adjust') renderAdjust(); if (S.tab === 'export') renderExport();
+  renderPStrip(); renderPresets(); if (S.tab === 'fx') renderFx(); if (S.tab === 'rt') renderRt(); if (S.tab === 'adjust') renderAdjust(); if (S.tab === 'export') renderExport();
   baseKey = ''; invalidate();
 }
 function renderPStrip() {
@@ -2640,24 +2858,6 @@ $('#btnCompare').addEventListener('contextmenu', e => e.preventDefault());
 // iPhone : empêche le zoom de la page entière (le pincement zoome dans la photo)
 ['gesturestart', 'gesturechange'].forEach(t => document.addEventListener(t, e => e.preventDefault(), { passive: false }));
 
-// ---------- historique ----------
-const H = { stack: [], i: -1 };
-const snapshot = () => JSON.stringify({ frame: S.frame, layers: S.layers, presetId: S.presetId, adj: S.adj, rt: S.rt });
-function commit() {
-  const sn = snapshot(); if (H.stack[H.i] === sn) return;
-  H.stack.length = H.i + 1; H.stack.push(sn); if (H.stack.length > 80) H.stack.shift(); H.i = H.stack.length - 1;
-  persist(); updUndo();
-}
-function restoreSnap(sn) {
-  const o = JSON.parse(sn); S.frame = o.frame; S.layers = o.layers; S.presetId = o.presetId; S.adj = normAdj(o.adj); S.rt = normRt(o.rt);
-  if (!selLayer()) S.sel = null; refreshAll(); persist();
-}
-function undo() { if (H.i > 0) { H.i--; restoreSnap(H.stack[H.i]); updUndo(); } }
-function redo() { if (H.i < H.stack.length - 1) { H.i++; restoreSnap(H.stack[H.i]); updUndo(); } }
-function updUndo() { $('#btnUndo').disabled = H.i <= 0; $('#btnRedo').disabled = H.i >= H.stack.length - 1; }
-function persist() { LS.set('encadreur.v1', { frame: S.frame, layers: S.layers, exp: S.exp, presetId: S.presetId, group: S.group, adj: S.adj, fxGroup: S.fxGroup, rt: S.rt }); }
-$('#btnUndo').onclick = undo; $('#btnRedo').onclick = redo;
-
 // ---------- export ----------
 function exportScale(L) {
   let s = S.exp.size === 'orig' ? 1 : Math.min(1, +S.exp.size / Math.max(L.W, L.H));
@@ -2691,21 +2891,24 @@ async function renderOut(ph, img) {
   if (needRt || needBlur || needFx) {
     const k = cv.width / L.W, tw = Math.max(1, Math.round(ph.w * k)), th = Math.max(1, Math.round(ph.h * k));
     let base = tw < ph.w * 0.98 ? (tmp = scaled(img, Math.max(tw, th))) : img;
-    if (needRt || (needBlur && S.adj.blur.mode === 'sub')) { // détection faite à la volée pour les autres photos du lot
+    const orig = base, B = S.adj.blur, wantSub = subWanted() || (needBlur && B.mode === 'point' && B.real && iaOn());
+    if (needRt || (needBlur && wantSub)) { // détection faite à la volée pour les autres photos du lot
       const det = ph.prev || (ph.__det = ph.__det || scaled(img, 2048));
-      try { await ensureFace(ph, det); } catch (e) { }
+      if (wantSub && iaOn() && !ph.iaErr) { try { await iaAnalyse(ph, det); } catch (e) { } }
+      const quick = wantSub && !(ph.ia && ph.ia.m); if (needRt || quick) { try { await ensureFace(ph, det); } catch (e) { } }
+      if (wantSub) cutOf(ph, det);
       if (needRt) {
         const r1 = rtApply(ph, base, det);
         if (r1 !== base) { if (tmp && tmp !== r1) freeCanvas(tmp); tmp = r1; base = r1; }
         RT.release();
       }
-      if (ph.__det && !ph.prev) { freeCanvas(ph.__det); ph.__det = null; }
     }
     if (needBlur) { // flou d'objectif en pleine définition
-      const r2 = lensApply(ph, base, null, 144);
+      const r2 = lensApply(ph, base, null, 8, base === orig ? base : img);
       if (r2 !== base) { if (tmp && tmp !== r2) freeCanvas(tmp); tmp = r2; base = r2; }
       LENS.release();
     }
+    if (ph.__det) { freeCanvas(ph.__det); ph.__det = null; if (!ph.prev) freeCut(ph); }
     src = needFx ? (FX.render(base, blurOf(ph, ph.thumb), tw, th, S.adj, 'gl') || base) : base;
     if (tmp && src !== tmp) { freeCanvas(tmp); tmp = null; }
   }
@@ -2819,6 +3022,263 @@ function fitStandaloneViewport() {
 }
 $('#btnExportTop').onclick = () => { if (!curPhoto()) { $('#filePhotos').click(); return; } exportPhotos(false); };
 
+// ===================== ia.js (IA locale : détourage du sujet et profondeur, sur le GPU de l'appareil) =====================
+// Modèles libres : BiRefNet-lite (détourage, MIT) et Depth Anything V2 Small (profondeur, Apache 2.0). Les photos ne quittent jamais l'appareil :
+// seuls les fichiers ia-*.bin du site sont téléchargés, une seule fois, vérifiés (SHA-256), puis gardés hors ligne.
+// Trois moteurs, essayés dans l'ordre : « direct » (calcul écrit pour WebGPU, sans WebAssembly : le seul sûr dans Safari, dont le compilateur
+// WebAssembly sature la mémoire avec ONNX Runtime), puis ONNX Runtime sur la carte graphique, puis ONNX Runtime sur le processeur.
+const IA_PACK = {"sujet":{"parts":[{"f":"ia-sujet-1.bin","n":20721452,"h":"92576a6de9c4499b7265eaa15dcc48cba73c939e3f6a54b929998f17b8c259f0"},{"f":"ia-sujet-2.bin","n":20721451,"h":"68647e6c09fd7418cb3e5a984cd176166a93ce1216c714f58dc812a0508e2e4c"}]},"profondeur":{"parts":[{"f":"ia-profondeur.bin","n":23545386,"h":"145e35e395b7e17ee95d554d108f5ca755b25c3a39844636ae166c9043ddf91f"}]},"moteur":{"parts":[{"f":"ia-moteur.bin","n":7157496,"h":"ab32afd7d7bd720e61598cc8535f74d81e239a75382306caa8f9d43e88432268"}]}};
+const IA_CACHE = 'encadreur-ia-1';
+const WEBKIT = /AppleWebKit/.test(navigator.userAgent) && !/Chrome\/|Chromium|Edg\/|Android/.test(navigator.userAgent), HAS_GPU = 'gpu' in navigator; // WEBKIT : Safari, et tous les navigateurs de l'iPhone
+const IA_KINDS = HAS_GPU ? ['sujet', 'profondeur'] : ['moteur', 'sujet', 'profondeur']; // ONNX Runtime n'est téléchargé que s'il sert
+const IA_MB = IA_PACK ? Math.round(IA_KINDS.reduce((a, k) => a + IA_PACK[k].parts.reduce((b, p) => b + p.n, 0), 0) / 1e6) : 0;
+
+// ---------- worker : téléchargement, décompression, exécution (hors du fil principal, l'interface reste fluide) ----------
+function iaWorkerMain() {
+  let ort = null, ep = 'wasm', half = false, gpu = '', base = '', pack = null, cacheName = '', keep = true, cpu = false, dl = null;
+  const sess = {}, post = (m, t) => self.postMessage(m, t || []);
+  const hex = b => [...new Uint8Array(b)].map(v => v.toString(16).padStart(2, '0')).join('');
+  // Un fichier du pack : copie locale d'abord, sinon réseau avec progression puis contrôle d'intégrité
+  async function part(p) {
+    const url = new URL(p.f, base).href, key = url + '?h=' + p.h.slice(0, 16); let c = null;
+    try { c = await caches.open(cacheName); } catch (e) { }
+    if (c) { try { const r = await c.match(key); if (r) { const b = await r.arrayBuffer(); if (b.byteLength === p.n) return b; } } catch (e) { } }
+    let r; try { r = await fetch(key, { cache: 'no-store' }); } catch (e) { throw new Error('reseau'); }
+    if (!r.ok) throw new Error(r.status === 404 ? 'absent' : 'reseau');
+    const buf = new Uint8Array(p.n); let n = 0;
+    if (r.body && r.body.getReader) {
+      const rd = r.body.getReader();
+      for (;;) { const { done, value } = await rd.read(); if (done) break; if (n + value.length > p.n) throw new Error('corrompu'); buf.set(value, n); n += value.length; if (dl) { dl.done += value.length; post({ ev: 'dl', done: dl.done, total: dl.total }); } }
+    } else { const b = new Uint8Array(await r.arrayBuffer()); if (b.length !== p.n) throw new Error('corrompu'); buf.set(b); n = b.length; }
+    if (n !== p.n) throw new Error('reseau');
+    if (self.crypto && crypto.subtle && hex(await crypto.subtle.digest('SHA-256', buf)) !== p.h) throw new Error('corrompu');
+    if (c) { try { await c.put(key, new Response(buf.slice().buffer, { headers: { 'Content-Type': 'application/octet-stream' } })); } catch (e) { post({ ev: 'nocache' }); } }
+    return buf.buffer;
+  }
+  async function missing(kinds) { // octets restant à télécharger
+    let c = null; try { c = await caches.open(cacheName); } catch (e) { return -1; } let n = 0;
+    for (const k of kinds) for (const p of pack[k].parts) { const r = await c.match(new URL(p.f, base).href + '?h=' + p.h.slice(0, 16)); if (!r) n += p.n; }
+    return n;
+  }
+  async function unpack(kind) {
+    const bufs = []; for (const p of pack[kind].parts) bufs.push(await part(p));
+    const st = new Blob(bufs).stream().pipeThrough(new DecompressionStream('gzip')), raw = new Uint8Array(await new Response(st).arrayBuffer());
+    if (String.fromCharCode(raw[0], raw[1], raw[2], raw[3]) !== 'EIA1') throw new Error('corrompu');
+    const n = new DataView(raw.buffer).getUint32(4, true); return { H: JSON.parse(new TextDecoder().decode(raw.subarray(8, 8 + n))), raw, at: 8 + n };
+  }
+  async function engine() {
+    if (ort) return;
+    if (!cpu && self.navigator && navigator.gpu) {
+      try { const a = await navigator.gpu.requestAdapter({ powerPreference: 'high-performance' });
+        if (a && a.limits.maxStorageBufferBindingSize >= 117440512) { ep = 'webgpu'; half = a.features.has('shader-f16'); const i = a.info || {}; gpu = [i.vendor, i.architecture || i.device].filter(Boolean).join(' '); } } catch (e) { }
+    }
+    const M = await unpack('moteur'), file = k => { const e = M.H.find(f => f[0].endsWith(k)); return M.raw.slice(M.at + e[1], M.at + e[1] + e[2]); }, js = b => URL.createObjectURL(new Blob([b], { type: 'text/javascript' }));
+    const u = js(file('.min.js')); importScripts(u); URL.revokeObjectURL(u); ort = self.ort;
+    ort.env.logLevel = 'error'; ort.env.wasm.wasmPaths = { mjs: js(file('.mjs')) }; ort.env.wasm.wasmBinary = file('.wasm').buffer; ort.env.wasm.proxy = false;
+    ort.env.wasm.numThreads = self.crossOriginIsolated ? Math.min(4, navigator.hardwareConcurrency || 1) : 1;
+    post({ ev: 'engine', ep, half, gpu });
+  }
+  // Poids 8 bits par canal → 16 bits (GPU récents) ou 32 bits ; une table de 256 valeurs par canal évite tout calcul par poids
+  const f1 = new Float32Array(1), u1 = new Uint32Array(f1.buffer);
+  function toHalf(v) {
+    f1[0] = v; const x = u1[0], s = (x >>> 16) & 0x8000, e = ((x >>> 23) & 255) - 112; let m = x & 0x7fffff;
+    if (e >= 31) return s | 0x7c00; if (e <= 0) { if (e < -10) return s; m |= 0x800000; const sh = 14 - e; return s | ((m >> sh) + ((m >> (sh - 1)) & 1)); }
+    return (s | (e << 10) | (m >> 13)) + ((m >> 12) & 1);
+  }
+  function weights(M, h) {
+    const { H, raw, at } = M, out = h ? new Uint16Array(H.n16 / 2) : new Float32Array(H.n32 / 4), A16 = h ? 8 : 4; let o = 0;
+    for (const t of H.T) {
+      if (t.t === 'f') { const v = new Float32Array(raw.buffer, at + t.o, t.e); if (h) for (let i = 0; i < t.e; i++) out[o + i] = toHalf(v[i]); else out.set(v, o); }
+      else if (t.t === 'h') { const v = new Uint16Array(raw.buffer, at + t.o, t.e); if (h) out.set(v, o); else for (let i = 0; i < t.e; i++) { const x = v[i], e = (x >> 10) & 31, m = x & 1023; out[o + i] = (x & 0x8000 ? -1 : 1) * (e ? Math.pow(2, e - 15) * (1 + m / 1024) : m * Math.pow(2, -24)); } }
+      else {
+        const [A, C, B] = t.d, q = new Uint8Array(raw.buffer, at + t.o, t.e), s = new Float32Array(raw.buffer, at + t.s, C), L = h ? new Uint16Array(C * 256) : new Float32Array(C * 256);
+        for (let c = 0; c < C; c++) for (let k = 0; k < 256; k++) { const v = (k > 127 ? k - 256 : k) * s[c]; L[c * 256 + k] = h ? toHalf(v) : v; }
+        let i = 0, p = o; for (let a = 0; a < A; a++) for (let c = 0; c < C; c++) { const l = c * 256; for (let b = 0; b < B; b++) out[p++] = L[l + q[i++]]; }
+      }
+      o = Math.ceil((o + t.e) / A16) * A16;
+    }
+    return new Uint8Array(out.buffer);
+  }
+  async function session(kind) {
+    if (sess[kind]) return sess[kind];
+    const M = await unpack(kind), g = half ? M.H.g16 : M.H.g32, w = weights(M, half);
+    const s = await ort.InferenceSession.create(M.raw.slice(M.at + g[0], M.at + g[0] + g[1]), { executionProviders: [ep], graphOptimizationLevel: 'all', enableCpuMemArena: false, enableMemPattern: false, logSeverityLevel: 3, externalData: [{ path: 'p.bin', data: w }] });
+    return sess[kind] = { s, H: M.H };
+  }
+  async function run(kind, px) { // ONNX Runtime ; px : RGBA n × n → sortie brute du modèle
+    const { s, H } = await session(kind), x = chw(px, H.shape[2] * H.shape[3]);
+    const t = new ort.Tensor('float32', x, H.shape), r = await s.run({ [H.input]: t }), y = r[H.output], d = y.data.slice ? y.data.slice() : new Float32Array(await y.getData()); y.dispose && y.dispose(); t.dispose && t.dispose();
+    if (!keep) { try { await s.release(); } catch (e) { } delete sess[kind]; }
+    return sain(d);
+  }
+  // ---------- moteur direct : déroule le plan calculé d'avance (programmes WGSL + liste d'exécutions) ----------
+  let dev = null, lost = ''; const dses = {};
+  async function gpuDevice() {
+    if (dev) return dev; const a = self.navigator && navigator.gpu ? await navigator.gpu.requestAdapter({ powerPreference: 'high-performance' }) : null; if (!a) throw new Error('nogpu');
+    half = a.features.has('shader-f16'); const i = a.info || {}; gpu = [i.vendor, i.architecture || i.device].filter(Boolean).join(' ');
+    dev = await a.requestDevice({ requiredFeatures: half ? ['shader-f16'] : [] }); lost = ''; dev.lost.then(e => { lost = e.message || 'perdu'; dev = null; for (const k in dses) delete dses[k]; }); return dev;
+  }
+  function deq(M, t, h) { // un tenseur de poids, dans l'ordre d'origine (demi-précision si h)
+    const { raw, at } = M, n = t.e, out = h ? new Uint16Array(n) : new Float32Array(n);
+    if (t.t === 'f') { const v = new Float32Array(raw.buffer, at + t.o, n); if (h) for (let i = 0; i < n; i++) out[i] = toHalf(v[i]); else out.set(v); return out; }
+    if (t.t === 'h') { const v = new Uint16Array(raw.buffer, at + t.o, n); if (h) out.set(v); else for (let i = 0; i < n; i++) { const x = v[i], e = (x >> 10) & 31, m = x & 1023; out[i] = (x & 0x8000 ? -1 : 1) * (e ? Math.pow(2, e - 15) * (1 + m / 1024) : m * Math.pow(2, -24)); } return out; }
+    const [A, C, B] = t.d, q = new Uint8Array(raw.buffer, at + t.o, n), s = new Float32Array(raw.buffer, at + t.s, C), L = h ? new Uint16Array(256) : new Float32Array(256);
+    for (let c = 0; c < C; c++) { for (let k = 0; k < 256; k++) { const v = (k > 127 ? k - 256 : k) * s[c]; L[k] = h ? toHalf(v) : v; } for (let a = 0; a < A; a++) { const p = (a * C + c) * B; for (let b = 0; b < B; b++) out[p + b] = L[q[p + b]]; } }
+    return out;
+  }
+  function packW(v, kind, d, n) { // rangement voulu par les programmes : matrices 4 × 4 pour les gros produits, pas quelconques sinon
+    const o = new v.constructor(n);
+    if (kind === 's') { const [D, S] = d; let k = 0; const go = (i, p) => { if (i === D.length) { o[p] = v[k++]; return; } if (i === D.length - 1 && S[i] === 1) { o.set(v.subarray(k, k + D[i]), p); k += D[i]; return; } for (let j = 0; j < D[i]; j++) go(i + 1, p + j * S[i]); }; go(0, 0); return o; }
+    const [O, I, K = 1] = d, O4 = Math.ceil(O / 4), I4 = Math.ceil(I / 4), so = kind === 'c' ? I * K : kind === 't' ? K : 1, si = kind === 'c' ? K : kind === 't' ? O * K : O;
+    for (let b = 0, w = 0; b < O4; b++) for (let k = 0; k < K; k++) for (let i = 0; i < I4 * 4; i++) for (let r = 0; r < 4; r++, w++) { const y = b * 4 + r; if (y < O && i < I) o[w] = v[y * so + i * si + k]; }
+    return o;
+  }
+  async function dSession(kind, tick) {
+    if (dses[kind]) return dses[kind]; const M = await unpack(kind), H = M.H, d = await gpuDevice(), h = half, F = h ? 2 : 4, G = GPUBufferUsage, P = JSON.parse(new TextDecoder().decode(M.raw.subarray(M.at + H.plan[0], M.at + H.plan[0] + H.plan[1])));
+    d.pushErrorScope('validation'); d.pushErrorScope('out-of-memory');
+    const B = P.B.map(n => d.createBuffer({ size: n * F, usage: G.STORAGE | G.COPY_DST | G.COPY_SRC })), W = d.createBuffer({ size: Math.max(256, P.wn * F), usage: G.STORAGE | G.COPY_DST }); let sent = 0;
+    for (const [src, k, info, off, n] of P.W) {
+      let v; if (typeof src === 'number') v = deq(M, H.T[src], h); else { v = h ? new Uint16Array(src.length) : new Float32Array(src.length); src.forEach((x, i) => { v[i] = h ? toHalf(x) : x; }); }
+      d.queue.writeBuffer(W, off * F, packW(v, k, info, n)); sent += n * F; if (sent > 24e6) { sent = 0; d.queue.submit([]); await d.queue.onSubmittedWorkDone(); }
+    }
+    const nd = P.D.length, u = new Uint32Array(64 * nd); P.D.forEach((x, i) => u.set(x[1], 64 * i)); const U = d.createBuffer({ size: u.byteLength, usage: G.UNIFORM | G.COPY_DST }); d.queue.writeBuffer(U, 0, u);
+    const pre = h ? 'enable f16;\nalias F = f16; alias V = vec4<f16>; alias M = mat4x4<f16>;\n' : 'alias F = f32; alias V = vec4<f32>; alias M = mat4x4<f32>;\n';
+    const L = await Promise.all(P.S.map(s => d.createComputePipelineAsync({ layout: 'auto', compute: { module: d.createShaderModule({ code: pre + s }), entryPoint: 'main' } })));
+    const bg = P.D.map(([s, , b], i) => d.createBindGroup({ layout: L[s].getBindGroupLayout(0), entries: [{ binding: 0, resource: { buffer: U, offset: 256 * i, size: 192 } }, ...b.map((t, j) => { const w = t < 0 ? P.W[-1 - t] : null; return { binding: j + 1, resource: w ? { buffer: W, offset: w[3] * F, size: w[4] * F } : { buffer: B[t] } }; })] }));
+    const oom = await d.popErrorScope(), bad = await d.popErrorScope(), ses = { P, B, W, U, L, bg, h, F, free() { [...B, W, U].forEach(b => b.destroy()); delete dses[kind]; } };
+    if (oom || bad) { ses.free(); throw new Error((oom ? 'memoire ' : 'gpu ') + (oom || bad).message); } return dses[kind] = ses;
+  }
+  async function dRun(kind, x, tick) { // x : valeurs normalisées [3, n, n]
+    const s = await dSession(kind), d = dev, { P, F } = s; let v = x; if (s.h) { v = new Uint16Array(x.length); for (let i = 0; i < x.length; i++) v[i] = toHalf(x[i]); }
+    d.pushErrorScope('validation'); d.pushErrorScope('out-of-memory'); d.queue.writeBuffer(s.B[P.inp[0]], 0, v); let i = 0;
+    for (let k = 0; k < P.cuts.length; k++) { // petits envois successifs : l'écran reste fluide et le système ne coupe pas le calcul
+      const e = d.createCommandEncoder(), q = e.beginComputePass(); for (; i < P.cuts[k]; i++) { const D = P.D[i]; q.setPipeline(s.L[D[0]]); q.setBindGroup(0, s.bg[i]); q.dispatchWorkgroups(D[3][0], D[3][1], D[3][2]); } q.end(); d.queue.submit([e.finish()]);
+      await d.queue.onSubmittedWorkDone(); if (!dev) throw new Error('gpu ' + lost); if (tick) tick((k + 1) / P.cuts.length);
+    }
+    const n = P.out[1] * F, R = d.createBuffer({ size: Math.ceil(n / 4) * 4, usage: GPUBufferUsage.MAP_READ | GPUBufferUsage.COPY_DST }), e = d.createCommandEncoder(); e.copyBufferToBuffer(s.B[P.out[0]], 0, R, 0, Math.ceil(n / 4) * 4); d.queue.submit([e.finish()]);
+    const oom = await d.popErrorScope(), bad = await d.popErrorScope(); if (oom || bad) { R.destroy(); throw new Error((oom ? 'memoire ' : 'gpu ') + (oom || bad).message); }
+    await R.mapAsync(GPUMapMode.READ); const b = R.getMappedRange().slice(0); R.unmap(); R.destroy(); if (!s.h) return new Float32Array(b);
+    const y = new Uint16Array(b), o = new Float32Array(P.out[1]); for (let j = 0; j < o.length; j++) { const w = y[j], ex = (w >> 10) & 31, m = w & 1023; o[j] = (w & 0x8000 ? -1 : 1) * (ex === 31 ? (m ? NaN : Infinity) : ex ? Math.pow(2, ex - 15) * (1 + m / 1024) : m * 5.9604644775390625e-8); } return o;
+  }
+  // Image d'essai dessinée par formule : l'appareil compare son résultat à la référence avant qu'on lui fasse confiance
+  function essai(n) {
+    const x = new Float32Array(3 * n * n); for (let j = 0, i = 0; j < n; j++) for (let k = 0; k < n; k++, i++) { const u = (k + 0.5) / n, v = (j + 0.5) / n, t = 0.03 * Math.sin(40 * u) * Math.sin(37 * v); let c = [0.55 + 0.2 * v, 0.65, 0.8 - 0.3 * v];
+      if (((u - 0.5) / 0.28) ** 2 + ((v - 0.95) / 0.42) ** 2 < 1) c = [0.15, 0.2, 0.45]; if (((u - 0.5) / 0.115) ** 2 + ((v - 0.37) / 0.15) ** 2 < 1) c = [0.85, 0.65, 0.5];
+      x[i] = (c[0] + t - 0.485) / 0.229; x[n * n + i] = (c[1] + t - 0.456) / 0.224; x[2 * n * n + i] = (c[2] + t - 0.406) / 0.225; } return x;
+  }
+  function ecart(kind, y, ref) { // écart moyen sur 16 × 16 cases
+    const n = Math.round(Math.sqrt(y.length)), e = Array.from({ length: 17 }, (_, i) => Math.floor(i * n / 16)); let a = Infinity, b = -Infinity, d = 0; if (kind !== 'sujet') for (const v of y) { if (v < a) a = v; if (v > b) b = v; }
+    for (let i = 0; i < 16; i++) for (let j = 0; j < 16; j++) { let s = 0; for (let p = e[i]; p < e[i + 1]; p++) for (let q = e[j]; q < e[j + 1]; q++) { const v = y[p * n + q]; s += kind === 'sujet' ? 1 / (1 + Math.exp(-v)) : (v - a) / (b - a); } d += Math.abs(s / ((e[i + 1] - e[i]) * (e[j + 1] - e[j])) - ref[16 * i + j]); }
+    return d / 256;
+  }
+  const chw = (px, n) => { const x = new Float32Array(3 * n); for (let i = 0, j = 0; i < n; i++, j += 4) { x[i] = (px[j] / 255 - 0.485) / 0.229; x[n + i] = (px[j + 1] / 255 - 0.456) / 0.224; x[2 * n + i] = (px[j + 2] / 255 - 0.406) / 0.225; } return x; };
+  const sain = d => { for (let i = 0; i < d.length; i += 97) if (!(d[i] === d[i]) || Math.abs(d[i]) > 1e6) throw new Error('nan'); return d; };
+  async function direct(kind, px, id, test) {
+    const say = t => p => post({ id, ev: 'stage', t, p }); const s = await dSession(kind);
+    if (test) { const n = Math.round(Math.sqrt(s.P.inp[1] / 3)), q = ecart(kind, sain(await dRun(kind, essai(n), say('essai'))), s.P.sig); if (!(q < 0.03)) throw new Error('essai ' + q.toFixed(3)); }
+    const t0 = Date.now(), d = sain(await dRun(kind, chw(px, px.length / 4), say(kind))), ms = Date.now() - t0; if (!keep) s.free(); return { d, ms };
+  }
+  self.onmessage = async e => {
+    const m = e.data;
+    try {
+      if (m.cmd === 'init') { base = m.base; pack = m.pack; cacheName = m.cache; keep = m.keep; cpu = m.engine === 'cpu'; return; }
+      if (m.cmd === 'missing') { post({ id: m.id, ok: await missing(m.kinds) }); return; }
+      if (m.cmd === 'install') { const left = await missing(m.kinds); dl = { done: 0, total: left > 0 ? left : 1 }; for (const k of m.kinds) for (const p of pack[k].parts) await part(p); const ok = new Set(); for (const k of Object.keys(pack)) for (const p of pack[k].parts) ok.add(new URL(p.f, base).href + '?h=' + p.h.slice(0, 16));
+        try { const c = await caches.open(cacheName); for (const q of await c.keys()) if (!ok.has(q.url)) await c.delete(q); } catch (e) { } dl = null; post({ id: m.id, ok: true }); return; }
+      if (m.cmd === 'run') {
+        post({ id: m.id, ev: 'stage', t: 'moteur' }); let d, ms;
+        if (m.engine === 'direct') { ep = 'webgpu'; ({ d, ms } = await direct(m.kind, m.px, m.id, m.test)); }
+        else { await engine(); const t0 = Date.now(); post({ id: m.id, ev: 'stage', t: m.kind }); d = await run(m.kind, m.px); ms = Date.now() - t0; }
+        const n = d.length; let out;
+        if (m.kind === 'sujet') { out = new Uint8Array(n); for (let i = 0; i < n; i++) out[i] = Math.round(255 / (1 + Math.exp(-d[i]))); }
+        else { let a = Infinity, b = -Infinity; for (let i = 0; i < n; i++) { if (d[i] < a) a = d[i]; if (d[i] > b) b = d[i]; } const k = 65535 / Math.max(1e-6, b - a); out = new Uint16Array(n); for (let i = 0; i < n; i++) out[i] = Math.round((d[i] - a) * k); }
+        post({ id: m.id, ok: out, ms, ep, half, gpu, engine: m.engine }, [out.buffer]);
+      }
+    } catch (err) { dl = null; post({ id: m.id, err: String(err && err.message || err) }); }
+  };
+}
+
+// ---------- côté application : activation, file d'attente, reprises en cas d'échec ----------
+const IA = { set: { on: false, lite: false, ...LS.get('encadreur.ia', {}) }, busy: '', prog: null, err: '', note: '', ep: '', left: null };
+const MOBILE = IS_IOS || /Android/.test(navigator.userAgent), IA_ID = IA_PACK ? IA_PACK.sujet.parts[0].h.slice(0, 8) + IA_PACK.profondeur.parts[0].h.slice(0, 8) : '';
+if (IA.set.id !== IA_ID) { IA.set.id = IA_ID; IA.set.eng = ''; IA.set.test = {}; } // nouvelle version des fichiers : on repart du premier moteur, à revérifier
+const iaSave = () => LS.set('encadreur.ia', IA.set);
+// '' si l'IA peut fonctionner ici, sinon la raison
+const iaEngines = () => WEBKIT ? ['direct'] : !HAS_GPU ? ['cpu'] : MOBILE ? ['direct', 'cpu'] : ['direct', 'ort', 'cpu'], iaEngine = () => { const L = iaEngines(); return L.includes(IA.set.eng) ? IA.set.eng : L[0]; };
+const iaCan = () => !IA_PACK ? 'pack' : !/^https?:$/.test(location.protocol) ? 'file' : typeof Worker !== 'function' || typeof WebAssembly !== 'object' || typeof DecompressionStream !== 'function' ? 'old' : WEBKIT && !HAS_GPU ? 'ios' : '';
+const iaOn = () => IA.set.on && !iaCan();
+const iaLite = () => !!IA.set.lite; // profondeur par l'IA, détourage rapide (téléphones à court de mémoire)
+// La dernière analyse a été coupée net (page tuée par manque de mémoire) : on passe en mode allégé, sans boucler
+(() => { const r = LS.get('encadreur.ia.run', null); if (!r) return; LS.set('encadreur.ia.run', null); if (r.k === 'sujet' && !IA.set.lite) { IA.set.lite = true; IA.note = 'crash'; iaSave(); } })();
+addEventListener('pagehide', () => LS.set('encadreur.ia.run', null));
+let _iaHid = false; // app mise en arrière-plan : iOS suspend la carte graphique, ce n'est pas une panne → on reprend au retour
+document.addEventListener('visibilitychange', () => { if (document.hidden) { _iaHid = true; LS.set('encadreur.ia.run', null); } else { const ph = curPhoto(); if (ph && (subWanted() || (S.tab === 'fx' && S.fxSub === 'blur'))) iaAuto(ph); } });
+
+let _iaW = null, _iaId = 0, _iaIdle = 0, _iaChain = Promise.resolve(); const _iaQ = new Map();
+function iaStop(err) { clearTimeout(_iaIdle); if (_iaW) { _iaW.terminate(); _iaW = null; } const q = [..._iaQ.values()]; _iaQ.clear(); q.forEach(x => x.rej(new Error(err || 'stop'))); }
+function iaWorker() {
+  if (_iaW) return _iaW;
+  const u = URL.createObjectURL(new Blob(['(' + iaWorkerMain + ')()'], { type: 'text/javascript' })), w = _iaW = new Worker(u); setTimeout(() => URL.revokeObjectURL(u), 10000);
+  w.onmessage = e => { const m = e.data;
+    if (m.ev === 'dl') { IA.prog = { done: m.done, total: m.total }; iaProg(); return; }
+    if (m.ev === 'stage') { const q = _iaQ.get(m.id); if (q && q.on) q.on(m.t, m.p); return; } if (m.ev === 'engine') { IA.ep = m.ep; return; } if (m.ev) return;
+    const q = _iaQ.get(m.id); if (!q) return; _iaQ.delete(m.id); m.err ? q.rej(new Error(m.err)) : q.res(m); };
+  w.onerror = e => { e.preventDefault && e.preventDefault(); if (_iaW === w) iaStop('worker ' + (e.message || '')); };
+  w.postMessage({ cmd: 'init', base: document.baseURI, pack: IA_PACK, cache: IA_CACHE, keep: !MOBILE, engine: iaEngine() });
+  return w;
+}
+const iaCall = (m, tr, on) => new Promise((res, rej) => { clearTimeout(_iaIdle); const id = ++_iaId; _iaQ.set(id, { res, rej, on }); try { iaWorker().postMessage({ ...m, id }, tr || []); } catch (e) { _iaQ.delete(id); rej(e); } });
+const iaRest = () => { clearTimeout(_iaIdle); _iaIdle = setTimeout(() => { if (!_iaQ.size) iaStop(); }, MOBILE ? 1500 : 60000); }; // rend la mémoire quand l'IA ne sert plus
+function iaProg() { const b = $('#iaBar'), t = $('#iaTxt'), p = IA.prog; if (!b || !p) return; b.style.width = Math.round(100 * p.done / Math.max(1, p.total)) + '%'; t.textContent = `${Math.round(p.done / 1e6)} / ${Math.round(p.total / 1e6)} Mo`; }
+async function iaInstall() {
+  if (IA.busy) return; IA.busy = 'dl'; IA.err = ''; IA.prog = { done: 0, total: IA_MB * 1e6 }; detectUI();
+  try {
+    await iaCall({ cmd: 'install', kinds: IA_KINDS }); IA.set.on = true; IA.left = 0; iaSave(); S.photos.forEach(p => { p.iaErr = ''; });
+    try { if (navigator.storage && navigator.storage.persist && !/Firefox/.test(navigator.userAgent)) navigator.storage.persist().catch(() => { }); } catch (e) { }
+  } catch (e) { IA.err = e.message === 'stop' ? '' : e.message; }
+  IA.busy = ''; IA.prog = null; iaRest(); detectUI(); baseKey = ''; invalidate();
+}
+async function iaCheck() { try { const r = await iaCall({ cmd: 'missing', kinds: IA_KINDS }); IA.left = r.ok; } catch (e) { IA.left = -1; } iaRest(); detectUI(); }
+async function iaRemove() { iaStop(); IA.set.on = false; IA.set.lite = false; iaSave(); IA.left = null; try { await caches.delete(IA_CACHE); } catch (e) { } S.photos.forEach(p => { freeCut(p); p.ia = null; p.iaP = null; p.iaErr = ''; }); baseKey = ''; invalidate(); detectUI(); toast('IA retirée de cet appareil'); }
+
+function squash(src, n) { // image ramenée à n × n (réductions successives par deux, sans crénelage)
+  let c = src, w = src.naturalWidth || src.width, h = src.naturalHeight || src.height;
+  while (w > 2.1 * n || h > 2.1 * n) { const W = w > 2.1 * n ? w / 2 : w, H = h > 2.1 * n ? h / 2 : h, t = mkCanvas(W, H); ctx2d(t).drawImage(c, 0, 0, t.width, t.height); if (c !== src) freeCanvas(c); c = t; w = t.width; h = t.height; }
+  const o = mkCanvas(n, n), g = o.getContext('2d', { willReadFrequently: true }); g.imageSmoothingQuality = 'high'; g.drawImage(c, 0, 0, n, n); if (c !== src) freeCanvas(c); const d = g.getImageData(0, 0, n, n).data; freeCanvas(o); return d;
+}
+const iaDone = ph => !!(ph.ia && ph.ia.d && (ph.ia.m || iaLite()));
+const iaNeed = ph => !!(iaOn() && ph && ph.prev && !ph.iaP && !ph.iaErr && !iaDone(ph) && IA.busy !== 'dl');
+const iaAuto = ph => { if (iaNeed(ph)) iaAnalyse(ph).catch(() => { }); };
+// Analyse complète d'une photo : profondeur d'abord (rapide), puis détourage du sujet. L'aperçu se met à jour à chaque étape.
+function iaAnalyse(ph, src) {
+  if (ph.iaP) return ph.iaP; if (iaDone(ph)) return Promise.resolve(ph.ia);
+  const fatal = /^(absent|reseau|corrompu|stop|src)$/, step0 = (t, p) => { if (t !== ph.iaBusy) { ph.iaBusy = t; detectUI(); } const e = $('#iaPct'); if (e && p != null) e.textContent = Math.round(100 * p) + ' %'; };
+  const take = async (kind, px) => { // essaie les moteurs dans l'ordre ; celui qui échoue n'est plus proposé sur cet appareil
+    for (;;) {
+      const engine = iaEngine(), test = engine === 'direct' && !(IA.set.test || {})[kind]; let t = 0;
+      const lim = new Promise((_, rej) => { t = setTimeout(() => { rej(new Error('delai')); iaStop('delai'); }, engine === 'cpu' ? 9e5 : 36e4); });
+      LS.set('encadreur.ia.run', { k: kind, t: Date.now() }); _iaHid = document.hidden;
+      try { const r = await Promise.race([iaCall({ cmd: 'run', kind, px, engine, test }, [], step0), lim]); if (test) { IA.set.test = { ...IA.set.test, [kind]: 1 }; iaSave(); } return r; } catch (e) {
+        if (_iaHid && MOBILE) { iaStop(); throw new Error('stop'); } const L = iaEngines(), next = L[L.indexOf(engine) + 1]; if (fatal.test(e.message) || !next || (next === 'cpu' && MOBILE && kind === 'sujet')) throw e;
+        console.warn(`IA : reprise avec le moteur « ${next} » —`, e.message); iaStop(); IA.set.eng = next; iaSave(); if (next === 'cpu') toast('La carte graphique n’a pas pu finir ce calcul : reprise sur le processeur (plus lent)');
+      } finally { clearTimeout(t); LS.set('encadreur.ia.run', null); }
+    }
+  };
+  const job = async () => {
+    const cv = src || ph.prev; if (!cv || !cv.width) throw new Error('src'); const I = ph.ia = ph.ia || { v: 0, ms: 0 }, full = !iaLite(); if (MOBILE) [LENS, RT, FX].forEach(e => e.release()); // laisse la mémoire graphique à l'IA
+    const p1 = I.d ? null : squash(cv, 518), p2 = I.m || !full ? null : squash(cv, 1024), step = r => { I.ep = r.ep; I.half = r.half; I.gpu = r.gpu; I.eng = r.engine; I.v++; I.ms += r.ms || 0; if (ph === curPhoto()) { baseKey = ''; invalidate(); } detectUI(); };
+    if (p1) { const r = await take('profondeur', p1); I.d = r.ok; step(r); }
+    if (p2) {
+      if (I.ep === 'wasm' && (MOBILE || (navigator.deviceMemory && navigator.deviceMemory < 4))) { IA.set.lite = true; IA.note = 'cpu'; iaSave(); } // trop lourd pour le processeur d'un téléphone
+      else try { const r = await take('sujet', p2); I.m = r.ok; step(r); } catch (e) { if (fatal.test(e.message) || !MOBILE) throw e; IA.set.lite = true; IA.note = 'gpu'; iaSave(); }
+    }
+    return I;
+  };
+  ph.iaErr = ''; ph.iaBusy = 'attente'; const run = _iaChain.then(job, job); _iaChain = run.catch(() => { });
+  ph.iaP = run.then(I => { ph.iaBusy = ''; ph.iaP = null; iaRest(); if (ph === curPhoto()) { baseKey = ''; invalidate(); } detectUI(); return I; }, e => { ph.iaBusy = ''; ph.iaP = null; ph.iaErr = e.message === 'src' || e.message === 'stop' ? '' : e.message || 'erreur'; iaRest(); detectUI(); throw e; });
+  detectUI(); return ph.iaP;
+}
+
 // ===================== fxpanel.js (onglet Filtres) =====================
 const FX_SUBS = [['presets', 'Filtres'], ['blur', 'Flou'], ['light', 'Lumière'], ['color', 'Couleur'], ['curves', 'Courbes'], ['hsl', 'TSL'], ['grade', 'Balance'], ['detail', 'Détail'], ['effects', 'Effets'], ['masks', 'Masques']];
 const RAINBOW = 'linear-gradient(90deg,hsl(0,85%,55%),hsl(60,85%,55%),hsl(120,85%,50%),hsl(180,85%,50%),hsl(240,85%,60%),hsl(300,85%,58%),hsl(360,85%,55%))';
@@ -2874,8 +3334,8 @@ const fmtK = v => (v > 0 ? '+' : '') + Math.round(v) + (Math.round(v) ? ` · ≈
 function renderFx() {
   const st = $('#fxSubtabs');
   st.innerHTML = FX_SUBS.map(([k, n]) => `<button data-sub="${k}" class="${k === S.fxSub ? 'on' : ''}">${n}</button>`).join('');
-  st.querySelectorAll('button').forEach(b => b.onclick = () => { S.fxSub = b.dataset.sub; setPicking(false); renderFx(); invalidate(); });
-  document.body.classList.toggle('focusing', S.fxSub === 'blur' && !!S.adj.blur && S.adj.blur.mode !== 'sub');
+  st.querySelectorAll('button').forEach(b => b.onclick = () => { S.fxSub = b.dataset.sub; S.pickTool = false; setPicking(false); renderFx(); invalidate(); });
+  document.body.classList.toggle('focusing', S.fxSub === 'blur' && !!S.adj.blur && (S.adj.blur.mode !== 'sub' || S.pickTool));
   const on = st.querySelector('.on'); if (on && st.scrollWidth > st.clientWidth) { const r = on.getBoundingClientRect(), r0 = st.getBoundingClientRect(); st.scrollLeft = Math.max(0, st.scrollLeft + r.left - r0.left - (r0.width - r.width) / 2); }
   const box = $('#fxBody'); box.innerHTML = '';
   switch (S.fxSub) {
@@ -3179,17 +3639,57 @@ function maskStatusHtml(ph) {
   if (ph.faceBusy) return '<div class="exif"><i class="spin"></i> Détection du sujet… (le premier chargement télécharge les modèles, ~16 Mo)</div>';
   if (ph.faceErr === 'file') return '<div class="callout">Le masque du sujet fonctionne avec l’app en ligne (GitHub Pages ou installée), pas avec le fichier index.html ouvert directement. Le pinceau libre reste utilisable.</div>';
   if (ph.faceErr) return '<div class="callout">Le modèle de détection n’a pas pu se charger. Connectez-vous à Internet pour le premier chargement, puis <button class="linkbtn" data-a="retry">réessayez</button>.</div>';
-  if (ph.face && ph.face.pm) return '<div class="exif">✓ Sujet détecté automatiquement — corrigez le masque au pinceau si besoin.</div>';
+  if (ph.face && ph.face.pm) return '<div class="exif">✓ Sujet détecté (mode rapide) — corrigez le masque au pinceau si besoin.</div>';
   return '<div class="exif">Analyse en attente…</div>';
+}
+// ---------- IA locale : activation, progression, état ----------
+const IA_ERR = {
+  absent: 'Les fichiers de l’IA (<b>ia-*.bin</b>) ne sont pas sur le site : ajoutez-les au dépôt GitHub, à côté de index.html.',
+  reseau: 'Téléchargement interrompu. Vérifiez la connexion : la reprise repart du dernier fichier complet.',
+  corrompu: 'Un fichier reçu est incomplet ou abîmé. Réessayez, ou renvoyez les fichiers <b>ia-*.bin</b> sur GitHub.',
+  delai: 'Calcul trop long sur cet appareil.', nogpu: 'La carte graphique n’est pas accessible depuis ce navigateur (WebGPU).',
+};
+const GPU_NAMES = { nvidia: 'NVIDIA', amd: 'AMD', intel: 'Intel', apple: 'Apple', qualcomm: 'Qualcomm', arm: 'ARM' };
+const IA_STAGE = { attente: 'Analyse en file d’attente…', moteur: 'Préparation…', essai: 'Vérification de la carte graphique (une seule fois)…', profondeur: 'Mesure de la profondeur…', sujet: 'Détourage du sujet…' };
+function iaCard(box, ph) {
+  const can = iaCan(), d = document.createElement('div'); if (can === 'pack') return; let h = '', cls = 'ia-card', btns = [];
+  const errH = e => IA_ERR[e] || (/^essai/.test(e) ? 'La carte graphique ne donne pas un résultat fiable avec cette IA : elle n’est pas utilisée.' : '') || `L’analyse a échoué sur cet appareil <small class="dim">(${esc(e.slice(0, 90))})</small>.`;
+  if (can === 'file') h = '<b>Détourage par IA</b><span>Disponible avec l’app en ligne (GitHub Pages ou installée), pas avec index.html ouvert directement.</span>';
+  else if (can === 'ios') h = '<b>Détourage par IA</b><span>Sur iPhone, iPad et Mac, il faut iOS 26 / macOS 26 ou plus récent (Safari y donne accès à la carte graphique). En attendant : détection rapide.</span>';
+  else if (can === 'old') h = '<b>Détourage par IA</b><span>Ce navigateur est trop ancien : mettez-le à jour (Chrome, Edge ou Safari 26 conseillés).</span>';
+  else if (IA.busy === 'dl') { h = `<b>Téléchargement de l’IA…</b><div class="bar"><i id="iaBar" style="width:0%"></i></div><span id="iaTxt">0 / ${IA_MB} Mo</span>`; btns = [['Annuler', () => iaStop()]]; }
+  else if (!IA.set.on) {
+    if (IA.left == null) { IA.left = -2; iaCheck(); }
+    const had = IA.left === 0;
+    h = `<b>Détourage par IA, sur votre appareil</b><span>Contour précis (cheveux, mains, objets tenus) et vraie profondeur, calculés par votre carte graphique. Vos photos ne sont envoyées nulle part.</span>${IA.err ? `<span class="err">${errH(IA.err)}</span>` : ''}`;
+    btns = [[had ? 'Activer l’IA' : `Activer l’IA · ${IA_MB} Mo, une seule fois`, () => iaInstall(), 'pri']]; if (had) btns.push(['Supprimer les fichiers', () => iaRemove()]);
+  } else if (!ph) h = '<b>IA activée</b><span>Ajoutez une photo : le sujet sera détouré automatiquement.</span>';
+  else if (ph.iaBusy) { h = `<span class="run"><i class="spin"></i> ${IA_STAGE[ph.iaBusy] || 'Analyse…'} <span id="iaPct"></span></span><span class="dim">${iaEngine() === 'cpu' || IA.ep === 'wasm' ? 'Sans carte graphique compatible (WebGPU), le calcul se fait sur le processeur : une minute environ.' : 'La première analyse est plus longue ; vous pouvez continuer à régler.'}</span>`; }
+  else if (ph.iaErr) { h = `<span class="err">${errH(ph.iaErr)}</span><span class="dim">En attendant : détection rapide.</span>`; btns = [['Réessayer', () => { ph.iaErr = ''; IA.set.eng = ''; iaSave(); iaAuto(ph); detectUI(); }]]; }
+  else if (ph.ia && ph.ia.d) {
+    const I = ph.ia, how = `${I.ep === 'webgpu' ? 'carte graphique ' + (GPU_NAMES[(I.gpu || '').split(' ')[0].toLowerCase()] || '') : 'processeur'} · ${fmtNum(Math.max(0.1, Math.round(I.ms / 100) / 10))} s`;
+    h = `<span class="ok">✓ ${I.m ? 'Sujet détouré et profondeur mesurée par l’IA' : 'Profondeur mesurée par l’IA, détourage rapide'}</span><span class="dim">${how}${I.m && ph.cut && ph.cut.empty ? ' · aucun sujet net trouvé : essayez Point ou Bande' : ''}</span>`;
+    if (!I.m) { if (IA.note) h += `<span class="dim">${{ crash: 'Le détourage précis avait saturé la mémoire de l’appareil : mode allégé.', cpu: 'Détourage précis réservé aux appareils avec WebGPU (iPhone : iOS 26).', gpu: 'Le détourage précis n’a pas abouti sur cet appareil : mode allégé.' }[IA.note]}</span>`; btns = [['Essayer le détourage précis', () => { IA.set.lite = false; IA.note = ''; iaSave(); iaAuto(ph); detectUI(); }]]; }
+  } else h = '<span class="run">IA prête.</span>';
+  d.className = cls; d.innerHTML = `<div class="ia-t">${h}</div>`;
+  if (IA.set.on && !IA.busy && !can) { const x = document.createElement('button'); x.className = 'linkbtn dim ia-off'; x.textContent = 'Désactiver l’IA'; x.onclick = () => { IA.set.on = false; IA.left = null; iaSave(); iaStop(); S.photos.forEach(p => { if (p !== curPhoto()) freeCut(p); p.ia = null; p.iaErr = ''; }); if (ph) freeCut(ph); baseKey = ''; invalidate(); renderFx(); }; d.querySelector('.ia-t').appendChild(x); }
+  if (btns.length) { const r = document.createElement('div'); r.className = 'row-btns'; btns.forEach(([t, fn, c]) => { const b = document.createElement('button'); b.className = 'btn ' + (c || 'sec'); b.textContent = t; b.onclick = fn; r.appendChild(b); }); d.appendChild(r); }
+  box.appendChild(d); if (IA.busy === 'dl') iaProg();
+}
+// État du sujet : carte IA, complétée par la détection rapide quand elle sert
+function subjectStatus(box, ph) {
+  needSubject(ph); iaCard(box, ph);
+  if (!ph || (iaOn() && !iaLite() && !ph.iaErr)) return;
+  if (ph.face && ph.face.pm && iaOn()) return;
+  box.insertAdjacentHTML('beforeend', maskStatusHtml(ph)); const rb = box.querySelector('[data-a=retry]'); if (rb) rb.onclick = () => startDetect(ph, true);
 }
 function fxMasksUI(box) {
   const ph = curPhoto(), zone = S.maskSub === 'zone';
-  if (ph && !ph.face && !ph.faceErr && !zone) startDetect(ph);
   const seg = document.createElement('div'); seg.className = 'seg2';
   seg.innerHTML = [['sub', 'Sujet'], ['bg', 'Arrière-plan'], ['zone', 'Pinceau']].map(([k, n]) => `<button data-m="${k}" class="${S.maskSub === k ? 'on' : ''}">${n}</button>`).join('');
   seg.querySelectorAll('button').forEach(b => b.onclick = () => { S.maskSub = b.dataset.m; S.maskTool = ''; renderFx(); invalidate(); });
   box.appendChild(seg);
-  if (!zone) { box.insertAdjacentHTML('beforeend', maskStatusHtml(ph)); const rb = box.querySelector('[data-a=retry]'); if (rb) rb.onclick = () => startDetect(ph, true); }
+  if (!zone) subjectStatus(box, ph);
   else box.insertAdjacentHTML('beforeend', '<p class="note" style="margin:6px 0 2px">Peignez une zone (visage, vêtement, ciel…) puis réglez-la : éclaircir / assombrir (dodge & burn), saturation, température.</p>');
   const loc = (k, l, mn = -100, mx = 100, trk = '') => fxRange(box, l, () => S.adj[k], v => { S.adj[k] = v; S.adj.locFx = false; }, mn, mx, 1, /Temp$/.test(k) ? 'k' : '', 0, trk);
   if (S.maskSub === 'sub') { loc('lsExp', 'Exposition du sujet'); loc('lsTemp', 'Température du sujet', -100, 100, TEMP_TRK); }
@@ -3202,10 +3702,10 @@ function fxMasksUI(box) {
   d.querySelectorAll('button').forEach(b => b.onclick = () => { S.maskTool = b.dataset.t; if (S.maskTool && !S.showMask) S.showMask = true; renderFx(); invalidate(); });
   box.appendChild(d);
   if (S.maskTool) fxRange(box, 'Taille du pinceau', () => S.maskBrush, v => { S.maskBrush = v; }, 5, 100, 1, '', 35);
-  const list = zone ? 'zoneEdits' : 'subEdits', bump = () => { ph[list + 'V'] = (ph[list + 'V'] || 0) + 1; invalidate(); renderFx(); };
+  const list = zone ? 'zoneEdits' : 'subEdits', bump = () => { ph[list + 'V'] = (ph[list + 'V'] || 0) + 1; commit(); invalidate(); renderFx(); };
   if (ph && (ph[list] || []).length) fxBtns(box, [['Annuler le dernier trait', () => { ph[list].pop(); bump(); }], [zone ? 'Effacer la zone' : 'Revenir à l’automatique', () => { ph[list] = []; bump(); }]]);
   if (S.maskTool) box.insertAdjacentHTML('beforeend', '<p class="note" style="margin-top:8px">Un doigt peint ; zoomez et déplacez-vous à deux doigts.</p>');
-  if (S.maskSub === 'bg') { box.insertAdjacentHTML('beforeend', '<p class="note" style="margin-top:8px">Pour flouter l’arrière-plan (bokeh, profondeur, déformations) : <button class="linkbtn" data-a="toblur">onglet Flou</button>. Il utilise ce même masque.</p>'); box.querySelector('[data-a=toblur]').onclick = () => { S.fxSub = 'blur'; renderFx(); invalidate(); }; }
+  if (S.maskSub === 'bg') { box.insertAdjacentHTML('beforeend', '<p class="note" style="margin-top:8px">Pour flouter l’arrière-plan : <button class="linkbtn" data-a="toblur">onglet Flou</button>. Il utilise ce même masque.</p>'); box.querySelector('[data-a=toblur]').onclick = () => { S.fxSub = 'blur'; renderFx(); invalidate(); }; }
   const keys = S.maskSub === 'sub' ? ['lsExp', 'lsTemp'] : S.maskSub === 'bg' ? ['lbExp', 'lbSat', 'lbTemp'] : ZONE_KEYS;
   fxResetBtn(box, 'Réinitialiser ce masque', () => { keys.forEach(k => { S.adj[k] = 0; }); });
 }
@@ -3233,39 +3733,46 @@ const SHAPE_SVG = {
 const blurState = () => S.adj.blur || (S.adj.blur = normBlur());
 // Point / bande : la première mise au point se place sur le visage détecté (sinon au centre)
 function focusOnFace(ph, B) {
-  if (B.mode === 'sub' || B.fx !== 0.5 || B.fy !== 0.5 || !ph || !ph.face || !ph.face.faces || !ph.face.faces.length) return;
-  const F = faceFrame(ph.face.faces[0], 1, 1); B.fx = clamp(F.c[0], 0, 1); B.fy = clamp(F.c[1], 0, 1);
+  if (B.mode === 'sub' || B.fx !== 0.5 || B.fy !== 0.5 || !ph) return;
+  if (ph.face && ph.face.faces && ph.face.faces.length) { const F = faceFrame(ph.face.faces[0], 1, 1); B.fx = clamp(F.c[0], 0, 1); B.fy = clamp(F.c[1], 0, 1); return; }
+  const C = ph.ia && ph.ia.m ? cutOf(ph) : null; if (!C || C.empty) return; // sans visage repéré : le haut du sujet détouré (la tête, en général)
+  const row = y => { let n = 0, s = 0; for (let x = 0; x < C.w; x++) if (C.a[y * C.w + x] > 128) { n++; s += x; } return n > 3 ? s / n : -1; }; let t = 0, b = C.h - 1; while (t < b && row(t) < 0) t++; while (b > t && row(b) < 0) b--; const y = Math.round(t + 0.12 * (b - t)), x = row(y);
+  if (x >= 0) { B.fx = (x + 0.5) / C.w; B.fy = (y + 0.5) / C.h; }
 }
 function fxBlurUI(box) {
-  const ph = curPhoto(), B = blurState(), line = B.def === 'zoom' || B.def === 'motion';
-  if (ph && B.mode === 'sub' && !ph.face && !ph.faceErr) startDetect(ph);
+  const ph = curPhoto(), B = blurState(), line = B.def === 'zoom' || B.def === 'motion', real = realDepth(ph), sub = B.mode === 'sub';
   const set = (k, v) => { B[k] = v; }, rng = (k, l, mn = 0, mx = 100, step = 1, kind = '') => fxRange(box, l, () => B[k], v => set(k, v), mn, mx, step, kind, BLUR0[k]);
-  box.insertAdjacentHTML('beforeend', `<div class="sec-h" style="margin:2px 0 6px">Flou d’objectif <small class="dim">profondeur simulée</small></div>
+  if (!LENS.ok()) box.insertAdjacentHTML('beforeend', '<div class="callout">Le flou demande WebGL 2, indisponible sur ce navigateur : mettez-le à jour ou activez l’accélération matérielle.</div>');
+  if (sub) subjectStatus(box, ph); else { if (B.mode === 'point' && B.real) iaAuto(ph); iaCard(box, ph); }
+  box.insertAdjacentHTML('beforeend', `<div class="sec-h" style="margin:10px 0 6px">Rendus prêts <small class="dim">${real ? 'profondeur réelle (IA)' : 'profondeur simulée'}</small></div>
     <div class="chips wrap" id="blurPre">${BLUR_PRESETS.map(([n], i) => `<button class="chip" data-p="${i}">${n}</button>`).join('')}</div>`);
   box.querySelectorAll('#blurPre [data-p]').forEach(b => b.onclick = () => {
-    const pr = BLUR_PRESETS[+b.dataset.p][1]; S.adj.blur = normBlur({ ...BLUR0, fx: B.fx, fy: B.fy, ...pr }); focusOnFace(ph, S.adj.blur); commit(); fxChanged(); renderFx();
+    const pr = BLUR_PRESETS[+b.dataset.p][1]; S.adj.blur = normBlur({ ...BLUR0, fx: B.fx, fy: B.fy, pick: B.pick, edge: B.edge, real: pr.mode === 'sub' ? B.real : true, ...pr }); focusOnFace(ph, S.adj.blur); commit(`Flou « ${BLUR_PRESETS[+b.dataset.p][0]} »`); fxChanged(); renderFx();
     toast(`Flou « ${BLUR_PRESETS[+b.dataset.p][0]} »`);
   });
   // mise au point
   const seg = document.createElement('div'); seg.className = 'ctl';
   seg.innerHTML = `<div class="ctl-h"><label>Mise au point</label></div><div class="seg2">${[['sub', 'Sujet (auto)'], ['point', 'Point'], ['band', 'Bande']].map(([k, n]) => `<button data-m="${k}" class="${B.mode === k ? 'on' : ''}">${n}</button>`).join('')}</div>`;
-  seg.querySelectorAll('button').forEach(b => b.onclick = () => { B.mode = b.dataset.m; focusOnFace(ph, B); commit(); fxChanged(); renderFx(); });
+  seg.querySelectorAll('button').forEach(b => b.onclick = () => { B.mode = b.dataset.m; S.pickTool = false; focusOnFace(ph, B); commit(); fxChanged(); renderFx(); });
   box.appendChild(seg);
-  if (B.mode === 'sub') {
-    const empty = ph && ph.dep && ph.dep.empty && ph.depKey && ph.depKey.startsWith('sub|');
-    box.insertAdjacentHTML('beforeend', empty ? '<div class="callout">Aucune personne détectée sur cette photo : choisissez <b>Point</b> ou <b>Bande</b> pour placer la zone nette.</div>' : maskStatusHtml(ph).replace('Sujet détecté automatiquement — corrigez le masque au pinceau si besoin.', 'Sujet net, fond flou. Contours à corriger dans Masques (pinceau) si besoin.'));
-    const rb = box.querySelector('[data-a=retry]'); if (rb) rb.onclick = () => startDetect(ph, true);
-  } else box.insertAdjacentHTML('beforeend', `<p class="note" style="margin:4px 0 2px">Touchez ou faites glisser sur la photo pour placer la ${B.mode === 'band' ? 'bande' : 'zone'} nette${B.mode === 'band' ? ' (effet miniature / tilt-shift)' : ''}.</p>`);
+  if (sub) {
+    const R = ph && ph.ia && ph.ia.m && ph.ia.d ? regionsOf(ph) : null;
+    if (R && (R.big.length > 1 || B.pick)) { const d = document.createElement('div'); d.className = 'ctl'; const on = S.pickTool || B.pick;
+      d.innerHTML = `<div class="ctl-h"><label>Sujets nets</label></div><div class="seg"><button data-k="0" class="${on ? '' : 'on'}">Tous</button><button data-k="1" class="${on ? 'on' : ''}">Un seul : ${S.pickTool ? 'touchez-le sur la photo' : B.pick ? 'en changer' : 'le choisir'}</button></div>`;
+      d.querySelectorAll('button').forEach(b => b.onclick = () => { if (b.dataset.k === '1') S.pickTool = true; else { S.pickTool = false; if (B.pick) { B.pick = null; commit(); } } fxChanged(); renderFx(); }); box.appendChild(d); }
+  } else box.insertAdjacentHTML('beforeend', `<p class="note" style="margin:4px 0 2px">${B.mode === 'band' ? 'Touchez ou faites glisser sur la photo pour placer la bande nette (effet miniature / tilt-shift).' : real ? 'Touchez ce qui doit être net : la mise au point se fait à <b>sa distance réelle</b>, le reste devient flou selon son éloignement.' : 'Touchez ou faites glisser sur la photo pour placer la zone nette.'}</p>`);
   rng('amt', 'Quantité de flou');
-  rng('depth', 'Profondeur <small class="dim">faible : fond uniforme · élevée : flou progressif</small>');
-  if (B.mode !== 'sub') rng('zone', B.mode === 'band' ? 'Hauteur de la bande nette' : 'Taille de la zone nette');
+  if (real) rng('prog', 'Progression <small class="dim">faible : fond uniforme · élevée : selon la distance</small>'); else rng('depth', 'Profondeur <small class="dim">faible : fond uniforme · élevée : flou progressif</small>');
+  if (!sub) rng('zone', B.mode === 'band' ? 'Hauteur de la bande nette' : real ? 'Profondeur de la zone nette' : 'Taille de la zone nette');
+  if (sub) { rng('edge', 'Contour du sujet <small class="dim">élargi ↔ resserré</small>', -100, 100); if (real) fxToggle(box, 'Garder tout le sujet net <small class="dim">sinon : flou selon la distance au visage</small>', () => B.all, v => { B.all = v; if (!v && ph && !ph.face && !ph.faceErr) startDetect(ph); }); }
+  else if (B.mode === 'point' && iaOn()) fxToggle(box, 'Utiliser la vraie profondeur <small class="dim">sinon : zone ronde</small>', () => B.real, v => { B.real = v; renderFx(); });
   // formes de bokeh
   const sh = document.createElement('div'); sh.className = 'ctl';
   sh.innerHTML = `<div class="ctl-h"><label>Forme du bokeh${line ? ' <small class="dim">sans effet avec Zoom / Mouvement</small>' : ''}</label></div>
     <div class="shapes${line ? ' dimmed' : ''}">${BLUR_SHAPES.map(([k, n]) => `<button data-s="${k}" class="shape ${B.shape === k ? 'on' : ''}"><svg viewBox="0 0 24 24">${SHAPE_SVG[k]}</svg><span>${n}</span></button>`).join('')}</div>`;
   sh.querySelectorAll('[data-s]').forEach(b => b.onclick = () => { B.shape = b.dataset.s; if (line) B.def = 'none'; commit(); fxChanged(); renderFx(); });
   box.appendChild(sh);
-  rng('boost', 'Éclat du bokeh <small class="dim">hautes lumières</small>');
+  rng('boost', 'Éclat du bokeh <small class="dim">points lumineux</small>');
   // déformations
   const df = document.createElement('div'); df.className = 'ctl';
   df.innerHTML = `<div class="ctl-h"><label>Déformation du flou</label></div><div class="chips wrap">${BLUR_DEFS.map(([k, n]) => `<button class="chip ${B.def === k ? 'on' : ''}" data-d="${k}">${n}</button>`).join('')}</div>`;
@@ -3273,9 +3780,11 @@ function fxBlurUI(box) {
   box.appendChild(df);
   if (B.def !== 'none') rng('defK', 'Intensité de la déformation');
   if (B.def === 'motion') rng('angle', 'Direction du mouvement', -90, 90, 1, 'deg');
-  rng('grain', 'Grain dans le flou <small class="dim">rendu plus naturel</small>');
+  rng('grain', 'Grain dans le flou <small class="dim">se fond avec le grain du sujet</small>');
   fxToggle(box, 'Afficher la profondeur <small class="dim">bleu = flou</small>', () => S.showDepth, v => { S.showDepth = v; });
-  box.insertAdjacentHTML('beforeend', `<p class="note" style="margin-top:8px">${{ none: 'Rond, bulle, lamelles, cœur ou étoile : la forme se voit surtout sur les points lumineux du fond.', cateye: 'Œil de chat : les bokehs deviennent des amandes vers les bords, comme les grandes ouvertures.', swirl: 'Tourbillon : flou qui tourne autour du centre (objectifs anciens type Helios).', anamorph: 'Anamorphique : bokehs ovales verticaux, rendu cinéma.', zoom: 'Zoom : traînées qui partent du centre, sujet net.', motion: 'Mouvement : filé directionnel derrière un sujet net.' }[B.def]} Le flou est simulé (pas de vraie carte de profondeur) : vérifiez les contours en zoomant.</p>`);
+  const defTxt = { cateye: 'Œil de chat : les bokehs deviennent des amandes vers les bords, comme les grandes ouvertures.', swirl: 'Tourbillon : flou qui tourne autour du centre (objectifs anciens type Helios).', anamorph: 'Anamorphique : bokehs ovales verticaux, rendu cinéma.', zoom: 'Zoom : traînées qui partent du centre, sujet net.', motion: 'Mouvement : filé directionnel derrière un sujet net.' }[B.def];
+  box.insertAdjacentHTML('beforeend', `<p class="note" style="margin-top:8px">${defTxt ? defTxt + ' ' : ''}${sub ? 'Un détail mal détouré ? <button class="linkbtn" data-a="tomask">Corrigez-le au pinceau</button> : ajouter ou retirer du sujet.' : ''}</p>`);
+  const tm = box.querySelector('[data-a=tomask]'); if (tm) tm.onclick = () => { S.fxSub = 'masks'; S.maskSub = 'sub'; S.showMask = true; S.pickTool = false; renderFx(); invalidate(); };
   fxResetBtn(box, 'Retirer le flou', () => { S.adj.blur = normBlur({ fx: B.fx, fy: B.fy }); });
 }
 
@@ -3316,14 +3825,21 @@ function detectUI() { if (S.tab === 'rt') renderRt(); else if (S.tab === 'fx' &&
 function startDetect(ph, force) {
   if (!ph || ph.faceBusy || (ph.face && !force)) return;
   ph.faceBusy = true; ph.faceErr = ''; detectUI();
-  ensureFace(ph).then(() => { ph.faceBusy = false; ph.subM = ph.bok = ph.maskOv = null; baseKey = ''; invalidate(); detectUI(); })
+  ensureFace(ph).then(() => { ph.faceBusy = false; ph.maskOv = null; ph.dl = null; baseKey = ''; invalidate(); detectUI(); })
     .catch(e => { ph.faceBusy = false; ph.faceErr = e && e.message === 'file' ? 'file' : 'load'; detectUI(); });
 }
+// Sujet et profondeur : IA si elle est activée, sinon (ou en secours, ou en mode allégé) détection rapide
+function needSubject(ph) {
+  if (!ph) return; iaAuto(ph); const quick = !iaOn() || iaLite() || ph.iaErr;
+  if (!ph.face && !ph.faceErr && quick) startDetect(ph);
+}
+const subWanted = () => { const B = S.adj.blur; return SUB_KEYS.some(k => +S.adj[k]) || (blurOn(S.adj) && B.mode === 'sub'); };
 // Image de base de l'aperçu : retouche (visage, cheveux, masques) puis flou d'objectif, chacun mis en cache
 function procBase(ph) {
-  const rtNeed = rtOn(S.rt, ph), bl = blurOn(S.adj);
+  const rtNeed = rtOn(S.rt, ph), bl = blurOn(S.adj), face = rtWarpOn(rtEff(S.rt)) || rtLocalOn(rtEff(S.rt));
   if (!rtNeed && !bl) return ph.prev;
-  if (!ph.face && (rtNeed || S.adj.blur.mode === 'sub')) startDetect(ph);
+  if (!ph.face && !ph.faceErr && face) startDetect(ph);
+  if (subWanted()) needSubject(ph); else if (bl && S.adj.blur.mode === 'point' && S.adj.blur.real) iaAuto(ph);
   let base = ph.prev;
   if (rtNeed) {
     const key = rtKeyOf(ph);
@@ -3337,7 +3853,7 @@ function procBase(ph) {
   if (!bl) return base;
   const lk = blurKey(ph) + '|' + (base.__k || 'p');
   if (ph.lensKey === lk && ph.lensCv) return ph.lensCv;
-  const out = lensApply(ph, base, ph.lensCv, 96);
+  const out = lensApply(ph, base, ph.lensCv, 6, ph.prev);
   if (out === base) return base;
   out.__k = uid(); ph.lensCv = out; ph.lensKey = lk; return out;
 }
@@ -3391,14 +3907,14 @@ function renderRt() {
         b.onclick = () => { S.rt.off[k] = !S.rt.off[k]; commit(); invalidate(); renderRt(); }; t.appendChild(b); });
       box.appendChild(t);
       box.insertAdjacentHTML('beforeend', '<p class="note">La forme du visage n’est jamais modifiée automatiquement. Chaque réglage reste ajustable dans Peau, Yeux, Bouche ; le bouton Comparer (en haut) montre l’avant / après.</p>');
-      btnRow([['Réinitialiser le visage', () => { RT_FACE_KEYS.forEach(k => { S.rt[k] = RT0[k]; }); S.rt.auto = ''; S.rt.autoAmt = 100; if (ph) ph.spots = []; commit(); invalidate(); renderRt(); }]]);
+      btnRow([['Réinitialiser le visage', () => { RT_FACE_KEYS.forEach(k => { S.rt[k] = RT0[k]; }); S.rt.auto = ''; S.rt.autoAmt = 100; if (ph) ph.spots = []; commit('Visage réinitialisé'); invalidate(); renderRt(); }]]);
       break;
     }
     case 'skin':
       offT('skin', 'Retouche de la peau'); sl(RT_SL.skin);
       tool('Correcteur d’imperfections (touchez les boutons sur la photo)', [['', 'Désactivé'], ['heal', 'Activé']]);
       if (S.rtTool === 'heal') fxRange(box, 'Taille du correcteur', () => S.rtSpot, v => { S.rtSpot = v; }, 5, 100, 1, '', 30);
-      btnRow([['Annuler le dernier point', () => { if (ph && ph.spots && ph.spots.length) { ph.spots.pop(); invalidate(); } }], ['Effacer les points', () => { if (ph) { ph.spots = []; invalidate(); } }]]);
+      btnRow([['Annuler le dernier point', () => { if (ph && ph.spots && ph.spots.length) { ph.spots.pop(); commit(); invalidate(); } }], ['Effacer les points', () => { if (ph) { ph.spots = []; commit(); invalidate(); } }]]);
       break;
     case 'eyes': offT('eyes', 'Retouche des yeux'); sl(RT_SL.eyes); sw('Teinte des iris', 'irisC');
       box.insertAdjacentHTML('beforeend', '<div class="sec-h" style="margin-top:14px">Morphologie <small>modifie le visage, à doser</small></div>'); sl(RT_SL.eyesShape); break;
@@ -3412,7 +3928,7 @@ function renderRt() {
       hs('hairTol', 'Sensibilité à la couleur'); hs('hairExt', 'Étendue (courts ↔ longs)');
       tool('Pinceau', [['', 'Désactivé'], ['add', 'Ajouter'], ['erase', 'Effacer']]);
       if (S.rtTool === 'add' || S.rtTool === 'erase') fxRange(box, 'Taille du pinceau', () => S.rtBrush, v => { S.rtBrush = v; }, 5, 100, 1, '', 35);
-      btnRow([['Annuler le dernier trait', () => { if (ph && ph.hairEdits && ph.hairEdits.length) { ph.hairEdits.pop(); ph.hairEditsV = (ph.hairEditsV || 0) + 1; invalidate(); } }], ['Repartir de l’automatique', () => { if (ph) { ph.hairEdits = []; ph.hairEditsV = (ph.hairEditsV || 0) + 1; invalidate(); } }]]);
+      btnRow([['Annuler le dernier trait', () => { if (ph && ph.hairEdits && ph.hairEdits.length) { ph.hairEdits.pop(); ph.hairEditsV = (ph.hairEditsV || 0) + 1; commit(); invalidate(); } }], ['Repartir de l’automatique', () => { if (ph) { ph.hairEdits = []; ph.hairEditsV = (ph.hairEditsV || 0) + 1; commit(); invalidate(); } }]]);
       break;
     }
     case 'hcolor': offT('hair', 'Retouche des cheveux'); sw('Couleur', 'hairC'); sl(RT_SL.hcolor); box.insertAdjacentHTML('beforeend', '<p class="note">Sur des cheveux foncés, montez « Éclaircir » pour que la couleur ressorte.</p>'); break;
@@ -3445,7 +3961,7 @@ function activeTool() {
   if (S.tab === 'rt' && S.rtTool) return S.rtTool === 'heal' ? 'heal' : 'hair';
   if (S.tab === 'fx' && S.fxTool === 'wb') return 'wb';
   if (S.tab === 'fx' && S.fxSub === 'masks' && S.maskTool) return S.maskSub === 'zone' ? 'zone' : 'sub';
-  if (S.tab === 'fx' && S.fxSub === 'blur' && S.adj.blur && S.adj.blur.mode !== 'sub') return 'focus';
+  if (S.tab === 'fx' && S.fxSub === 'blur' && S.adj.blur) return S.adj.blur.mode !== 'sub' ? 'focus' : S.pickTool ? 'pick' : '';
   return '';
 }
 function rtPointerDown(e) {
@@ -3454,24 +3970,26 @@ function rtPointerDown(e) {
   const ph = curPhoto(), md = Math.max(ph.w, ph.h), sc = Math.min(ph.w, ph.h) / md;
   if (t === 'wb') { pickWhiteBalance(ph, q); return true; }
   if (t === 'focus') { focusDrag = true; setFocus(q); return true; }
-  if (t === 'heal') { (ph.spots = ph.spots || []).push({ x: q[0], y: q[1], r: (0.003 + S.rtSpot / 100 * 0.022) * sc }); invalidate(); return true; }
+  if (t === 'pick') { if (!(ph.ia && ph.ia.d) || regionAt(ph, q) < 0) { toast('Aucun sujet détecté à cet endroit'); return true; } S.adj.blur.pick = q.slice(); S.pickTool = false; commit(); invalidate(); renderFx(); return true; }
+  if (t === 'heal') { rtStroke = { t, pts: [q], r: (0.003 + S.rtSpot / 100 * 0.022) * sc }; invalidate(); return true; } // posé au lever du doigt (un pincement ne laisse pas de point)
   const size = t === 'hair' ? S.rtBrush : S.maskBrush, mode = t === 'hair' ? S.rtTool : S.maskTool;
   rtStroke = { t, m: mode, r: (0.006 + size / 100 * 0.06) * sc, pts: [q] }; invalidate(); return true;
 }
 function rtCancelStroke() { rtStroke = null; focusDrag = false; invalidate(); }
 function rtPointerMove(e) {
   if (focusDrag) { const q = rtToPhoto(e); if (q) setFocus(q); return true; }
-  if (!rtStroke) return false; const q = rtToPhoto(e); if (!q) return true;
+  if (!rtStroke) return false; const q = rtToPhoto(e); if (!q) return true; if (rtStroke.t === 'heal') { rtStroke.pts = [q]; invalidate(); return true; }
   const l = rtStroke.pts[rtStroke.pts.length - 1]; if (Math.hypot(q[0] - l[0], q[1] - l[1]) > rtStroke.r * 0.3) { rtStroke.pts.push(q); invalidate(); }
   return true;
 }
 function rtPointerUp() {
   if (focusDrag) { focusDrag = false; commit(); return true; }
   if (!rtStroke) return false; const ph = curPhoto(), st = rtStroke; rtStroke = null;
-  if (ph) {
+  if (ph && st.t === 'heal') { (ph.spots = ph.spots || []).push({ x: st.pts[0][0], y: st.pts[0][1], r: st.r }); commit(); }
+  else if (ph) {
     const { t, ...e } = st, list = t === 'hair' ? 'hairEdits' : t === 'sub' ? 'subEdits' : 'zoneEdits', ver = list + 'V';
     (ph[list] = ph[list] || []).push(e); ph[ver] = (ph[ver] || 0) + 1;
-    if (t !== 'hair') { ph.bok = null; if (S.tab === 'fx') renderFx(); }
+    commit(); if (t !== 'hair' && S.tab === 'fx') renderFx();
   }
   invalidate(); return true;
 }
@@ -3506,7 +4024,8 @@ function rtOverlay(g, L, s) {
   if (!onRt && !onMask) return;
   if (onRt && S.rtShowHair && ph.rtm) { const ov = ph.hairOv || (ph.hairOv = hairOverlay(ph.rtm)), R = ph.rtm.rect; g.drawImage(ov, (p.x + R[0] * p.w) * s, (p.y + R[1] * p.h) * s, R[2] * p.w * s, R[3] * p.h * s); }
   if (onMask && S.showMask) { const ov = maskOverlay(ph); if (ov) g.drawImage(ov, p.x * s, p.y * s, p.w * s, p.h * s); }
-  if (rtStroke) {
+  if (rtStroke && rtStroke.t === 'heal') { const q = rtStroke.pts[0], md = Math.max(p.w, p.h); g.save(); g.strokeStyle = '#fff'; g.lineWidth = 2; g.beginPath(); g.arc((p.x + q[0] * p.w) * s, (p.y + q[1] * p.h) * s, rtStroke.r * md * s, 0, 7); g.stroke(); g.restore(); }
+  else if (rtStroke) {
     const md = Math.max(p.w, p.h), add = rtStroke.m !== 'erase'; g.save();
     g.strokeStyle = rtStroke.t === 'zone' ? (add ? 'rgba(80,230,140,.55)' : 'rgba(255,255,255,.45)') : add ? 'rgba(255,60,110,.55)' : 'rgba(80,200,255,.55)';
     g.lineWidth = rtStroke.r * md * 2 * s; g.lineCap = 'round'; g.lineJoin = 'round';
@@ -3523,6 +4042,10 @@ function blurOverlay(g, ph, p, s) {
   const M = Math.max(p.w, p.h) * s, Z = (0.03 + 0.42 * B.zone / 100) * M, R = (0.006 + 0.5 * Math.pow(B.depth / 100, 1.5)) * M;
   const cx = (p.x + B.fx * p.w) * s, cy = (p.y + B.fy * p.h) * s, k = Math.max(1, g.canvas.width / 1200);
   g.save(); g.beginPath(); g.rect(p.x * s, p.y * s, p.w * s, p.h * s); g.clip();
+  if (B.mode === 'point' && realDepth(ph)) { // vraie profondeur : simple viseur (la zone nette suit la distance, pas un cercle)
+    const r = 0.035 * M, c = r * 0.45; g.lineWidth = 2 * k; g.strokeStyle = '#ffd38f'; g.shadowColor = 'rgba(0,0,0,.7)'; g.shadowBlur = 4 * k; g.beginPath();
+    [[-1, -1], [1, -1], [1, 1], [-1, 1]].forEach(([a, b]) => { g.moveTo(cx + a * r, cy + b * (r - c)); g.lineTo(cx + a * r, cy + b * r); g.lineTo(cx + a * (r - c), cy + b * r); }); g.stroke(); g.fillStyle = '#ffd38f'; g.beginPath(); g.arc(cx, cy, 2.6 * k, 0, 7); g.fill(); g.restore(); return;
+  }
   g.lineWidth = 1.6 * k; g.strokeStyle = 'rgba(255,255,255,.9)'; g.shadowColor = 'rgba(0,0,0,.6)'; g.shadowBlur = 4 * k;
   if (B.mode === 'point') {
     g.beginPath(); g.arc(cx, cy, Z, 0, 7); g.stroke(); g.setLineDash([6 * k, 6 * k]); g.beginPath(); g.arc(cx, cy, Z + R, 0, 7); g.stroke();
@@ -3534,6 +4057,130 @@ function blurOverlay(g, ph, p, s) {
   g.setLineDash([]); g.fillStyle = '#fff'; g.beginPath(); g.arc(cx, cy, 4 * k, 0, 7); g.fill();
   g.restore();
 }
+
+// ===================== history.js (historique complet : chaque opération peut être annulée, rétablie, seule ou en série) =====================
+// L'état du projet est aplati en « chemins → valeurs ». Une opération = les chemins qu'elle a changés. L'état courant est l'état d'ouverture
+// auquel on applique, dans l'ordre, les opérations actives : annuler l'une d'elles ne touche donc pas aux autres.
+const H = { base: new Map(), list: [], i: 0, cur: new Map() }, H_MAX = 200, EDITS = ['spots', 'hairEdits', 'subEdits', 'zoneEdits'];
+let _editN = 0; const editId = e => e.n || (e.n = ++_editN);
+
+function histFlat() {
+  const m = new Map(), put = (k, v) => { if (v !== undefined) m.set(k, JSON.stringify(v)); };
+  for (const k in S.frame) put('f.' + k, S.frame[k]); put('id', S.presetId);
+  const A = S.adj; for (const k in A) { const v = A[k];
+    if (k === 'blur' && v) for (const b in v) put('a.blur.' + b, v[b]); else if (k === 'hsl') v.forEach((b, i) => put('a.hsl.' + i, b)); else if (k === 'grade') for (const z in v) put('a.grade.' + z, v[z]);
+    else if (k === 'curves' && v) for (const c in v) put('a.curves.' + c, v[c]); else put('a.' + k, v); }
+  for (const k in S.rt) if (k === 'off') for (const g in S.rt.off) put('r.off.' + g, !!S.rt.off[g]); else put('r.' + k, S.rt[k]);
+  put('l.order', S.layers.map(l => l.id)); S.layers.forEach(l => { for (const k in l) if (k !== 'id') put('l.' + l.id + '.' + k, l[k]); });
+  ALL.forEach(p => { if (p.removed) put('x.' + p.id, 1); EDITS.forEach(n => (p[n] || []).forEach(e => put('p.' + p.id + '.' + n + '.' + editId(e), e))); });
+  return m;
+}
+function histApply(m) { // reconstruit le projet à partir des chemins
+  const V = k => m.has(k) ? JSON.parse(m.get(k)) : undefined, F = {}, A = {}, B = {}, G = {}, C = {}, hsl = [], R = {}, off = {}, L = new Map(), E = new Map(), X = new Set();
+  m.forEach((j, k) => { const v = JSON.parse(j), p = k.split('.');
+    if (p[0] === 'f') F[k.slice(2)] = v; else if (p[0] === 'r') p[1] === 'off' ? off[p[2]] = v : R[p[1]] = v;
+    else if (p[0] === 'a') { if (p[1] === 'blur' && p[2]) B[p[2]] = v; else if (p[1] === 'hsl') hsl[+p[2]] = v; else if (p[1] === 'grade') G[p[2]] = v; else if (p[1] === 'curves' && p[2]) C[p[2]] = v; else A[p[1]] = v; }
+    else if (p[0] === 'l' && p[1] !== 'order') { const o = L.get(p[1]) || { id: p[1] }; o[p.slice(2).join('.')] = v; L.set(p[1], o); }
+    else if (p[0] === 'x') X.add(p[1]); else if (p[0] === 'p') { const q = p[1] + '.' + p[2]; if (!E.has(q)) E.set(q, []); E.get(q).push(v); } });
+  if (Object.keys(B).length) A.blur = B; if (hsl.length) A.hsl = hsl; if (Object.keys(G).length) A.grade = G; if (Object.keys(C).length) A.curves = C; R.off = off;
+  S.frame = F; S.presetId = V('id') === undefined ? null : V('id'); S.adj = normAdj(A); S.rt = normRt(R);
+  const has = o => o && o.type, ord = (V('l.order') || []).filter(id => has(L.get(id))); L.forEach((o, id) => { if (has(o) && !ord.includes(id)) ord.push(id); });
+  S.layers = ord.map(id => ({ ...LAYER_DEF, ...L.get(id) })).filter(l => l.type !== 'img' || SIGS.has(l.sig)); if (!selLayer()) S.sel = null;
+  ALL.forEach(p => EDITS.forEach(n => { const now = (E.get(p.id + '.' + n) || []).sort((a, b) => a.n - b.n); if (now.map(editId).join() !== (p[n] || []).map(editId).join()) { p[n] = now; p[n + 'V'] = (p[n + 'V'] || 0) + 1; p.maskOv = null; } }));
+  if (ALL.some(p => !!p.removed !== X.has(p.id))) { // photos retirées / remises
+    const cur = curPhoto(); let back = null; ALL.forEach(p => { const r = X.has(p.id); if (p.removed && !r) back = p; p.removed = r; });
+    S.photos = ALL.filter(p => !p.removed); const want = back || (cur && !cur.removed ? cur : S.photos[0]) || null; if (cur && cur !== want) releaseFull(cur);
+    if (want && want === cur) { S.cur = S.photos.indexOf(cur); photoChanged(); } else { S.cur = -1; if (want) selectPhoto(S.photos.indexOf(want)); else photoChanged(); }
+  }
+}
+function histState(i) { const m = new Map(H.base); for (let k = 0; k < i; k++) { const e = H.list[k]; if (!e.off) e.d.forEach(([p, , v]) => v === undefined ? m.delete(p) : m.set(p, v)); } return m; }
+function histReset() { H.base = H.cur = histFlat(); H.list = []; H.i = 0; updUndo(); }
+// Enregistre l'opération en cours (différence avec l'état précédent) ; nom facultatif, sinon déduit de ce qui a changé
+function commit(hint) {
+  hint = typeof hint === 'string' ? hint : ''; const now = histFlat(), a = H.cur, d = [];
+  now.forEach((v, k) => { if (a.get(k) !== v) d.push([k, a.get(k), v]); }); a.forEach((v, k) => { if (!now.has(k)) d.push([k, v, undefined]); });
+  if (!d.length) return; const t = Date.now(), key = d.map(x => x[0]).join('|'); H.list.length = H.i; const last = H.list[H.i - 1];
+  if (last && !hint && !last.hint && !last.off && last.key === key && t - last.t < 1200) { // même curseur, dans la foulée : une seule opération
+    last.d.forEach((x, j) => { x[2] = d[j][2]; }); last.t = t; if (last.d.every(x => x[1] === x[2])) H.list.pop(); else Object.assign(last, histLabel(last.d, ''));
+  } else { H.list.push({ id: uid(), key, d, t, hint, off: false, ...histLabel(d, hint) }); while (H.list.length > H_MAX) { const e = H.list.shift(); if (!e.off) e.d.forEach(([p, , v]) => v === undefined ? H.base.delete(p) : H.base.set(p, v)); } }
+  H.i = H.list.length; H.cur = now; persist(); updUndo(); if (S.tab === 'hist') renderHist();
+}
+function histGo(e) { // applique l'état demandé, puis montre la photo concernée si l'opération portait sur une autre
+  histApply(histState(H.i)); H.cur = histFlat(); baseKey = ''; refreshAll(); persist(); updUndo();
+  const pid = e && e.d.every(x => x[0].startsWith('p.')) ? e.d[0][0].split('.')[1] : '', k = pid ? S.photos.findIndex(p => p.id === pid) : -1; if (k >= 0 && k !== S.cur) selectPhoto(k);
+}
+function undo() { if (!H.i) return; let e; do e = H.list[--H.i]; while (e.off && H.i); histGo(e); toast('Annulé : ' + e.n); }
+function redo() { if (H.i >= H.list.length) return; let e; do e = H.list[H.i++]; while (e.off && H.i < H.list.length); histGo(e); toast('Rétabli : ' + e.n); }
+function histToggle(e) { e.off = !e.off; histGo(e); toast((e.off ? 'Annulé seul : ' : 'Rétabli : ') + e.n); }
+function histJump(i) { if (i === H.i) return; H.i = clamp(i, 0, H.list.length); histGo(H.list[H.i - 1]); }
+function updUndo() { $('#btnUndo').disabled = !H.i; $('#btnRedo').disabled = H.i >= H.list.length; const u = H.list[H.i - 1], r = H.list[H.i]; $('#btnUndo').title = (u ? `Annuler « ${u.n} »` : 'Annuler') + ' (Ctrl+Z)'; $('#btnRedo').title = (r ? `Rétablir « ${r.n} »` : 'Rétablir') + ' (Ctrl+Maj+Z)'; }
+function persist() { LS.set('encadreur.v1', { frame: S.frame, layers: S.layers, exp: S.exp, presetId: S.presetId, group: S.group, adj: S.adj, fxGroup: S.fxGroup, rt: S.rt }); }
+
+// ---------- noms des opérations ----------
+let _hn = null;
+function histNames() {
+  if (_hn) return _hn; const N = {}, add = (p, o) => { for (const k in o) N[p + k] = [].concat(o[k]); };
+  Object.values(FX_SLIDERS).forEach(l => l.forEach(([k, n, mn = -100, , , kind]) => { N['a.' + k] = [n, kind, mn < 0]; })); Object.values(RT_SL).forEach(l => l.forEach(([k, n, mn = -100]) => { N['r.' + k] = [n.replace(/ \(.*\)$/, ''), '', mn < 0]; }));
+  for (const k in CTRL) N['f.' + k] = ['Cadre : ' + CTRL[k].l.toLowerCase(), CTRL[k].u || (CTRL[k].t === 'range' ? '%' : '')];
+  add('a.', { amount: 'Intensité du filtre', bw: 'Noir et blanc', skinProt: 'Protection des teintes de peau', lsExp: ['Sujet : exposition', '', 1], lsTemp: ['Sujet : température', '', 1], lbExp: ['Fond : exposition', '', 1], lbSat: ['Fond : saturation', '', 1], lbTemp: ['Fond : température', '', 1], lzExp: ['Zone peinte : exposition', '', 1], lzSat: ['Zone peinte : saturation', '', 1], lzTemp: ['Zone peinte : température', '', 1] });
+  add('a.blur.', { amt: 'Flou : quantité', depth: 'Flou : profondeur', prog: 'Flou : progression', zone: 'Flou : zone nette', shape: 'Flou : forme du bokeh', boost: 'Flou : éclat du bokeh', def: 'Flou : déformation', defK: 'Flou : intensité de la déformation', angle: ['Flou : direction', 'deg'], grain: 'Flou : grain', edge: ['Flou : contour du sujet', '', 1], all: 'Flou : garder tout le sujet net', real: 'Flou : vraie profondeur', mode: 'Flou : mise au point' });
+  add('r.', { irisC: 'Teinte des iris', lipC: 'Rouge à lèvres', hairC: 'Couleur des cheveux', ombreC: 'Couleur des pointes', ombre: 'Dégradé de cheveux', ombreP: 'Position du dégradé', ombreS: 'Douceur du dégradé', hairTol: 'Cheveux : sensibilité', hairExt: 'Cheveux : étendue', autoAmt: 'Intensité de la retouche' });
+  RT_OFF.forEach(([k, n]) => { N['r.off.' + k] = ['Retouche ' + n.toLowerCase(), 'off']; }); return _hn = N;
+}
+const L_PROP = { size: 'taille', rot: 'rotation', op: 'opacité', blend: 'mode de fusion', color: 'couleur', tint: 'teinte unie', tintColor: 'couleur', text: 'texte', font: 'police', shadow: 'ombre', key: 'fond de l’image', keyT: 'seuil', vis: 'visibilité', anchor: 'ancrage', rel: 'ancrage' };
+function histVal(j, kind, path, bip) {
+  if (j === undefined) return '—'; const v = JSON.parse(j); if (kind === 'off') return v ? 'désactivée' : 'activée'; if (typeof v === 'boolean') return v ? 'oui' : 'non'; if (v === '' || v == null) return '—';
+  if (typeof v === 'number') { const s = v > 0 && bip ? '+' : ''; return kind === 'ev' ? s + fmtNum(v) + ' EV' : kind === 'deg' ? Math.round(v) + '°' : s + fmtNum(v) + (kind === '%' || kind === '°' ? (kind === '°' ? '°' : ' %') : ''); }
+  if (path === 'a.blur.shape') return (BLUR_SHAPES.find(s => s[0] === v) || [0, v])[1]; if (path === 'a.blur.def') return (BLUR_DEFS.find(s => s[0] === v) || [0, v])[1]; if (path === 'a.blur.mode') return { sub: 'Sujet', point: 'Point', band: 'Bande' }[v] || v;
+  if (/^l\..*\.blend$/.test(path)) return blendName(v); if (/^l\..*\.font$/.test(path)) return (FONT_OPTS.find(o => o[0] === v) || [0, v])[1]; const c = CTRL[path.slice(2)]; if (path[0] === 'f' && c && c.o) return (c.o.find(o => o[0] === v) || [0, v])[1]; return typeof v === 'string' ? v.slice(0, 26) : '';
+}
+function histLabel(d, hint) { // → { n : nom, s : détail }
+  const N = histNames(), P = d.map(x => x[0]), g = new Map(d.map(x => [x[0], x])), J = j => j === undefined ? undefined : JSON.parse(j), all = re => P.every(p => re.test(p)), one = re => P.find(p => re.test(p));
+  const chg = p => { const x = g.get(p), [, k, b] = N[p] || []; return `${histVal(x[1], k, p, b)} → ${histVal(x[2], k, p, b)}`; };
+  if (hint) return { n: hint, s: '' };
+  if (P[0].startsWith('x.')) { const p = ALL.find(q => q.id === P[0].slice(2)); return { n: 'Photo retirée', s: p ? p.name : '' }; }
+  if (all(/^p\./)) {
+    const [, pid, list] = P[0].split('.'), ph = ALL.find(q => q.id === pid), s = ph && S.photos.length > 1 ? ph.name : '', added = d.filter(x => x[1] === undefined), e = added.length ? J(added[0][2]) : null, er = e && e.m === 'erase';
+    if (e) return { n: { spots: 'Correcteur : point', hairEdits: er ? 'Cheveux : zone retirée' : 'Cheveux : zone ajoutée', subEdits: er ? 'Masque : retiré du sujet' : 'Masque : ajouté au sujet', zoneEdits: er ? 'Pinceau : gommage' : 'Pinceau : zone peinte' }[list], s };
+    return { n: d.length > 1 ? { spots: 'Points du correcteur effacés', hairEdits: 'Sélection des cheveux automatique', subEdits: 'Masque du sujet automatique', zoneEdits: 'Zone peinte effacée' }[list] : { spots: 'Correcteur : point retiré' }[list] || 'Dernier trait retiré', s };
+  }
+  const id = g.get('id'); if (id && id[2]) { const v = J(id[2]) || '', st = S.styles.find(x => 'st:' + x.id === v), p = PRESETS.find(x => x.id === v); if (st) return { n: `Style « ${st.name} »`, s: '' }; if (p) return { n: `Cadre « ${p.name} »`, s: '' }; }
+  const fx = g.get('a.fxId'); if (fx) { const it = fxFind(J(fx[2]) || ''); return { n: it ? `Filtre « ${it.n} »` : 'Filtre retiré', s: '' }; }
+  if (all(/^l\./)) {
+    const q = one(/^l\.(?!order)/), lid = q ? q.split('.')[1] : '', ty = g.get('l.' + lid + '.type'), ly = S.layers.find(l => l.id === lid), txt = ty ? J(ty[2] === undefined ? ty[1] : ty[2]) === 'text' : ly && ly.type === 'text', w = txt ? 'Texte' : 'Signature', f = txt ? '' : 'e';
+    if (ty) return { n: `${w} ${ty[2] === undefined ? 'supprimé' : 'ajouté'}${f}`, s: '' }; if (!q) return { n: 'Ordre des signatures', s: '' };
+    const pr = P.filter(p => !/order$/.test(p)).map(p => p.split('.')[2]); if (pr.every(k => /^(x|y|pos)$/.test(k))) return { n: `${w} déplacé${f}`, s: '' };
+    const k = pr.find(x => L_PROP[x]); return { n: `${w} : ${L_PROP[k] || 'réglage'}`, s: pr.length === 1 ? chg(q) : '' };
+  }
+  if (all(/^a\.blur\./)) { const am = g.get('a.blur.amt'), pk = g.get('a.blur.pick'), md = g.get('a.blur.mode'); if (am && J(am[2]) === 0 && P.length > 1) return { n: 'Flou retiré', s: '' }; if (pk && P.length === 1) return { n: J(pk[2]) ? 'Flou : un seul sujet net' : 'Flou : tous les sujets nets', s: '' };
+    if (md) return { n: 'Flou : mise au point', s: chg('a.blur.mode') }; if (all(/\.f[xy]$/)) return { n: 'Flou : point de netteté déplacé', s: '' }; if (P.length > 1) return { n: 'Flou modifié', s: '' }; }
+  if (all(/^a\.(temp|tint)$/)) return { n: 'Balance des blancs', s: P.length > 1 ? '' : chg(P[0]) };
+  if (all(/^a\.hsl\./)) return { n: P.length > 1 ? 'Couleurs sélectives réinitialisées' : 'Couleur sélective : ' + BANDS[+P[0].split('.')[2]][1].toLowerCase(), s: P.length > 1 ? '' : 'TSL ' + [d[0][1], d[0][2]].map(x => (J(x) || []).map(v => Math.round(v)).join('/')).join(' → ') };
+  if (all(/^a\.grade\./)) return { n: P.length > 1 ? 'Balance des couleurs' : 'Balance des couleurs : ' + ({ sh: 'ombres', mid: 'tons moyens', hi: 'hautes lumières', bal: 'équilibre' }[P[0].split('.')[2]] || ''), s: '' };
+  if (all(/^a\.curves/)) return { n: 'Courbe ' + ({ m: 'RVB', r: 'rouge', g: 'verte', b: 'bleue' }[(P[0].split('.')[2])] || ''), s: '' };
+  const au = g.get('r.auto'); if (au) return { n: J(au[2]) ? `Retouche « ${J(au[2])} »` : 'Visage réinitialisé', s: '' }; if (all(/^r\./) && g.has('r.autoAmt')) return { n: 'Intensité de la retouche', s: chg('r.autoAmt') };
+  const loc = P.filter(p => p !== 'a.locFx' && p !== 'f._ur'); if (loc.length === 1 && N[loc[0]]) return { n: N[loc[0]][0], s: chg(loc[0]) };
+  const names = loc.filter(p => N[p]).map(p => N[p][0]), sub = names.slice(0, 3).join(', ') + (names.length > 3 ? '…' : ''); const zero = d.every(x => { const v = J(x[2]); return !v || (Array.isArray(v) && !v.some(Boolean)); });
+  return { n: zero && loc.length > 1 ? 'Réinitialisation' : all(/^r\./) ? 'Retouche' : all(/^f\./) ? 'Cadre modifié' : loc.length === 2 && names.length ? names[0] : 'Réglages de la photo', s: sub };
+}
+
+// ---------- panneau ----------
+const HI = { undo: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg>', redo: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 14 5-5-5-5"/><path d="M20 9H9.5a5.5 5.5 0 0 0 0 11H13"/></svg>' };
+function toggleHist() { const b = $('.body'); if (S.tab === 'hist') { setTab(S.prevTab || 'fx'); b.scrollTop = S.prevTop || 0; } else { S.prevTab = S.tab; S.prevTop = b.scrollTop; setTab('hist'); } }
+function renderHist() {
+  const box = $('#histBody'), n = H.list.length, hm = t => new Date(t).toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' }), seen = new Set(), live = new Array(n).fill(true);
+  for (let k = H.i - 1; k >= 0; k--) { const e = H.list[k]; live[k] = e.d.some(x => !seen.has(x[0])); if (!e.off) e.d.forEach(x => seen.add(x[0])); } // opération entièrement remplacée par une plus récente ?
+  box.innerHTML = `<div class="hist-h"><div><b>Historique</b><small>${n ? `${n} opération${n > 1 ? 's' : ''}` : 'aucune opération'}</small></div><button class="btn sec" id="hClose">Fermer</button></div>` + (n ? '<p class="note">Touchez une étape pour y revenir. La flèche à droite annule <b>cette opération seule</b>, puis la rétablit.</p>' : '<p class="note">Chaque réglage, trait de pinceau, filtre ou cadre s’ajoutera ici : vous pourrez l’annuler et le rétablir.</p>');
+  const ul = document.createElement('div'); ul.className = 'hist';
+  for (let k = n - 1; k >= 0; k--) {
+    const e = H.list[k], fut = k >= H.i, r = document.createElement('div'); r.className = 'hrow' + (fut ? ' fut' : '') + (k === H.i - 1 ? ' cur' : '') + (e.off ? ' off' : '') + (!fut && !live[k] ? ' old' : '');
+    r.innerHTML = `<button class="hgo" title="${fut ? 'Rétablir jusqu’ici' : 'Revenir à cette étape'}"><i></i><span><b>${esc(e.n)}</b><small>${[fut ? 'annulé' : e.off ? 'annulé seul' : !live[k] ? 'remplacé depuis' : '', esc(e.s || ''), hm(e.t)].filter(Boolean).join(' · ')}</small></span></button>${fut ? '' : `<button class="ib htg" title="${e.off ? 'Rétablir cette opération' : 'Annuler seulement cette opération'}" aria-label="${e.off ? 'Rétablir' : 'Annuler'} : ${esc(e.n)}" ${live[k] ? '' : 'disabled'}>${e.off ? HI.redo : HI.undo}</button>`}`;
+    r.querySelector('.hgo').onclick = () => { if (k + 1 === H.i) return; histJump(k + 1); }; const t = r.querySelector('.htg'); if (t) t.onclick = () => histToggle(e); ul.appendChild(r);
+  }
+  const b = document.createElement('div'); b.className = 'hrow base' + (H.i ? '' : ' cur'); b.innerHTML = '<button class="hgo" title="Revenir au début"><i></i><span><b>À l’ouverture</b><small>état de départ</small></span></button>'; b.querySelector('button').onclick = () => histJump(0); ul.appendChild(b);
+  box.appendChild(ul); $('#hClose').onclick = toggleHist;
+}
+$('#btnUndo').onclick = undo; $('#btnRedo').onclick = redo; $('#btnHist').onclick = toggleHist;
 
 // ===================== panels.js (interface des onglets) =====================
 const ICON = {
@@ -3609,17 +4256,17 @@ const blendName = v => ((BLENDS.find(b => b[0] === v) || BLENDS[0])[1]).split(' 
 
 // ---------- onglets ----------
 function setTab(t) {
-  S.tab = t;
+  if (S.tab !== t) $('.body').scrollTop = 0; S.tab = t;
   $$('#nav button').forEach(b => b.classList.toggle('on', b.dataset.tab === t));
   $$('.pane').forEach(p => p.classList.toggle('on', p.id === 'pane-' + t));
   $('.panel').classList.toggle('compact', t === 'frames');
-  document.body.classList.toggle('focusing', t === 'fx' && S.fxSub === 'blur' && !!S.adj.blur && S.adj.blur.mode !== 'sub');
-  if (t === 'rt') renderRt(); if (t === 'fx') renderFx(); if (t === 'frames') renderPresets(); if (t === 'adjust') renderAdjust(); if (t === 'sign') renderSign(); if (t === 'export') renderExport();
+  S.pickTool = false; document.body.classList.toggle('focusing', t === 'fx' && S.fxSub === 'blur' && !!S.adj.blur && S.adj.blur.mode !== 'sub');
+  if (t === 'rt') renderRt(); if (t === 'fx') renderFx(); if (t === 'frames') renderPresets(); if (t === 'adjust') renderAdjust(); if (t === 'sign') renderSign(); if (t === 'export') renderExport(); if (t === 'hist') renderHist(); $('#btnHist').classList.toggle('on', t === 'hist');
   invalidate();
 }
 $$('#nav button').forEach(b => b.onclick = () => setTab(b.dataset.tab));
 function refreshAll() {
-  markPreset(); if (S.tab === 'rt') renderRt(); if (S.tab === 'fx') renderFx(); if (S.tab === 'adjust') renderAdjust(); if (S.tab === 'sign') renderSign(); if (S.tab === 'export') renderExport(); invalidate();
+  markPreset(); if (S.tab === 'rt') renderRt(); if (S.tab === 'fx') renderFx(); if (S.tab === 'adjust') renderAdjust(); if (S.tab === 'sign') renderSign(); if (S.tab === 'export') renderExport(); if (S.tab === 'hist') renderHist(); if (S.tab === 'frames') renderPresets(); invalidate();
 }
 
 // ---------- couleurs ----------
@@ -3999,7 +4646,7 @@ function renderExport() {
   S.layers = S.layers.filter(l => l.type !== 'img' || SIGS.has(l.sig));
   if (S.frame.logo && !SIGS.has(S.frame.logo)) S.frame.logo = '';
   fitStandaloneViewport();
-  H.stack = [snapshot()]; H.i = 0; updUndo();
+  histReset();
   renderGroups(); setTab('frames'); renderPStrip();
   if (window.matchMedia && matchMedia('(hover: none)').matches) $$('.hint-desk').forEach(e => { e.style.display = 'none'; });
   if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) navigator.serviceWorker.register('sw.js').catch(() => { });
