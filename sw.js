@@ -1,5 +1,5 @@
 // Encadreur — service worker (hors ligne). Changez CACHE à chaque mise à jour du site.
-const CACHE = 'encadreur-v2.1.0';
+const CACHE = 'encadreur-v2.2.0';
 const MPC = 'encadreur-mp-1'; // modèles de détection (≈ 16 Mo) : gardés d'une version à l'autre
 const IAC = 'encadreur-ia-1'; // IA (≈ 72 Mo) : téléchargée et vérifiée par l'app elle-même, gardée aussi
 const CORE = ['./', './index.html'];
@@ -28,7 +28,7 @@ self.addEventListener('fetch', e => {
     }).catch(() => caches.match('./index.html').then(r => r || caches.match('./'))));
     return;
   }
-  const store = /(face_mesh|selfie_segmentation)/.test(req.url) ? MPC : CACHE;
+  const store = /(face_mesh|selfie_segmentation|visage\.bin)/.test(req.url) ? MPC : CACHE;
   e.respondWith(caches.match(req).then(r => r || fetch(req).then(res => {
     if (res.ok) { const cp = res.clone(); caches.open(store).then(c => c.put(req, cp)); }
     return res;

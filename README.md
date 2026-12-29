@@ -1,8 +1,16 @@
-# Encadreur 2.1 — retouche photo, cadres et signatures
+# Encadreur 2.2 — retouche photo, cadres et signatures
 
 Application web de retouche photo : hors ligne, installable sur iPhone et sur ordinateur, sans compte. **Aucune image n'est envoyée sur Internet** : tout est calculé sur l'appareil, y compris l'IA.
 
 **https://andriamananjarah-dev.github.io/encadreur/**
+
+## Nouveau dans la 2.2
+- **Reprise** (Retouche → Reprise) : yeux fermés, sourire raté ? Créez le **dossier d'une personne** avec 3 à 6 bonnes photos d'elle. L'app la reconnaît ensuite sur vos photos et propose, dans la même posture :
+  - **Yeux** : ouverts, grands ouverts, plissés, rieurs… puis réglage de l'ouverture et de la direction du regard ;
+  - **Bouche** : au repos, sourire, éclat de rire, bouche ouverte ;
+  - **Visage entier** : l'expression complète d'une autre photo.
+- Ce sont **ses vrais traits**, pris sur ses propres photos, remis dans la position de la tête, à la lumière et au grain de la photo. Rien n'est inventé, et l'app refuse de prendre les traits de quelqu'un d'autre.
+- Les yeux fermés sont signalés dans Auto et dans Retouche.
 
 ## Nouveau dans la 2.1
 - **Sélectif** : touchez la photo pour poser un point, puis glissez le doigt ↔ pour régler et ↕ pour passer de la luminosité au contraste, à la saturation ou à la structure. Un point agit dans un cercle doux, sur les couleurs proches de celle touchée ; pincez-le pour changer son étendue, gardez le doigt posé pour viser à la loupe. « ＋ Zone » : entourez une partie de la photo, ou touchez un objet si l'IA des objets est activée.
@@ -28,6 +36,7 @@ Application web de retouche photo : hors ligne, installable sur iPhone et sur or
 - **Zones** : réglages limités à une partie de la photo — lumière, couleur, changement de couleur, clarté, voile, netteté — avec des préréglages par élément (ciel dramatique, feuillage d'automne, cheveux roux, vêtement rouge…). Sélection automatique, objet touché, pinceau, dégradé, cercle, couleur, tons clairs ou sombres ; contour adouci, élargi, inversé ou corrigé au pinceau.
 - **Sélectif** : 16 points et zones au maximum, chacun avec luminosité, contraste, saturation, structure, rayon et tolérance des couleurs ; deux points voisins se partagent l'endroit au lieu de s'additionner.
 - **Retouche** : peau (lissage avec texture, teint, éclat, brillance), **imperfections** (automatique avec sensibilité, ou point par point), yeux, dents, lèvres, nez, forme (manuel), cheveux (couleur, dégradé, lissage, brillance ; sélection précise, mèches comprises, avec l'IA des zones), 5 retouches en un geste.
+- **Reprise** : yeux, bouche ou visage entier repris sur les autres photos de la même personne (un dossier par personne, 12 photos au maximum). Sur une photo de groupe, touchez le visage à corriger. La retouche des yeux, des dents et des lèvres suit le nouveau visage.
 - **Objets** :
   - **Effacer** : touchez un objet ou une personne (ou peignez), l'ombre part avec ; « Autre résultat » propose une variante ; sélection des personnes en arrière-plan ; « Qualité maximale » en option pour les décors complexes.
   - **Ajouter** : prenez une personne, un animal ou un objet dans une autre photo ; il est détouré, raccordé à la lumière et aux couleurs, avec ombre au sol. Déplacer, tourner, agrandir, retourner, passer derrière le sujet.
@@ -45,6 +54,7 @@ Chaque outil télécharge ses fichiers une seule fois, depuis ce site ; ensuite 
 | Auto (lumière et couleur) | inclus (0,4 Mo) |
 | Polices de signature | incluses (1,3 Mo) |
 | Visage, silhouette rapide | 16 Mo |
+| Reprise (reconnaître la personne) | 6 Mo, en plus du visage |
 | Zones | 15 Mo |
 | Objets | 17 Mo |
 | Objets, qualité maximale (option) | 48 Mo |
@@ -53,6 +63,7 @@ Chaque outil télécharge ses fichiers une seule fois, depuis ce site ; ensuite 
 
 - Il faut un navigateur avec WebGPU : **Chrome ou Edge à jour** sur ordinateur, **iOS 26 ou plus récent** sur iPhone. Sans WebGPU, un ordinateur calcule sur le processeur (7 Mo de plus, nettement plus lent) ; sur un iPhone plus ancien, les filtres, les réglages, la retouche du visage, le pinceau, les dégradés et l'historique fonctionnent, pas l'IA des zones et des objets.
 - L'IA peut se tromper : corrigez le contour au pinceau, ou demandez un autre résultat.
+- **Reprise** donne ses meilleurs résultats avec des photos nettes, une tête tournée à peu près pareil et une lumière proche. Un « ! » signale une photo trop différente. Les lunettes, la frange et la barbe de la photo sont conservées ; si un raccord se voit, essayez une autre photo du dossier.
 - Il n'y a pas de création d'objet à partir d'un texte : cela demanderait un service en ligne. Les éléments ajoutés viennent de vos photos.
 
 ## L'installer sur iPhone
@@ -68,10 +79,11 @@ Utilisez l'adresse en ligne plutôt que le fichier `index.html` : ouvert directe
 - Le travail fait avec les versions précédentes est repris : chaque photo devient un document de « Mes photos », avec son historique.
 
 ## Modifier ou héberger une copie
-Déposez **tous les fichiers à la racine** d'un dépôt public (aucun sous-dossier), puis **Settings → Pages** → *Deploy from a branch*, `main`, `/ (root)`. Après une modification, changez le numéro dans `sw.js` (`const CACHE = 'encadreur-v2.1.0'`) pour que les appareils déjà installés la reçoivent. Le nom de l'app se change dans `manifest.webmanifest` et dans la balise `<title>` de `index.html`.
+Déposez **tous les fichiers à la racine** d'un dépôt public (aucun sous-dossier), puis **Settings → Pages** → *Deploy from a branch*, `main`, `/ (root)`. Après une modification, changez le numéro dans `sw.js` (`const CACHE = 'encadreur-v2.2.0'`) pour que les appareils déjà installés la reçoivent. Le nom de l'app se change dans `manifest.webmanifest` et dans la balise `<title>` de `index.html`.
 
 ## Bon à savoir
 - **Mes photos** vit dans le navigateur de l'appareil, nulle part ailleurs : ce n'est pas une sauvegarde. Effacer les données du site ou supprimer l'app efface aussi ces photos. Sur un ordinateur partagé, désactivez l'enregistrement automatique.
+- Les **dossiers de personnes** (photos de visage et empreinte qui sert à les reconnaître) restent eux aussi sur l'appareil ; « Supprimer ce dossier » efface tout. Faites-le avec des adultes qui sont d'accord.
 - Sur iPhone, l'app installée a son propre stockage, séparé de Safari. Un seul onglet enregistre à la fois.
 - Safari sur iPhone limite une image à environ 16,7 mégapixels : un export plus grand est réduit, et l'app le signale.
 - L'aperçu est calculé à 2048 px au plus ; l'export l'est en pleine définition.
@@ -86,6 +98,7 @@ Déposez **tous les fichiers à la racine** d'un dépôt public (aucun sous-doss
 | Profondeur | [Depth Anything V2 Small](https://github.com/DepthAnything/Depth-Anything-V2) | Apache 2.0 |
 | Zones du décor | [RepViT](https://github.com/THU-MIG/RepViT) (segmentation ADE20K) | Apache 2.0 |
 | Parties du corps, visage, silhouette | [MediaPipe](https://github.com/google-ai-edge/mediapipe), © Google | Apache 2.0 |
+| Reconnaître une personne (Reprise) | Modèle ResNet de [dlib](https://github.com/davisking/dlib-models), Davis King ; poids convertis par [face-api.js](https://github.com/justadudewhohacks/face-api.js), © 2018 Vincent Mühler | CC0 (modèle), MIT (conversion) |
 | Objet touché | [MobileSAM](https://github.com/ChaoningZhang/MobileSAM) | Apache 2.0 |
 | Effacement | [MI-GAN](https://github.com/Picsart-AI-Research/MI-GAN), © 2024 Picsart AI Research (PAIR) | MIT |
 | Effacement, qualité maximale | [LaMa](https://github.com/advimman/lama), © Samsung Research | Apache 2.0 |
@@ -96,7 +109,7 @@ Déposez **tous les fichiers à la racine** d'un dépôt public (aucun sous-doss
 
 Modifications apportées aux modèles : poids convertis en 8 bits (16 bits pour certaines couches) et graphe de calcul simplifié pour tourner dans un navigateur ; les poids d'origine ne sont pas réentraînés.
 
-Texte de la licence MIT (BiRefNet, MI-GAN, ONNX Runtime) : *Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions: The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software. THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.*
+Texte de la licence MIT (BiRefNet, MI-GAN, ONNX Runtime, face-api.js) : *Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions: The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software. THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.*
 
 Texte de la licence Apache 2.0 : https://www.apache.org/licenses/LICENSE-2.0
 
