@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
 <title>Encadreur — retouche, cadres &amp; signatures photo</title>
 <meta name="description" content="Retouche photo par IA, filtres, cadres et signature. Tout se passe sur votre appareil.">
 <meta name="theme-color" content="#000000">
@@ -24,6 +24,7 @@
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%;background:var(--bg);color:var(--txt);overflow:hidden;overscroll-behavior:none;
   font:14px/1.4 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+input,select,textarea{font-family:inherit;font-size:16px} /* sous 16 px, l’iPhone agrandit toute la page dès qu’on écrit */
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;touch-action:manipulation;padding:0}
 button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 svg{flex:none}
@@ -172,7 +173,7 @@ input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;bac
 .sw-custom{overflow:hidden;background:conic-gradient(#f44,#fd4,#4d6,#4ce,#46f,#d4f,#f44)}
 .sw-custom input{position:absolute;inset:-10px;width:60px;height:60px;opacity:0;cursor:pointer;border:0;padding:0}
 .sw-lbl{font-size:11px;color:var(--dim);width:100%;margin-top:2px}
-input[type=text],select,textarea{width:100%;min-height:42px;border-radius:11px;border:1px solid var(--line);background:#101012;color:var(--txt);font:16px/1.3 inherit;font-family:inherit;padding:0 12px}
+input[type=text],select,textarea{width:100%;min-height:42px;border-radius:11px;border:1px solid var(--line);background:#101012;color:var(--txt);font-size:16px;line-height:1.3;font-family:inherit;padding:0 12px}
 textarea{padding:10px 12px;min-height:64px;resize:vertical}
 select{-webkit-appearance:none;appearance:none;background-image:linear-gradient(45deg,transparent 50%,#999 50%),linear-gradient(135deg,#999 50%,transparent 50%);
   background-position:calc(100% - 18px) 18px,calc(100% - 13px) 18px;background-size:5px 5px;background-repeat:no-repeat;padding-right:30px}
@@ -342,7 +343,7 @@ html.vgap{min-height:calc(100% + var(--vgap))}
 /* v1.3 : bibliothèque de looks, courbes, masques, avant / après */
 .search{display:flex;align-items:center;gap:8px;height:40px;padding:0 12px;border-radius:11px;background:#101012;border:1px solid var(--line);margin:2px 0 10px;color:var(--mut)}
 .search svg{width:17px;height:17px}
-.search input{flex:1;min-width:0;height:100%;border:0;background:transparent;color:var(--txt);font:16px/1 inherit;font-family:inherit;outline:none;padding:0;-webkit-appearance:none;appearance:none}
+.search input{flex:1;min-width:0;height:100%;border:0;background:transparent;color:var(--txt);font-size:16px;line-height:1;font-family:inherit;outline:none;padding:0;-webkit-appearance:none;appearance:none}
 .search input::-webkit-search-decoration{display:none}
 .search:focus-within{border-color:#4a4a52}
 .tile .fav{position:absolute;top:3px;left:5px;font-size:12px;color:var(--acc);font-style:normal;text-shadow:0 1px 3px rgba(0,0,0,.8)}
@@ -491,6 +492,56 @@ body.geo .pstrip{z-index:2}
 .seg.g3 button{flex:1}
 @media (max-width:420px){.nav button{font-size:10.5px;letter-spacing:-.015em}}
 @media (max-width:899px){.chips.wrap.gar{flex-wrap:nowrap;overflow-x:auto;margin:0 -14px 6px;padding:0 14px}.gar .chip{flex:none}}
+/* Signature */
+.sgf{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:8px;margin:0 0 9px}
+.sgf label{display:block;min-width:0}
+.sgf label small{display:block;font-size:12px;color:var(--mut);margin:0 0 4px 2px}
+.sgf textarea{min-height:44px;height:44px;resize:none;padding:11px 12px;overflow:hidden}
+.who{flex:none;display:flex;gap:2px;background:#0f0f11;border-radius:999px;padding:2px;margin-right:4px}
+.who button{height:27px;padding:0 11px;border-radius:999px;font-size:12.5px;font-weight:600;color:var(--mut);white-space:nowrap}
+.who button.on{background:var(--acc);color:var(--acc-ink)}
+.sgm{display:flex;gap:9px;overflow-x:auto;scrollbar-width:none;margin:0 -14px 6px;padding:3px 14px 5px}
+.sgm::-webkit-scrollbar{display:none}
+.sgm.wrap{display:grid;grid-template-columns:repeat(auto-fill,minmax(102px,1fr));overflow:visible;margin:0 0 6px;padding:3px 0}
+.sgt{position:relative;flex:none;width:118px;font-size:11px;color:var(--mut);text-align:center;line-height:1.2}
+.sgm.wrap .sgt{width:auto;min-width:0}
+.sgt .th{height:66px;border-radius:11px;overflow:hidden;background:#26272c;display:grid;place-items:center}
+.sgt .th canvas{display:block;width:100%!important;height:100%!important;object-fit:cover}
+.sgt .th img{max-width:84%;max-height:52px;object-fit:contain}
+.sgt .th b{font-size:24px;font-weight:300;color:#ddd}
+.sgt.act .th{border:1.5px dashed #4a4a50;background:none}
+.sgt.on .th{box-shadow:0 0 0 2px var(--acc)}
+.sgt.on{color:var(--acc)}
+.sgt>span:not(.del){display:block;margin-top:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sgt .del{position:absolute;top:-3px;right:-3px;width:22px;height:22px;border-radius:50%;background:#000;border:1px solid #444;display:grid;place-items:center;font-size:12px;color:#ddd}
+.sgh{display:flex;align-items:center;gap:6px;margin:0 0 6px}
+.sgh b{flex:1;min-width:0;font-size:14px;font-weight:620;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sgh .ib{width:36px;height:34px;border-radius:10px;background:var(--panel2)}
+.sgh .ib svg{width:18px;height:18px}
+#signBody .sec-h{margin-top:10px}
+#signBody .sec-h:first-child{margin-top:0}
+#signBody .layers+.sec-h{margin-top:14px}
+@media (min-width:900px){.sgm:not(.wrap){display:grid;grid-template-columns:repeat(auto-fill,minmax(102px,1fr));overflow:visible;margin:0 0 6px;padding:3px 0}.sgm .sgt{width:auto;min-width:0}}
+.subtabs.six button{flex:1 1 auto;padding:0 3px;font-size:12.6px}
+/* Sélectif */
+.selhelp{background:#1c1c20;border-radius:12px;padding:12px 14px;margin:2px 0 6px}
+.selhelp p{margin:0 0 3px;font-size:14px;color:#dcd9d3}
+.selhelp b{color:var(--txt)}
+.selhelp small{color:var(--mut);font-size:12.3px;line-height:1.35;display:block}
+.hint.selh{font-size:11.8px;color:var(--dim);line-height:1.4;margin:5px 0 2px}
+#selBody .ctl.cur label{color:var(--acc);font-weight:620}
+#selBody .ctl label{cursor:pointer}
+.selhud{position:absolute;top:12px;left:50%;transform:translateX(-50%);z-index:5;display:grid;grid-template-columns:auto auto;gap:1px 9px;justify-content:center;background:rgba(10,10,12,.82);color:#fff;font-size:15px;padding:8px 16px 9px;border-radius:14px;white-space:nowrap;pointer-events:none;min-width:168px;text-align:center}
+.selhud b{font-weight:600;text-align:right}
+.selhud span{font-weight:680;color:var(--acc);font-variant-numeric:tabular-nums;text-align:left;min-width:34px}
+.selhud.neg span{color:#6fb7ff}
+.selhud i{grid-column:1/-1;height:3px;border-radius:3px;margin-top:5px;background:linear-gradient(90deg,transparent calc(50% - .5px),#fff 0,#fff calc(50% + .5px),transparent 0),#3a3a40;position:relative}
+.selhud i::after{content:"";position:absolute;top:0;height:3px;border-radius:3px;background:var(--acc);left:calc(50% + min(0,var(--v))*50%);width:calc(max(var(--v),-1*var(--v))*50%)}
+.selhud.neg i::after{background:#6fb7ff}
+.selmenu{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);z-index:5;width:220px;background:rgba(10,10,12,.84);border-radius:16px;padding:6px;pointer-events:none}
+.selmenu div{display:flex;justify-content:space-between;padding:0 14px;height:40px;align-items:center;border-radius:11px;font-size:15px;color:#d9d6d0}
+.selmenu b{font-weight:600;font-variant-numeric:tabular-nums}
+.selmenu .on{background:var(--acc);color:var(--acc-ink);font-weight:650}
 </style>
 </head>
 <body>
@@ -509,6 +560,8 @@ body.geo .pstrip{z-index:2}
   <main class="stage" id="stage">
     <canvas id="view" aria-label="Aperçu"></canvas>
     <div class="cmp-badge">Original</div>
+    <div class="selhud" id="selHud" hidden></div>
+    <div class="selmenu" id="selMenu" hidden></div>
     <div class="pill" id="pill" hidden><i class="spin"></i><span></span></div>
     <div class="zoombar"><button id="zOut" aria-label="Dézoomer">−</button><span id="zLbl">×1</span><button id="zIn" aria-label="Zoomer">+</button><button id="zFit">Ajuster</button><button id="zFull" title="Plein écran" aria-label="Plein écran"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button></div>
     <div class="pstrip"><div class="inner" id="pstrip"></div></div>
@@ -537,18 +590,9 @@ body.geo .pstrip{z-index:2}
         <div id="geoBody"></div>
       </div>
       <div class="pane" id="pane-zones"><div id="zoneBody"></div></div>
+      <div class="pane" id="pane-sel"><div id="selBody"></div></div>
       <div class="pane" id="pane-obj"><div id="objBody"></div></div>
-      <div class="pane" id="pane-sign">
-        <div class="sec">
-          <div class="sec-h">Mes signatures <small>PNG transparent idéal</small></div>
-          <div class="sigs" id="lib"></div>
-        </div>
-        <div class="sec" id="layersSec">
-          <div class="sec-h">Sur la photo</div>
-          <div class="layers" id="layers"></div>
-        </div>
-        <div id="lctrls"></div>
-      </div>
+      <div class="pane" id="pane-sign"><div id="signBody"></div></div>
       <div class="pane" id="pane-export"><div id="expCtrls"></div></div>
       <div class="pane" id="pane-hist"><div id="histBody"></div></div>
     </div>
@@ -560,6 +604,7 @@ body.geo .pstrip{z-index:2}
     <button data-nav="dev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h9M17 6h3M4 12h3M11 12h9M4 18h11M19 18h1"/><circle cx="15" cy="6" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="18" r="2"/></svg><span>Réglages</span></button>
     <button data-nav="geo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 2.5v13a2 2 0 0 0 2 2h13"/><path d="M2.5 6.5h13a2 2 0 0 1 2 2v13"/></svg><span>Rogner</span></button>
     <button data-nav="zones"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9V6a3 3 0 0 1 3-3h3M15 3h3a3 3 0 0 1 3 3v3M21 15v3a3 3 0 0 1-3 3h-3M9 21H6a3 3 0 0 1-3-3v-3"/><circle cx="12" cy="12" r="3.6"/></svg><span>Zones</span></button>
+    <button data-nav="sel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.6"/><circle cx="12" cy="12" r="3" fill="currentColor" stroke="none"/><path d="M12 1.6v2M12 20.4v2M1.6 12h2M20.4 12h2"/></svg><span>Sélectif</span></button>
     <button data-nav="rt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c-4 0-6.5 3-6.5 7.2 0 4.6 3 8.8 6.5 8.8s6.5-4.2 6.5-8.8C18.5 6 16 3 12 3z"/><path d="M9.3 10.2h.01M14.7 10.2h.01M9.8 14.6c1.3 1 3.1 1 4.4 0"/></svg><span>Retouche</span></button>
     <button data-nav="obj"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8.6 19.4-4.9-4.9a1.8 1.8 0 0 1 0-2.6l8.2-8.2a1.8 1.8 0 0 1 2.6 0l5.3 5.3a1.8 1.8 0 0 1 0 2.6l-7.8 7.8z"/><path d="M8.3 7.3 16 15M8.5 20.5H21"/></svg><span>Objets</span></button>
     <button data-nav="blur"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.2s6.4 6.6 6.4 11.2a6.4 6.4 0 0 1-12.8 0C5.6 9.8 12 3.2 12 3.2z"/><path d="M12 17.4a3.2 3.2 0 0 1-3.2-3.2"/></svg><span>Flou</span></button>
@@ -789,6 +834,7 @@ function exifTokens(ex = {}, name = '', index = 0) {
   const m = String(ex.dto || ex.dt || '').match(/(\d{4}):(\d{2}):(\d{2})\s+(\d{2}):(\d{2})/);
   t.date = m ? `${m[1]}.${m[2]}.${m[3]}` : '';
   t.heure = m ? `${m[4]}:${m[5]}` : '';
+  t.annee = m ? m[1] : String(new Date().getFullYear());
   t.fichier = name.replace(/\.[^.]+$/, '');
   t.num = String(index + 1).padStart(2, '0');
   return t;
@@ -1326,6 +1372,7 @@ function fillTextLS(g, t, x, y, ls, align) {
 const _scratch = mkCanvas(2, 2).getContext('2d');
 const _txtCache = new Map();
 function textSrc(ly, targetPx) {
+  if (ly.v) return signSrc(ly, targetPx);
   const lines = String(ly.text || ' ').split('\n'), fam = FONTS[ly.font] || FONTS.sans, wt = ly.bold ? 700 : 400, LH = 1.2;
   const font = f => `${wt} ${f}px ${fam}`;
   _scratch.font = font(100);
@@ -1348,7 +1395,7 @@ function textSrc(ly, targetPx) {
 const anchorRect = (ly, L) => ly.anchor === 'canvas' ? { x: 0, y: 0, w: L.W, h: L.H } : L.photo;
 function layerBox(ly, L, s, toks) {
   const A = anchorRect(ly, L), long = ly.size / 100 * Math.min(A.w, A.h);
-  const src = ly.type === 'img' ? procSig(ly) : textSrc({ ...ly, text: fillTokens(ly.text, toks || {}) || ' ' }, long * s);
+  const src = ly.type === 'img' ? procSig(ly) : textSrc({ ...ly, text: fillTokens(ly.text, toks || {}) || ' ', sub: fillTokens(ly.sub, toks || {}) }, long * s);
   if (!src) return null;
   const k = long / Math.max(src.width, src.height), w = src.width * k, h = src.height * k, rot = (ly.rot || 0) * Math.PI / 180;
   let cx = A.x + ly.x * A.w, cy = A.y + ly.y * A.h;
@@ -1393,6 +1440,126 @@ function reanchor(ly, L, s, toks, anchor) {
   ly.size = clamp(ly.size * Math.min(A1.w, A1.h) / Math.min(A2.w, A2.h), 1, 150);
   if (b && !ly.pos) { ly.x = (b.cx - A2.x) / A2.w; ly.y = (b.cy - A2.y) / A2.h; }
 }
+
+// ===================== polices.js (polices de signature et signatures composées) =====================
+// Polices libres (SIL OFL 1.1, Apache 2.0 pour deux d'entre elles ; voir POLICES.txt), rangées dans polices.bin et chargées à la demande.
+const POL = [
+  ['delafield', 'Mrs Saint Delafield', 'g'], ['muellerhoff', 'Herr Von Muellerhoff', 'g'], ['haviland', 'Mr De Haviland', 'g'], ['stalemate', 'Stalemate', 'g'], ['whisper', 'Whisper', 'g'], ['msmadi', 'Ms Madi', 'g'],
+  ['oooh', 'Oooh Baby', 'g'], ['windsong', 'WindSong', 'g'], ['doulaise', 'Monsieur La Doulaise', 'g'], ['fajardose', 'Miss Fajardose', 'g'], ['inspiration', 'Inspiration', 'g'], ['licorice', 'Licorice', 'g'],
+  ['squarepeg', 'Square Peg', 'g'], ['kristi', 'Kristi', 'g'], ['vujahday', 'Vujahday Script', 'g'], ['waterfall', 'Waterfall', 'g'], ['qwigley', 'Qwigley', 'g'], ['homemade', 'Homemade Apple', 'm'],
+  ['nothing', 'Nothing You Could Do', 'm'], ['aurore', 'La Belle Aurore', 'm'], ['reenie', 'Reenie Beanie', 'm'], ['zeyada', 'Zeyada', 'm'], ['dawning', 'Dawning of a New Day', 'm'], ['rainbow', 'Over the Rainbow', 'm'],
+  ['cedarville', 'Cedarville Cursive', 'm'], ['allura', 'Allura', 'c'], ['alexbrush', 'Alex Brush', 'c'], ['greatvibes', 'Great Vibes', 'c'], ['pinyon', 'Pinyon Script', 'c'], ['parisienne', 'Parisienne', 'c'],
+  ['sacramento', 'Sacramento', 'c'], ['ballet', 'Ballet', 'c'], ['dafoe', 'Mr Dafoe', 'p'], ['yellowtail', 'Yellowtail', 'p'], ['arizonia', 'Arizonia', 'p'], ['hurricane', 'Hurricane', 'p'], ['cherish', 'Cherish', 'p'],
+  ['marck', 'Marck Script', 'p'], ['montserrat', 'Montserrat', 's'], ['josefin', 'Josefin Sans', 's'], ['raleway', 'Raleway', 's'], ['julius', 'Julius Sans One', 's'], ['poiret', 'Poiret One', 's'], ['italiana', 'Italiana', 's'],
+  ['cormorant', 'Cormorant Garamond', 's'], ['cinzel', 'Cinzel', 's'], ['bodoni', 'Bodoni Moda', 's'], ['tenor', 'Tenor Sans', 's'], ['bebas', 'Bebas Neue', 's'],
+];
+const POL_CAT = [['g', 'Griffes'], ['m', 'Écriture'], ['c', 'Calligraphie'], ['p', 'Pinceau'], ['s', 'Studio'], ['x', 'Système']];
+const POLN = new Map(POL.map(p => [p[0], p])), PF = { p: null, buf: null, H: null, o: 0, ok: new Set(), w: {}, bad: 0 };
+const POL_SYS = FONT_OPTS.map(o => o[0]); POL.forEach(([id, n, c]) => { FONTS[id] = `"Enc ${id}", ${c === 's' ? 'Georgia, serif' : '"Snell Roundhand", "Segoe Script", cursive'}`; FONT_OPTS.push([id, n]); });
+const polPack = () => PF.p || (PF.p = fetch('polices.bin').then(r => { if (!r.ok) throw new Error('absent'); return r.arrayBuffer(); }).then(b => {
+  const v = new DataView(b), n = v.getUint32(4, true); PF.H = JSON.parse(new TextDecoder().decode(new Uint8Array(b, 8, n))); PF.o = 8 + n; PF.buf = b; return b; }).catch(e => { PF.p = null; throw e; }));
+// Charge les polices demandées. Renvoie true si une nouvelle est arrivée (les textes sont alors à redessiner).
+function polNeed(ids) {
+  const L = [...new Set(ids)].filter(i => POLN.has(i) && !PF.ok.has(i)); if (!L.length) return Promise.resolve(false);
+  return Promise.all(L.map(i => PF.w[i] || (PF.w[i] = polPack().then(() => { const [o, n] = PF.H[i]; return new FontFace('Enc ' + i, PF.buf.slice(PF.o + o, PF.o + o + n)).load(); })
+    .then(f => { document.fonts.add(f); PF.ok.add(i); txtDrop(); }).catch(e => { delete PF.w[i]; PF.bad = Date.now(); throw e; })))).then(() => true);
+}
+const polOf = (layers, P) => (layers || []).flatMap(l => l.type === 'text' ? [l.font, l.v ? l.sfont : ''] : []).concat(P ? [P.font, P.capFont] : []);
+// Appelé à chaque dessin : charge ce qui manque, puis redessine
+function polWant(layers, P) {
+  const L = polOf(layers, P).filter(i => POLN.has(i) && !PF.ok.has(i)); if (!L.length || polWant.b || Date.now() - PF.bad < 15000) return; polWant.b = true;
+  polNeed(L).then(() => { polWant.b = false; baseKey = ''; invalidate(); if (S.tab === 'sign' && !typingNow()) renderSign(); }).catch(() => { polWant.b = false; if (!polWant.t) { polWant.t = 1; toast(location.protocol === 'file:' ? 'Les polices de signature ne marchent qu’avec la version en ligne' : 'Police indisponible : vérifiez la connexion'); } });
+}
+const typingNow = () => { const a = document.activeElement; return !!a && (a.tagName === 'TEXTAREA' || (a.tagName === 'INPUT' && /^(text|search|number)$/.test(a.type))); };
+
+// ---------- signature composée : nom, deuxième ligne, filet, paraphe, cadre, monogramme, cachet ----------
+const SIGN0 = { v: 2, sub: '', sfont: 'montserrat', ss: 20, sls: 30, sup: true, up: false, fit: false, orn: '', al: 'c', c2: '' };
+const ORN = [['', 'Aucun'], ['filet', 'Filet'], ['cotes', 'Filets de côté'], ['trait', 'Trait de plume'], ['paraphe', 'Paraphe'], ['cadre', 'Cadre fin'], ['barre', 'Barre'], ['mono', 'Monogramme'], ['cachet', 'Cachet rond'], ['diaph', 'Diaphragme']];
+const upFr = s => String(s || '').toLocaleUpperCase('fr-FR');
+const initials = s => { const w = String(s || '').replace(/[©®™]/g, ' ').split(/[\s\-_.·•|/]+/).filter(x => /[\p{L}\p{N}]/u.test(x)); return upFr((w[0] || '')[0] || '') + (w.length > 1 ? upFr(w[w.length - 1][0]) : ''); };
+function inkOf(s, fam, wt, z, ls) { // boîte d'encre d'une ligne posée à l'origine
+  const g = _scratch; g.font = `${wt} ${z}px ${fam}`; g.textAlign = 'left'; g.textBaseline = 'alphabetic'; const m = g.measureText(s), a = Math.max(0, m.actualBoundingBoxAscent), d = Math.max(0, m.actualBoundingBoxDescent);
+  if (!ls) return { w: m.width, l: -m.actualBoundingBoxLeft, r: Math.max(1, m.actualBoundingBoxRight), a, d }; const ch = [...s]; let x = 0, l = 1e9, r = -1e9; ch.forEach(c => { const q = g.measureText(c); l = Math.min(l, x - q.actualBoundingBoxLeft); r = Math.max(r, x + q.actualBoundingBoxRight); x += q.width + ls; }); return { w: x - ls, l, r: Math.max(r, l + 1), a, d };
+}
+// Plan en unités : 100 = corps du nom. Chaque élément : t texte, l trait, r rectangle, o cercle, p plume (contour rempli), a texte sur un arc
+function signPlan(ly) {
+  const it = [], F = FONTS[ly.font] || FONTS.sans, F2 = FONTS[ly.sfont] || FONTS.sans, wt = ly.bold ? 700 : 400, w2 = 400, C2 = ly.c2 || '', orn = ly.orn || '', nm = String(ly.text || ' '), script = !/^s$/.test((POLN.get(ly.font) || [])[2] || (/^(script|hand)$/.test(ly.font) ? 'g' : 's'));
+  const text = (s, fam, w, z, ls, x, y, c) => { const m = inkOf(s, fam, w, z, ls); it.push({ k: 't', s, fam, w, z, ls, x, y, c, b: [x + m.l, y - m.a, x + m.r, y + m.d] }); return m; };
+  const mid = (s, fam, w, z, ls, cx, y, c) => { const m = inkOf(s, fam, w, z, ls); return text(s, fam, w, z, ls, cx - (m.l + m.r) / 2, y, c); };
+  const box = () => it.reduce((b, q) => [Math.min(b[0], q.b[0]), Math.min(b[1], q.b[1]), Math.max(b[2], q.b[2]), Math.max(b[3], q.b[3])], [1e9, 1e9, -1e9, -1e9]);
+  const line = (x0, y0, x1, y1, w) => it.push({ k: 'l', x0, y0, x1, y1, w, c: C2, b: [Math.min(x0, x1) - w / 2, Math.min(y0, y1) - w / 2, Math.max(x0, x1) + w / 2, Math.max(y0, y1) + w / 2] });
+  const ring = (x, y, r, w) => it.push({ k: 'o', x, y, r, w, c: C2, b: [x - r - w / 2, y - r - w / 2, x + r + w / 2, y + r + w / 2] });
+  const sub0 = String(ly.sub || '').trim(), sub = ly.sup ? upFr(sub0) : sub0, sz = Math.max(4, ly.ss || 20), sl = (ly.sls || 0) / 100 * sz, lw = 1.7;
+  if (orn === 'mono' || orn === 'cachet') {
+    const ini = initials(nm) || '·', m = inkOf(ini, F, wt, 100, 0), W = m.r - m.l, Hh = m.a + m.d; let r = Math.hypot(W, Hh) / 2 * 1.16 + 8; const nmU = upFr(nm.replace(/\n/g, ' ')).trim();
+    text(ini, F, wt, 100, 0, -(m.l + m.r) / 2, (m.a - m.d) / 2, '');
+    if (orn === 'mono') { ring(0, 0, r, lw); let y = r + sz * 1.6; mid(nmU, F2, w2, sz, sl, 0, y, ''); if (sub) mid(sub, F2, w2, sz * 0.66, sl * 0.8, 0, y + sz * 1.25, C2); return it; }
+    const len = (t, z, ls) => inkOf(t, F2, w2, z, ls).w, cnt = t => [...t].length; r += 14; const r0 = r; let z = Math.max(sz, r * 0.2), n1 = nmU || ' ', RR; for (let i = 0; i < 12; i++) { RR = r + z * 0.95; const a1 = len(n1, z, z * 0.12) / RR, a2 = sub ? len(sub, z * 0.86, z * 0.12) / (RR + z * 0.66) : 0; if (a1 + a2 < 2 * Math.PI - 0.95 && a1 < 3.6 && a2 < 3.2) break; z *= 0.93; r *= 1.05; }
+    const spread = (t, zz, rr, max) => { const w = len(t, zz, 0), k = cnt(t) - 1; return k > 0 ? clamp((max * rr - w) / k, zz * 0.1, zz * Math.max(0.3, (ly.sls || 0) / 40)) : 0; }, ls1 = spread(n1, z, RR, sub ? 2.7 : 5), z2 = z * 0.86, r2 = RR + z * 0.66, ls2 = sub ? spread(sub, z2, r2, 2.3) : 0; const f = Math.min(1.3, r / r0 * 1.1); it[0].z *= f; it[0].x *= f; it[0].y *= f;
+    ring(0, 0, r, lw * 0.8); ring(0, 0, RR + z * 1.25, lw); it.push({ k: 'a', s: n1, fam: F2, w: w2, z, ls: ls1, r: RR, up: 1, c: C2, b: [0, 0, 0, 0] }); if (sub) { it.push({ k: 'a', s: sub, fam: F2, w: w2, z: z2, ls: ls2, r: r2, up: 0, c: C2, b: [0, 0, 0, 0] }); [-1, 1].forEach(q => it.push({ k: 'd', x: q * (RR + z * 0.33), y: 0, r: z * 0.1, c: C2, b: [0, 0, 0, 0] })); } return it;
+  }
+  // nom, sur une ou plusieurs lignes
+  const L = nm.split('\n').map(s => (ly.up ? upFr(s) : s) || ' '), al = orn === 'barre' ? 'l' : ly.al || 'c', nl = (ly.ls || 0), lh = script ? 88 : 118, M = L.map(s => inkOf(s, F, wt, 100, nl)), W = Math.max(...M.map(m => m.r - m.l));
+  L.forEach((s, i) => { const m = M[i], w = m.r - m.l; text(s, F, wt, 100, nl, (al === 'l' ? 0 : al === 'r' ? W - w : (W - w) / 2) - m.l, (i - L.length + 1) * lh, ''); });
+  const n = box(), low = signLow(it, n), nw = n[2] - n[0], under = (a, b) => { let y = 0; for (let i = Math.max(0, Math.floor((a - n[0]) / 2)); i <= Math.min(low.length - 1, Math.ceil((b - n[0]) / 2)); i++) y = Math.max(y, low[i]); return y; }; let yb = 0;
+  if (orn === 'trait') { const y = 20; it.push(plume([[n[0] + nw * 0.04, y + 9], [n[0] + nw * 0.3, y - 5], [n[0] + nw * 0.62, y - 7], [n[2] + nw * 0.03, y - 1]], 3.3, C2)); }
+  if (orn === 'paraphe') it.push(plume([[n[2] - nw * 0.03, 10], [n[0] + nw * 0.66, 20], [n[0] - nw * 0.08, 20], [n[0] + nw * 0.03, 34], [n[0] + nw * 0.1, 45], [n[0] + nw * 0.5, 24], [n[2] + nw * 0.07, 25]], 3.4, C2));
+  if (orn === 'trait' || orn === 'paraphe') yb = orn === 'trait' ? 30 : 42;
+  if (sub) { // la deuxième ligne se glisse sous le nom sans toucher les jambages
+    let z = sz, ls = sl, m = inkOf(sub, F2, w2, z, ls); const N = [...sub].length; if (ly.fit) { let m0 = inkOf(sub, F2, w2, z, 0); const T = nw * (orn === 'barre' ? 1 : script ? 0.86 : 0.985); if (m0.r - m0.l > T * 0.98) { z *= T * 0.96 / (m0.r - m0.l); m0 = inkOf(sub, F2, w2, z, 0); } ls = clamp((T - (m0.r - m0.l)) / Math.max(1, N - 1), 0.02 * z, 1.5 * z); m = inkOf(sub, F2, w2, z, ls); }
+    const w = m.r - m.l, sd = orn === 'cotes' ? Math.max(z * 1.5, (nw * (script ? 0.88 : 1) - w) / 2 - z * 0.8) : 0, full = w + (sd ? 2 * (sd + z * 0.8) : 0); let x = al === 'l' ? n[0] : al === 'r' ? n[2] - full : (n[0] + n[2]) / 2 - full / 2; const gap = script ? 9 : 22;
+    let top = Math.max(yb, under(x - 3, x + full + 3)) + gap; if (orn === 'filet') { const fl = clamp(nw * 0.34, 30, 170), fx = al === 'l' ? n[0] : al === 'r' ? n[2] - fl : (n[0] + n[2]) / 2 - fl / 2; const y = Math.max(under(fx, fx + fl), under(x, x + full) - 6) + gap + (script ? 5 : 4); line(fx, y, fx + fl, y, lw); top = y + (script ? 15 : 24); }
+    const base = top + m.a; if (sd) { line(x, base - m.a / 2, x + sd, base - m.a / 2, lw); line(x + full - sd, base - m.a / 2, x + full, base - m.a / 2, lw); } text(sub, F2, w2, z, ls, x + (sd ? sd + z * 0.8 : 0) - m.l, base, C2);
+  } else if (orn === 'filet' || orn === 'cotes') { const fl = nw * 0.5, fx = al === 'l' ? n[0] : al === 'r' ? n[2] - fl : (n[0] + n[2]) / 2 - fl / 2, y = under(fx, fx + fl) + 16; line(fx, y, fx + fl, y, lw); }
+  const b = box(); if (orn === 'cadre') { const px = 34, py = 28, x = b[0] - px, y = b[1] - py, w = b[2] - b[0] + 2 * px, h = b[3] - b[1] + 2 * py; it.push({ k: 'r', x, y, wd: w, h, w: lw, c: C2, b: [x - 1, y - 1, x + w + 1, y + h + 1] }); }
+  if (orn === 'barre') line(b[0] - 26, b[1], b[0] - 26, b[3], lw * 1.7); if (orn === 'diaph') it.push({ k: 'i', x: (n[0] + n[2]) / 2, y: b[1] - 56, r: 30, w: lw * 1.2, c: C2, b: [(n[0] + n[2]) / 2 - 32, b[1] - 88, (n[0] + n[2]) / 2 + 32, b[1] - 24] });
+  return it;
+}
+// Bas de l'encre du nom, tous les 2 points en largeur : évite les jambages
+function signLow(it, n) {
+  const w = Math.max(2, Math.ceil((n[2] - n[0]) / 2) + 2), h = Math.max(2, Math.ceil((n[3] - n[1]) / 2) + 2), c = mkCanvas(w, h), g = c.getContext('2d', { willReadFrequently: true }); g.setTransform(0.5, 0, 0, 0.5, -n[0] / 2, -n[1] / 2); g.fillStyle = '#000'; it.forEach(q => signItem(g, q, '#000')); const d = g.getImageData(0, 0, c.width, c.height).data, o = new Float32Array(c.width);
+  for (let x = 0; x < c.width; x++) for (let y = c.height - 1; y >= 0; y--) if (d[(y * c.width + x) * 4 + 3] > 60) { o[x] = (y + 1) * 2 + n[1]; break; } freeCanvas(c); return o;
+}
+// Trait de plume : épaisseur variable le long de courbes de Bézier, extrémités effilées
+function plume(P, w, c) {
+  const pts = []; for (let i = 0; i + 3 < P.length; i += 3) for (let k = i ? 1 : 0; k <= 40; k++) { const t = k / 40, u = 1 - t, a = u * u * u, b = 3 * u * u * t, d = 3 * u * t * t, e = t * t * t; pts.push([0, 1].map(j => a * P[i][j] + b * P[i + 1][j] + d * P[i + 2][j] + e * P[i + 3][j])); }
+  const N = pts.length - 1, A = [], B = []; pts.forEach((p, i) => { const q = pts[Math.min(N, i + 1)], r = pts[Math.max(0, i - 1)], dx = q[0] - r[0], dy = q[1] - r[1], l = Math.hypot(dx, dy) || 1, s = i / N, th = w / 2 * (0.12 + 0.88 * Math.pow(Math.sin(Math.PI * Math.pow(s, 0.8)), 0.8)) * (0.75 + 0.25 * Math.abs(dy / l) + 0.12 * Math.sin(s * 9)); A.push([p[0] - dy / l * th, p[1] + dx / l * th]); B.unshift([p[0] + dy / l * th, p[1] - dx / l * th]); });
+  const o = A.concat(B), b = o.reduce((q, p) => [Math.min(q[0], p[0]), Math.min(q[1], p[1]), Math.max(q[2], p[0]), Math.max(q[3], p[1])], [1e9, 1e9, -1e9, -1e9]); return { k: 'p', o, c, b };
+}
+function signItem(g, q, col) {
+  g.fillStyle = g.strokeStyle = q.c || col; g.textAlign = 'left'; g.textBaseline = 'alphabetic'; if (q.w && q.k !== 't' && q.k !== 'a') g.lineWidth = q.w;
+  if (q.k === 't') { g.font = `${q.w} ${q.z}px ${q.fam}`; fillTextLS(g, q.s, q.x, q.y, q.ls, 'left'); } else if (q.k === 'l') { g.beginPath(); g.moveTo(q.x0, q.y0); g.lineTo(q.x1, q.y1); g.stroke(); } else if (q.k === 'r') g.strokeRect(q.x, q.y, q.wd, q.h); else if (q.k === 'o') { g.beginPath(); g.arc(q.x, q.y, q.r, 0, 7); g.stroke(); } else if (q.k === 'd') { g.beginPath(); g.arc(q.x, q.y, q.r, 0, 7); g.fill(); }
+  else if (q.k === 'p') { g.beginPath(); q.o.forEach((p, i) => i ? g.lineTo(p[0], p[1]) : g.moveTo(p[0], p[1])); g.closePath(); g.fill(); }
+  else if (q.k === 'a') { g.font = `${q.w} ${q.z}px ${q.fam}`; const ch = [...q.s], W = ch.map(c => g.measureText(c).width), T = W.reduce((a, b) => a + b, 0) + q.ls * (ch.length - 1), R = q.r; let a = -T / R / 2; ch.forEach((c, i) => { const m = a + W[i] / R / 2; g.save(); if (q.up) { g.rotate(m); g.translate(-W[i] / 2, -R); } else { g.rotate(-m); g.translate(-W[i] / 2, R); } g.fillText(c, 0, 0); g.restore(); a += (W[i] + q.ls) / R; }); }
+  else if (q.k === 'i') { g.lineJoin = 'round'; g.beginPath(); g.arc(q.x, q.y, q.r, 0, 7); g.stroke(); const n = 6, ri = q.r * 0.46; for (let i = 0; i < n; i++) { const a = i / n * 2 * Math.PI, b = (i + 1) / n * 2 * Math.PI, x0 = q.x + ri * Math.cos(a), y0 = q.y + ri * Math.sin(a), x1 = q.x + ri * Math.cos(b), y1 = q.y + ri * Math.sin(b), dx = x1 - x0, dy = y1 - y0, l = Math.hypot(dx, dy), ux = dx / l, uy = dy / l, ox = x0 - q.x, oy = y0 - q.y, pb = ox * ux + oy * uy, t = -pb + Math.sqrt(Math.max(0, pb * pb - (ox * ox + oy * oy) + q.r * q.r)); g.beginPath(); g.moveTo(x0, y0); g.lineTo(x0 + ux * t, y0 + uy * t); g.stroke(); } }
+}
+const _signCache = new Map(); const txtDrop = () => { [_signCache, _txtCache].forEach(m => { m.forEach(freeCanvas); m.clear(); }); };
+function signSrc(ly, px) { // → canvas à la bonne taille (grand côté ≈ px)
+  px = clamp(Math.ceil(px / 24) * 24, 48, 5000); const key = JSON.stringify([ly.text, ly.sub, ly.font, ly.sfont, ly.bold, ly.ls, ly.color, ly.c2, ly.ss, ly.sls, ly.sup, ly.up, ly.fit, ly.orn, ly.al, px]); if (_signCache.has(key)) return _signCache.get(key);
+  const it = signPlan(ly), R = it.filter(q => q.k === 'o'), b = it.filter(q => !/[ad]/.test(q.k)).reduce((q, p) => [Math.min(q[0], p.b[0]), Math.min(q[1], p.b[1]), Math.max(q[2], p.b[2]), Math.max(q[3], p.b[3])], [1e9, 1e9, -1e9, -1e9]), pad = 6, W = b[2] - b[0] + 2 * pad, Hh = b[3] - b[1] + 2 * pad, k = px / Math.max(W, Hh), c = mkCanvas(W * k, Hh * k), g = c.getContext('2d'); g.setTransform(k, 0, 0, k, (pad - b[0]) * k, (pad - b[1]) * k); it.forEach(q => signItem(g, q, ly.color || '#fff'));
+  _signCache.set(key, c); if (_signCache.size > 40) { const k0 = _signCache.keys().next().value; freeCanvas(_signCache.get(k0)); _signCache.delete(k0); } return c;
+}
+// Modèles prêts à l'emploi : [id, nom, réglages, taille conseillée]
+const SIGN_MODS = [
+  ['griffe', 'Griffe', { font: 'delafield' }, 34],
+  ['griffe2', 'Griffe et métier', { font: 'haviland', sub: 1, sfont: 'montserrat', ss: 16, sls: 32 }, 34],
+  ['studio', 'Studio', { font: 'montserrat', up: true, ls: 26, sub: 1, sfont: 'montserrat', ss: 30, fit: true, orn: 'filet' }, 36],
+  ['paraphe', 'Paraphe', { font: 'muellerhoff', orn: 'paraphe' }, 36],
+  ['edito', 'Éditorial', { font: 'italiana', up: true, ls: 14, sub: 1, sfont: 'josefin', ss: 26, fit: true }, 36],
+  ['mariage', 'Mariage', { font: 'allura', sub: 1, sfont: 'cormorant', ss: 20, sls: 32, orn: 'cotes' }, 36],
+  ['mono', 'Monogramme', { font: 'pinyon', sub: 1, sfont: 'cormorant', ss: 42, sls: 24, orn: 'mono' }, 28],
+  ['cine', 'Cinéma', { font: 'cinzel', up: true, ls: 18, sub: 1, sfont: 'cinzel', ss: 28, sls: 40, orn: 'cotes' }, 40],
+  ['cadre', 'Cadre fin', { font: 'josefin', up: true, ls: 34, sub: 1, sfont: 'josefin', ss: 30, fit: true, orn: 'cadre' }, 30],
+  ['pinceau', 'Coup de pinceau', { font: 'dafoe', orn: 'trait' }, 34],
+  ['cachet', 'Cachet', { font: 'greatvibes', sub: 1, sfont: 'josefin', ss: 26, sls: 22, orn: 'cachet' }, 24],
+  ['barre', 'Barre', { font: 'raleway', ls: 4, sub: 1, sfont: 'raleway', ss: 34, sls: 18, orn: 'barre' }, 32],
+  ['reportage', 'Reportage', { font: 'reenie', sub: 0 }, 30],
+  ['mode', 'Mode', { font: 'bodoni', up: true, ls: 0, sub: 1, sfont: 'montserrat', ss: 20, fit: true }, 36],
+  ['diaph', 'Diaphragme', { font: 'poiret', up: true, ls: 24, sub: 1, sfont: 'poiret', ss: 32, sls: 40, orn: 'diaph' }, 34],
+  ['carnet', 'Carnet', { font: 'homemade', sub: 1, sfont: 'raleway', ss: 19, sls: 26, al: 'l' }, 34],
+  ['discret', 'Discrète', { font: 'raleway', ls: 6, pre: '© ' }, 24],
+  ['affiche', 'Affiche', { font: 'bebas', up: true, ls: 10, sub: 1, sfont: 'montserrat', ss: 22, fit: true }, 32],
+];
 
 // ===================== filters.js (retouche photo GPU, façon Lightroom) =====================
 const BANDS = [['r', 'Rouge', '#e5484d'], ['o', 'Orange', '#f08a24'], ['y', 'Jaune', '#e8c22c'], ['g', 'Vert', '#46a758'],
@@ -3364,10 +3531,10 @@ function pix(cmd, m, tr) {
 // Chaque zone est un masque + ses propres réglages, appliqués sur la photo entière, avant le flou et la géométrie. Les contours suivent la photo
 // pixel par pixel (opacité ≈ a·RVB + b, comme le détourage) : le rendu est le même à l'écran et dans le fichier exporté.
 const ZN = 1024, SCENE = ['ciel', 'plantes', 'sol', 'eau', 'relief', 'bati', 'gens', 'vehicules', 'animaux', 'autre'], PERS = ['fond', 'cheveux', 'corps', 'visage', 'vetements', 'accessoires'];
-const ZSRC = { ciel: 'Ciel', plantes: 'Plantes', sol: 'Sol', eau: 'Eau', relief: 'Relief', bati: 'Bâtiments', gens: 'Personnes', vehicules: 'Véhicules', animaux: 'Animaux', visage: 'Visage', peau: 'Peau', cheveux: 'Cheveux', vetements: 'Vêtements', accessoires: 'Accessoires', sujet: 'Sujet', fond: 'Arrière-plan', objet: 'Objet', pinceau: 'Pinceau', lin: 'Dégradé', rad: 'Cercle', couleur: 'Couleur', clairs: 'Tons clairs', sombres: 'Tons sombres' };
-const ZP = { exp: 0, con: 0, hi: 0, sh: 0, wh: 0, bl: 0, temp: 0, tint: 0, sat: 0, vib: 0, hue: 0, clar: 0, dehaze: 0, sharp: 0, col: '', colA: 0 }, ZK = Object.keys(ZP).filter(k => k !== 'col');
+const ZSRC = { ciel: 'Ciel', plantes: 'Plantes', sol: 'Sol', eau: 'Eau', relief: 'Relief', bati: 'Bâtiments', gens: 'Personnes', vehicules: 'Véhicules', animaux: 'Animaux', visage: 'Visage', peau: 'Peau', cheveux: 'Cheveux', vetements: 'Vêtements', accessoires: 'Accessoires', sujet: 'Sujet', fond: 'Arrière-plan', objet: 'Objet', pinceau: 'Pinceau', lin: 'Dégradé', rad: 'Cercle', couleur: 'Couleur', clairs: 'Tons clairs', sombres: 'Tons sombres', pt: 'Point', aire: 'Zone' };
+const ZP = { exp: 0, lum: 0, con: 0, hi: 0, sh: 0, wh: 0, bl: 0, temp: 0, tint: 0, sat: 0, vib: 0, hue: 0, clar: 0, str: 0, dehaze: 0, sharp: 0, col: '', colA: 0 }, ZK = Object.keys(ZP).filter(k => k !== 'col');
 const ZONE0 = { src: '', on: true, inv: false, amt: 100, fea: 0, ext: 0, ...ZP };
-const ZONE_N = { exp: 'Exposition', con: 'Contraste', hi: 'Hautes lumières', sh: 'Ombres', wh: 'Blancs', bl: 'Noirs', temp: 'Température', tint: 'Teinte', sat: 'Saturation', vib: 'Vibrance', hue: 'Décalage des couleurs', clar: 'Clarté', dehaze: 'Correction du voile', sharp: 'Netteté', col: 'Couleur', colA: 'Force de la couleur', amt: 'Intensité', fea: 'Adoucir le bord', ext: 'Étendre', inv: 'Inversée', on: 'Active' };
+const ZONE_N = { exp: 'Exposition', lum: 'Luminosité', str: 'Structure', r: 'Rayon', tol: 'Couleurs proches', con: 'Contraste', hi: 'Hautes lumières', sh: 'Ombres', wh: 'Blancs', bl: 'Noirs', temp: 'Température', tint: 'Teinte', sat: 'Saturation', vib: 'Vibrance', hue: 'Décalage des couleurs', clar: 'Clarté', dehaze: 'Correction du voile', sharp: 'Netteté', col: 'Couleur', colA: 'Force de la couleur', amt: 'Intensité', fea: 'Adoucir le bord', ext: 'Étendre', inv: 'Inversée', on: 'Active' };
 const zoneName = z => z ? (z.n || ZSRC[z.src] || 'Zone') + (z.inv ? ' (inverse)' : '') : 'Zone';
 const zoneFx = z => ZK.some(k => +z[k]) && (z.colA && !z.col ? ZK.some(k => k !== 'colA' && +z[k]) : true), locsOn = A => !!A && !!A.loc && A.loc.some(z => z.on && +z.amt && zoneFx(z));
 const zoneNew = (src, o) => ({ id: 'z' + uid(), ...ZONE0, src, ...o });
@@ -3451,12 +3618,14 @@ function zPix(ph, src) { // photo (sans retouche) à la taille de travail, gard�
   const key = pxKey(ph) + '|' + ph.id; if (ph.zPx && ph.zPx.key === key) return ph.zPx; const cv = src || ph.prev || ph.__det; if (!cv) return null; const [w, h] = zGrid(ph), c = drawFit(cv, 0, 0, cv.naturalWidth || cv.width, cv.naturalHeight || cv.height, w, h), d = c.getContext('2d', { willReadFrequently: true }).getImageData(0, 0, w, h).data; freeCanvas(c); return ph.zPx = { key, w, h, d };
 }
 function zoneM(ph, z, src) {
-  const need = semUse(z) ? (semOk(ph) ? ph.sem.v : '') : /^(sujet|fond)$/.test(z.src) ? (cutOf(ph, src) ? ph.cut.key : '') : 'x'; if (!need) return null; const ed = zoneEd(ph, z);
-  const key = [pxKey(ph), need, z.src, z.inv, z.fea, z.ext, z.mk ? z.mk.length + z.mk.slice(0, 40) : '', z.pts && z.pts.join(), [z.x0, z.y0, z.x1, z.y1, z.cx, z.cy, z.rx, z.ry, z.rot, z.tol, z.pk].join(), ed.map(editId).join()].join('|'); ph.zc = ph.zc || new Map(); const old = ph.zc.get(z.id); if (old && old.key === key) return old;
-  const X = zPix(ph, src); if (!X) return null; const { w, h, d } = X, n = w * h, A = () => new Float32Array(n), t = A(); let p, cf = null, lo = null, hi = null, soft = false, r = 6, eps = 2e-4, nr = 3, fr = 7;
+  const live = isSel(z) && S.sLive === z.id, need = semUse(z) ? (semOk(ph) ? ph.sem.v : '') : /^(sujet|fond)$/.test(z.src) ? (cutOf(ph, src) ? ph.cut.key : '') : 'x'; if (!need) return null; const ed = zoneEd(ph, z);
+  const key = [pxKey(ph), need, z.src, z.inv, z.fea, z.ext, z.mk ? z.mk.length + z.mk.slice(0, 40) : '', z.pts && z.pts.join(), [z.x0, z.y0, z.x1, z.y1, z.cx, z.cy, z.rx, z.ry, z.rot, z.tol, z.pk].join(), ed.map(editId).join(), z.src === 'pt' ? ptKey(z) : z.poly ? z.poly.join() : '', live ? 'L' : ''].join('|'); ph.zc = ph.zc || new Map(); const old = ph.zc.get(z.id); if (old && old.key === key) return old;
+  const X = live ? zLow(ph) : zPix(ph, src); if (!X) return null; const { w, h, d } = X, n = w * h, A = () => new Float32Array(n), t = A(); let p, cf = null, lo = null, hi = null, soft = false, loose = false, r = 6, eps = 2e-4, nr = 3, fr = 7;
   if (/^(sujet|fond)$/.test(z.src)) { const C = ph.cut; if (C.empty && z.src === 'sujet') return null; p = A(); if (C.empty) p.fill(0); else if (C.w === w && C.h === h) for (let i = 0; i < n; i++) p[i] = C.a[i] / 255; else mapUpWH(C.a, C.w, C.h, p, w, h); if (z.src === 'fond') for (let i = 0; i < n; i++) p[i] = 1 - p[i]; r = 4; nr = 2; fr = 3; eps = 3e-4; }
   else if (semUse(z)) { p = semMap(ph, z.src, w, h); if (semHas(z.src) && z.src !== 'gens') { const c0 = guidedCoef(d, p, w, h, 6, 3e-4), L = extremum(p, w, h, 6, false), U = extremum(p, w, h, 6, true); for (let i = 0; i < n; i++) p[i] = sstep(0.32, 0.68, clamp((c0[4 * i] * d[4 * i] + c0[4 * i + 1] * d[4 * i + 1] + c0[4 * i + 2] * d[4 * i + 2]) / 255 + c0[4 * i + 3], L[i], U[i])); r = 4; nr = 2; fr = 3; eps = 1e-4; } else { for (let i = 0; i < n; i++) p[i] = sstep(0.2, 0.8, p[i]); r = 6; nr = 3; fr = 6; eps = 2e-4; } }
-  else if (z.src === 'objet') { p = A(); if (z.mk) { const m = rleDec(z.mk, 65536), s = 256 / Math.max(ph.w, ph.h); mapUp(m, 0, 256, w, h, 0, 0, 256 / (ph.w * s), 256 / (ph.h * s), p, (a, v) => sstep(0.3, 0.7, v)); } r = 5; nr = 3; fr = 4; }
+  else if (z.src === 'pt') { p = ptShare(X, z); loose = !live; soft = live; r = 7; eps = 6e-4; nr = fr = 3; }
+  else if (z.src === 'objet' || z.mk) { p = A(); if (z.mk) { const m = rleDec(z.mk, 65536), s = 256 / Math.max(ph.w, ph.h); mapUp(m, 0, 256, w, h, 0, 0, 256 / (ph.w * s), 256 / (ph.h * s), p, (a, v) => sstep(0.3, 0.7, v)); } r = 5; nr = 3; fr = 4; }
+  else if (z.src === 'aire') { p = polyMask(z.poly || [], w, h); loose = !live; r = 8; eps = 5e-4; nr = fr = 4; }
   else { p = A(); soft = true; const L = (x, y) => (0.2126 * d[4 * (y * w + x)] + 0.7152 * d[4 * (y * w + x) + 1] + 0.0722 * d[4 * (y * w + x) + 2]) / 255;
     if (z.src === 'lin') { const ax = z.x0 * w, ay = z.y0 * h, bx = z.x1 * w - ax, by = z.y1 * h - ay, q = bx * bx + by * by || 1; for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) p[y * w + x] = 1 - sstep(0, 1, ((x - ax) * bx + (y - ay) * by) / q); }
     else if (z.src === 'rad') { const c = Math.cos(z.rot || 0), s = Math.sin(z.rot || 0), M = Math.max(w, h), f = 0.25 + 0.0065 * z.fea; for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { const X = (x - z.cx * w) / M, Y = (y - z.cy * h) / M, q = Math.hypot((X * c + Y * s) / z.rx, (Y * c - X * s) / z.ry); p[y * w + x] = 1 - sstep(1 - f, 1 + f, q); } }
@@ -3466,44 +3635,67 @@ function zoneM(ph, z, src) {
     for (let i = 0; i < ed.length;) { let j = i; while (j < ed.length && ed[j].m === ed[i].m) j++; const o = st(e => ed.indexOf(e) >= i && ed.indexOf(e) < j), er = ed[i].m === 'erase'; if (o) { any = true; for (let q = 0; q < n; q++) p[q] = er ? p[q] * (1 - o[q]) : Math.max(p[q], o[q]); } i = j; } if (any && z.src === 'pinceau') boxMean(p, w, h, 2, p, t); }
   if (z.ext) { const e = Math.max(1, Math.round(Math.abs(z.ext) / 100 * 0.05 * ZN)); p = extremum(p, w, h, e, z.ext > 0); boxMean(p, w, h, Math.max(1, e >> 1), p, t); soft = soft || Math.abs(z.ext) > 30; }
   if (z.inv) for (let i = 0; i < n; i++) p[i] = 1 - p[i];
-  if (z.fea && z.src !== 'rad') { const e = Math.max(1, Math.round(z.fea / 100 * 0.055 * ZN)); boxMean(p, w, h, e, p, t); boxMean(p, w, h, e, p, t); soft = true; }
+  if (z.fea && z.src !== 'rad') { const e = Math.max(1, Math.round(z.fea / 100 * 0.055 * Math.max(w, h))); boxMean(p, w, h, e, p, t); boxMean(p, w, h, e, p, t); if (!loose) soft = true; }
   const a = new Uint8Array(n), coef = new Uint16Array(4 * n), lim = new Uint8Array(2 * n); let sum = 0;
   if (soft) for (let i = 0; i < n; i++) { const v = clamp(p[i], 0, 1); a[i] = Math.round(255 * v); coef[4 * i + 3] = F16(v); lim[2 * i + 1] = 255; sum += v; }
+  else if (loose) { cf = guidedCoef(d, p, w, h, r, eps); lo = extremum(p, w, h, nr, false); hi = extremum(p, w, h, fr, true); for (let i = 0; i < n; i++) { const l = clamp(lo[i], 0, 1), u = clamp(hi[i], 0, 1), v = clamp((cf[4 * i] * d[4 * i] + cf[4 * i + 1] * d[4 * i + 1] + cf[4 * i + 2] * d[4 * i + 2]) / 255 + cf[4 * i + 3], l, u); a[i] = Math.round(255 * clamp((v - 0.04) / 0.92, 0, 1)); lim[2 * i] = Math.floor(255 * l); lim[2 * i + 1] = Math.ceil(255 * u); for (let c = 0; c < 4; c++) coef[4 * i + c] = F16(cf[4 * i + c]); sum += v; } }
   else { cf = guidedCoef(d, p, w, h, r, eps); lo = extremum(p, w, h, nr, false); hi = extremum(p, w, h, fr, true); boxMean(lo, w, h, 1, lo, t); boxMean(hi, w, h, 1, hi, t); for (let i = 0; i < n; i++) { const l = sstep(0.45, 0.95, lo[i]), u = Math.max(l, sstep(0.03, 0.5, hi[i])), v = clamp((cf[4 * i] * d[4 * i] + cf[4 * i + 1] * d[4 * i + 1] + cf[4 * i + 2] * d[4 * i + 2]) / 255 + cf[4 * i + 3], l, u); a[i] = Math.round(255 * clamp((v - 0.04) / 0.92, 0, 1)); lim[2 * i] = Math.round(255 * l); lim[2 * i + 1] = Math.round(255 * u); for (let c = 0; c < 4; c++) coef[4 * i + c] = F16(cf[4 * i + c]); sum += v; } }
   // luminance très floue, mesurée dans la zone seulement (clarté sans halo au contact d'un élément sombre ou clair)
   const kb = 200 / Math.max(w, h), bw = Math.max(4, Math.round(w * kb)), bh = Math.max(4, Math.round(h * kb)), bn = bw * bh, by = new Float32Array(bn), bm = new Float32Array(bn), bg = new Float32Array(bn), bt = new Float32Array(bn), sx = w / bw, sy = h / bh; for (let y = 0; y < bh; y++) for (let x = 0; x < bw; x++) { let q = 0, m = 0, k = 0; for (let v = 0; v < 3; v++) for (let u = 0; u < 3; u++) { const j = Math.min(h - 1, (y + (v + 0.5) / 3) * sy | 0) * w + Math.min(w - 1, (x + (u + 0.5) / 3) * sx | 0), l = 0.2126 * d[4 * j] + 0.7152 * d[4 * j + 1] + 0.0722 * d[4 * j + 2], o = a[j] / 255; q += l * o; m += o; k += l; } const i = y * bw + x; by[i] = q / 9; bm[i] = m / 9; bg[i] = k / 9; }
   for (let i = 0; i < 3; i++) for (const q of [by, bm, bg]) boxMean(q, bw, bh, 3, q, bt); const bd = new Uint8Array(bn); for (let i = 0; i < bn; i++) bd[i] = (by[i] + 0.02 * bg[i]) / (bm[i] + 0.02);
-  const M = { key, id: uid(), w, h, a, coef, lim, bl: { w: bw, h: bh, d: bd }, area: sum / n }; ph.zc.set(z.id, M); if (!ph.tmp) ph.zc.forEach((v, k) => { if (!k.startsWith('rt-') && !S.adj.loc.some(q => q.id === k)) ph.zc.delete(k); }); return M;
+  let py = 0; if (isSel(z)) { let q = 0, m = 0; for (let i = 0; i < n; i += 7) { const o = a[i]; if (o) { q += o * (0.2126 * d[4 * i] + 0.7152 * d[4 * i + 1] + 0.0722 * d[4 * i + 2]); m += o; } } py = m ? q / m / 255 : 0.5; }
+  const M = { key, id: uid(), pid: z.id, py, w, h, a, coef, lim, bl: { w: bw, h: bh, d: bd }, area: sum / n }; ph.zc.set(z.id, M); if (!ph.tmp) ph.zc.forEach((v, k) => { if (!k.startsWith('rt-') && !S.adj.loc.some(q => q.id === k)) ph.zc.delete(k); }); return M;
 }
+// ---------- Sélectif : points (cercle doux × ressemblance de couleur) et zones entourées au doigt ----------
+const isSel = z => z.src === 'pt' || z.src === 'aire', LUM_EV = 0.017; // luminosité ±100 → environ ±1,7 EV
+function zLow(ph) { // petite version de la photo : le masque suit le doigt sans attendre
+  const X = zPix(ph); if (!X) return null; if (ph.zPxL && ph.zPxL.key === X.key) return ph.zPxL; const k = 360 / Math.max(X.w, X.h), w = Math.max(8, Math.round(X.w * k)), h = Math.max(8, Math.round(X.h * k)), a = mkCanvas(X.w, X.h); a.getContext('2d').putImageData(new ImageData(new Uint8ClampedArray(X.d), X.w, X.h), 0, 0); const c = drawFit(a, 0, 0, X.w, X.h, w, h), d = c.getContext('2d', { willReadFrequently: true }).getImageData(0, 0, w, h).data; freeCanvas(a); freeCanvas(c); return ph.zPxL = { key: X.key, w, h, d };
+}
+const ptOthers = z => S.adj.loc.filter(q => q.src === 'pt' && q !== z && q.id !== z.id && q.on && zoneFx(q)), ptGeo = z => [z.cx, z.cy, z.r, z.tol, z.pk].join(), ptKey = z => ptGeo(z) + (zoneFx(z) ? '|' + ptOthers(z).map(ptGeo).join('/') : '');
+function ptRaw(X, z) {
+  const { w, h, d } = X, o = new Float32Array(w * h), M = Math.max(w, h), R = Math.max(2, (z.r || 0.16) * M), cx = z.cx * w, cy = z.cy * h, tol = z.tol == null ? 50 : z.tol, k = 9 + 1.02 * tol, all = tol >= 99 || !z.pk, [r0, g0, b0] = z.pk || [0, 0, 0], y0 = 0.299 * r0 + 0.587 * g0 + 0.114 * b0, u0 = r0 - y0, v0 = b0 - y0;
+  const xa = Math.max(0, Math.floor(cx - R)), xb = Math.min(w - 1, Math.ceil(cx + R)), ya = Math.max(0, Math.floor(cy - R)), yb = Math.min(h - 1, Math.ceil(cy + R)), st = M > 600 ? 1 : 0; for (let y = ya; y <= yb; y++) for (let x = xa; x <= xb; x++) { const q = Math.hypot(x + 0.5 - cx, y + 0.5 - cy) / R; if (q >= 1) continue; let f = 1 - sstep(0.28, 1, q); if (!all) { let r = 0, g = 0, b = 0, n = 0; for (let j = Math.max(0, y - st); j <= Math.min(h - 1, y + st); j++) for (let i = Math.max(0, x - st); i <= Math.min(w - 1, x + st); i++) { const e = 4 * (j * w + i); r += d[e]; g += d[e + 1]; b += d[e + 2]; n++; } r /= n; g /= n; b /= n; const Y = 0.299 * r + 0.587 * g + 0.114 * b; f *= 1 - sstep(0.5 * k, 1.5 * k, Math.hypot(r - Y - u0, b - Y - v0) + 0.5 * Math.abs(Y - y0)); } o[y * w + x] = f; } return o;
+}
+function ptShare(X, z) { // deux points qui se recouvrent se partagent l'endroit : chacun garde ce qui lui ressemble le plus
+  const p = ptRaw(X, z); if (!zoneFx(z)) return p; const O = ptOthers(z).filter(q => Math.hypot((q.cx - z.cx) * X.w, (q.cy - z.cy) * X.h) < (q.r + z.r) * Math.max(X.w, X.h)); if (!O.length) return p; const s = new Float32Array(p.length); O.forEach(q => { const u = ptRaw(X, q); for (let i = 0; i < s.length; i++) s[i] += u[i] * u[i]; }); for (let i = 0; i < p.length; i++) if (p[i] > 0 && s[i] > 0) { const a = p[i] * p[i]; p[i] *= a / (a + s[i]); } return p;
+}
+function polyMask(P, w, h) { const o = new Float32Array(w * h); if (P.length < 3) return o; const c = mkCanvas(w, h), g = c.getContext('2d', { willReadFrequently: true }); g.fillStyle = '#fff'; g.beginPath(); P.forEach((q, i) => i ? g.lineTo(q[0] * w, q[1] * h) : g.moveTo(q[0] * w, q[1] * h)); g.closePath(); g.fill(); const d = g.getImageData(0, 0, w, h).data; for (let i = 0; i < o.length; i++) o[i] = d[4 * i + 3] / 255; freeCanvas(c); return o; }
 function mapUpWH(s, sw, sh, o, w, h) { for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) o[y * w + x] = s[Math.min(sh - 1, (y + 0.5) * sh / h | 0) * sw + Math.min(sw - 1, (x + 0.5) * sw / w | 0)] / 255; }
 
 // ---------- moteur : jusqu'à 4 zones par passe ----------
 const LOC_FS = `#version 300 es
 precision highp float; precision highp sampler2D;
 in vec2 v; out vec4 o;
-uniform sampler2D uI, uG, uM0, uM1, uM2, uM3, uR0, uR1, uR2, uR3, uB0, uB1, uB2, uB3; uniform vec4 uL[4], uT[4], uC[4], uD[4]; uniform vec3 uK[4]; uniform int uN; uniform vec2 uPx; uniform float uFl;
+uniform sampler2D uI, uG, uM0, uM1, uM2, uM3, uR0, uR1, uR2, uR3, uB0, uB1, uB2, uB3; uniform vec4 uL[4], uT[4], uC[4], uD[4]; uniform vec3 uK[4]; uniform vec4 uS, uV; uniform int uN; uniform vec2 uPx;
 float luma(vec3 c){ return dot(c, vec3(0.2126, 0.7152, 0.0722)); }
 float ma(sampler2D M, sampler2D R, vec3 g){ vec4 k = texture(M, v); vec2 l = texture(R, v).rg; return clamp((clamp(dot(k.rgb, g) + k.a, l.x, l.y) - 0.04) / 0.92, 0.0, 1.0); }
 vec3 hueRot(vec3 c, float a){ float s = sin(a), k = cos(a); vec3 w = vec3(0.57735); return c * k + cross(w, c) * s + w * dot(w, c) * (1.0 - k); }
-vec3 zone(vec3 c, vec4 L, vec4 T, vec4 C, vec4 D, vec3 K, float det, vec3 nb){
+// Détail de taille moyenne : écart à une moyenne qui s'arrête aux contours (pas de halo)
+float dt = 0.0;
+float fine(float y0){ float a = y0, na = 1.0, b = y0, nb = 1.0;
+  for (int i = 0; i < 26; i++) { float f = (float(i) + 0.5) / 26.0, t = float(i) * 2.39996; float y = luma(texture(uI, v + vec2(cos(t), sin(t)) * sqrt(f) * 15.0 * uPx).rgb), e = y - y0, w = exp(-e * e * 26.0); b += y * w; nb += w; if (f < 0.22) { a += y * w; na += w; } }
+  float d = (y0 - b / nb) + 0.6 * (y0 - a / na); return d * smoothstep(0.0, 0.014, abs(d)); }
+vec3 zone(vec3 c, vec4 L, vec4 T, vec4 C, vec4 D, vec3 K, float st, float pv, float det, vec3 nb){
   vec3 lin = pow(max(c, 0.0), vec3(2.2)), wb = vec3(1.0 + T.z * 0.32, 1.0 - T.w * 0.2, 1.0 - T.z * 0.32); lin *= wb / luma(wb) * exp2(L.x); c = pow(lin, vec3(1.0 / 2.2)); vec3 t = max(c - 0.8, 0.0); c = min(c, 0.8) + 0.2 * (1.0 - exp(-t / 0.2));
   if (D.x > 0.0) { float d = D.x * 0.16; c = (c - d) / (1.0 - d); c = mix(vec3(luma(c)), c, 1.0 + D.x * 0.3); } else c = mix(c, vec3(0.86), -D.x * 0.35);
   float bp = -T.y * 0.08, wp = 1.0 - T.x * 0.12; c = clamp((c - bp) / (wp - bp), 0.0, 1.0);
   float y = luma(c), wH = smoothstep(0.45, 1.0, y), wS = 1.0 - smoothstep(0.0, 0.55, y), dl = L.z * wH * (L.z < 0.0 ? y : 1.0 - y) * 0.6 + L.w * wS * (L.w > 0.0 ? 1.0 - y : y) * 0.6, r = min((y + dl) / max(y, 0.002), 3.0);
   c = clamp(dl >= 0.0 ? mix(c + dl, c * r, 0.3) : mix(c + dl, c * r, 0.6), 0.0, 1.0);
-  vec3 sc = c * c * c * (c * (c * 6.0 - 15.0) + 10.0); c = L.y >= 0.0 ? mix(c, sc, L.y) : mix(c, 0.5 + (c - 0.5) * 0.55, -L.y);
-  y = luma(c); c += det * C.w * 1.8 * (1.0 - pow(abs(2.0 * y - 1.0), 2.0)); if (D.y > 0.0) c += (luma(texture(uI, v).rgb) - luma(nb)) * D.y * 2.5; else c = mix(c, c + (nb - texture(uI, v).rgb), -D.y); c = clamp(c, 0.0, 1.0);
+  if (pv > 0.0) { // Sélectif : contraste autour de la luminosité de l'endroit, sans forcer les couleurs
+    y = luma(c); float n, g = 1.0 + max(L.y, 0.0) * 1.25; if (L.y >= 0.0) n = y < pv ? pv * pow(y / pv, g) : 1.0 - (1.0 - pv) * pow((1.0 - y) / (1.0 - pv), g); else n = y - (pv - y) * 0.6 * L.y; c = clamp(mix(c + n - y, c * min(n / max(y, 0.002), 3.0), 0.55), 0.0, 1.0); }
+  else { vec3 sc = c * c * c * (c * (c * 6.0 - 15.0) + 10.0); c = L.y >= 0.0 ? mix(c, sc, L.y) : mix(c, 0.5 + (c - 0.5) * 0.55, -L.y); }
+  y = luma(c); c += det * C.w * 1.8 * (1.0 - pow(abs(2.0 * y - 1.0), 2.0)); if (D.y > 0.0) c += (luma(texture(uI, v).rgb) - luma(nb)) * D.y * 2.5; else c = mix(c, c + (nb - texture(uI, v).rgb), -D.y); if (st > 0.0) c += dt * st * 2.3 * (1.0 - pow(abs(2.0 * luma(clamp(c, 0.0, 1.0)) - 1.0), 3.0)); else c += dt * st * 0.62; c = clamp(c, 0.0, 1.0);
   if (C.z != 0.0) c = clamp(hueRot(c, C.z * 3.14159), 0.0, 1.0);
   y = luma(c); float mx = max(c.r, max(c.g, c.b)), mn = min(c.r, min(c.g, c.b)); c = mix(vec3(y), c, 1.0 + C.y * (C.y > 0.0 ? 1.0 - (mx - mn) : 1.0)); c = max(mix(vec3(y), c, 1.0 + C.x), 0.0);
   if (D.z > 0.0) { y = luma(c); float k = max(luma(K), 0.04); vec3 a = K * (y / k), b = K + (y - k); a = clamp(a + max(max(a.r, max(a.g, a.b)) - 1.0, 0.0) * 0.5, 0.0, 1.0); c = mix(c, clamp(mix(a, b, smoothstep(0.35, 0.95, y)), 0.0, 1.0), D.z); }
   return clamp(c, 0.0, 1.0); }
 void main(){
-  vec4 s = texture(uI, v); vec3 c = s.rgb, g = texture(uG, v).rgb; float y0 = luma(c); vec3 nb = vec3(0.0);
+  vec4 s = texture(uI, v); vec3 c = s.rgb, g = texture(uG, v).rgb; float y0 = luma(c); vec3 nb = vec3(0.0); if (dot(abs(uS), vec4(1.0)) > 0.0) dt = fine(y0);
   for (int i = 0; i < 8; i++) { float a = float(i) * 0.7854; nb += texture(uI, v + vec2(cos(a), sin(a)) * uPx * (i % 2 == 0 ? 1.2 : 2.2)).rgb; } nb *= 0.125;
-  float m = ma(uM0, uR0, g) * uD[0].w; if (m > 0.001) c = mix(c, zone(c, uL[0], uT[0], uC[0], uD[0], uK[0], y0 - texture(uB0, v).r, nb), m);
-  if (uN > 1) { m = ma(uM1, uR1, g) * uD[1].w; if (m > 0.001) c = mix(c, zone(c, uL[1], uT[1], uC[1], uD[1], uK[1], y0 - texture(uB1, v).r, nb), m); }
-  if (uN > 2) { m = ma(uM2, uR2, g) * uD[2].w; if (m > 0.001) c = mix(c, zone(c, uL[2], uT[2], uC[2], uD[2], uK[2], y0 - texture(uB2, v).r, nb), m); }
-  if (uN > 3) { m = ma(uM3, uR3, g) * uD[3].w; if (m > 0.001) c = mix(c, zone(c, uL[3], uT[3], uC[3], uD[3], uK[3], y0 - texture(uB3, v).r, nb), m); }
+  float m = ma(uM0, uR0, g) * uD[0].w; if (m > 0.001) c = mix(c, zone(c, uL[0], uT[0], uC[0], uD[0], uK[0], uS.x, uV.x, y0 - texture(uB0, v).r, nb), m);
+  if (uN > 1) { m = ma(uM1, uR1, g) * uD[1].w; if (m > 0.001) c = mix(c, zone(c, uL[1], uT[1], uC[1], uD[1], uK[1], uS.y, uV.y, y0 - texture(uB1, v).r, nb), m); }
+  if (uN > 2) { m = ma(uM2, uR2, g) * uD[2].w; if (m > 0.001) c = mix(c, zone(c, uL[2], uT[2], uC[2], uD[2], uK[2], uS.z, uV.z, y0 - texture(uB2, v).r, nb), m); }
+  if (uN > 3) { m = ma(uM3, uR3, g) * uD[3].w; if (m > 0.001) c = mix(c, zone(c, uL[3], uT[3], uC[3], uD[3], uK[3], uS.w, uV.w, y0 - texture(uB3, v).r, nb), m); }
   o = vec4(c, s.a); }`;
 const LOC = (() => {
   let cv = null, gl = null, pr = null, U = {}, tI, tG, failed = false, pool = new Map(), src0 = null, k0 = '', g0 = null, fbT = [], maxT = 4096;
@@ -3515,14 +3707,14 @@ const LOC = (() => {
       cv.addEventListener('webglcontextlost', e => { e.preventDefault(); gl = null; }, false); const sh = (t, s) => { const o = gl.createShader(t); gl.shaderSource(o, s); gl.compileShader(o); if (!gl.getShaderParameter(o, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(o)); return o; };
       pr = gl.createProgram(); gl.attachShader(pr, sh(gl.VERTEX_SHADER, '#version 300 es\nin vec2 p; out vec2 v; void main(){ v = p * 0.5 + 0.5; gl_Position = vec4(p, 0.0, 1.0); }')); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, LOC_FS)); gl.linkProgram(pr); if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(pr)); gl.useProgram(pr);
       gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW); const a = gl.getAttribLocation(pr, 'p'); gl.enableVertexAttribArray(a); gl.vertexAttribPointer(a, 2, gl.FLOAT, false, 0, 0);
-      U = {}; ['uI', 'uG', 'uM0', 'uM1', 'uM2', 'uM3', 'uR0', 'uR1', 'uR2', 'uR3', 'uB0', 'uB1', 'uB2', 'uB3'].forEach((n, i) => gl.uniform1i(gl.getUniformLocation(pr, n), i)); ['uL', 'uT', 'uC', 'uD', 'uK', 'uN', 'uPx'].forEach(n => { U[n] = gl.getUniformLocation(pr, n); });
+      U = {}; ['uI', 'uG', 'uM0', 'uM1', 'uM2', 'uM3', 'uR0', 'uR1', 'uR2', 'uR3', 'uB0', 'uB1', 'uB2', 'uB3'].forEach((n, i) => gl.uniform1i(gl.getUniformLocation(pr, n), i)); ['uL', 'uT', 'uC', 'uD', 'uK', 'uS', 'uV', 'uN', 'uPx'].forEach(n => { U[n] = gl.getUniformLocation(pr, n); });
       tI = tex(); tG = tex(); pool = new Map(); fbT = []; src0 = g0 = null; maxT = gl.getParameter(gl.MAX_TEXTURE_SIZE) || 4096; return true;
     } catch (e) { console.warn('Zones indisponibles :', e); failed = true; gl = null; return false; }
   }
   const up = (t, s) => { gl.activeTexture(gl.TEXTURE15); gl.bindTexture(gl.TEXTURE_2D, t); gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true); gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, s); }, bind = (u, t) => { gl.activeTexture(gl.TEXTURE0 + u); gl.bindTexture(gl.TEXTURE_2D, t); };
-  function mask(M) { let e = pool.get(M.id); if (e) { e.t = Date.now(); return e; } if (pool.size > 11) { let o = null, k = ''; pool.forEach((x, i) => { if (!o || x.t < o.t) { o = x; k = i; } }); gl.deleteTexture(o.c); gl.deleteTexture(o.l); gl.deleteTexture(o.b); pool.delete(k); }
-    const fl = (a, n) => { const r = M.w * n, b = new a.constructor(a.length); for (let y = 0; y < M.h; y++) b.set(a.subarray(y * r, (y + 1) * r), (M.h - 1 - y) * r); return b; }; e = { c: tex(), l: tex(), b: tex(), t: Date.now() }; gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false); gl.activeTexture(gl.TEXTURE15); // tableaux retournés ici : FLIP_Y ne vaut pas pour eux partout
-    gl.bindTexture(gl.TEXTURE_2D, e.c); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA16F, M.w, M.h, 0, gl.RGBA, gl.HALF_FLOAT, fl(M.coef, 4)); gl.pixelStorei(gl.UNPACK_ALIGNMENT, 1); gl.bindTexture(gl.TEXTURE_2D, e.l); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RG8, M.w, M.h, 0, gl.RG, gl.UNSIGNED_BYTE, fl(M.lim, 2)); const b = M.bl, B = new Uint8Array(b.w * b.h); for (let y = 0; y < b.h; y++) B.set(b.d.subarray(y * b.w, (y + 1) * b.w), (b.h - 1 - y) * b.w); gl.bindTexture(gl.TEXTURE_2D, e.b); gl.texImage2D(gl.TEXTURE_2D, 0, gl.R8, b.w, b.h, 0, gl.RED, gl.UNSIGNED_BYTE, B); gl.pixelStorei(gl.UNPACK_ALIGNMENT, 4); pool.set(M.id, e); return e; }
+  function mask(M) { const pid = M.pid || M.id; let e = pool.get(pid); if (e && e.id === M.id) { e.t = Date.now(); return e; } if (!e && pool.size > 11) { let o = null, k = ''; pool.forEach((x, i) => { if (!o || x.t < o.t) { o = x; k = i; } }); gl.deleteTexture(o.c); gl.deleteTexture(o.l); gl.deleteTexture(o.b); pool.delete(k); }
+    const fl = (a, n) => { const r = M.w * n, b = new a.constructor(a.length); for (let y = 0; y < M.h; y++) b.set(a.subarray(y * r, (y + 1) * r), (M.h - 1 - y) * r); return b; }; if (e) { e.t = Date.now(); e.id = M.id; } else e = { c: tex(), l: tex(), b: tex(), t: Date.now(), id: M.id }; gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false); gl.activeTexture(gl.TEXTURE15); // tableaux retournés ici : FLIP_Y ne vaut pas pour eux partout
+    gl.bindTexture(gl.TEXTURE_2D, e.c); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA16F, M.w, M.h, 0, gl.RGBA, gl.HALF_FLOAT, fl(M.coef, 4)); gl.pixelStorei(gl.UNPACK_ALIGNMENT, 1); gl.bindTexture(gl.TEXTURE_2D, e.l); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RG8, M.w, M.h, 0, gl.RG, gl.UNSIGNED_BYTE, fl(M.lim, 2)); const b = M.bl, B = new Uint8Array(b.w * b.h); for (let y = 0; y < b.h; y++) B.set(b.d.subarray(y * b.w, (y + 1) * b.w), (b.h - 1 - y) * b.w); gl.bindTexture(gl.TEXTURE_2D, e.b); gl.texImage2D(gl.TEXTURE_2D, 0, gl.R8, b.w, b.h, 0, gl.RED, gl.UNSIGNED_BYTE, B); gl.pixelStorei(gl.UNPACK_ALIGNMENT, 4); pool.set(pid, e); return e; }
   // Z : [{ M : masque, z : zone }] ; guide : photo d'origine (contours)
   function render(src, guide, Z, out) {
     if (!init()) return null; let w = src.naturalWidth || src.width, h = src.naturalHeight || src.height;
@@ -3530,7 +3722,7 @@ const LOC = (() => {
       if (w > maxT || h > maxT) { src = scaled(src, maxT); w = src.width; h = src.height; } if (src !== src0 || src.__k !== k0) { up(tI, src); src0 = src; k0 = src.__k; } const same = !guide || guide === src; if (!same && guide !== g0) { up(tG, (guide.naturalWidth || guide.width) > maxT ? scaled(guide, maxT) : guide); g0 = guide; }
       if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; } gl.viewport(0, 0, w, h); gl.uniform2f(U.uPx, Math.max(1, Math.max(w, h) / 2048) / w, Math.max(1, Math.max(w, h) / 2048) / h); const n = Math.ceil(Z.length / 4); let inT = tI;
       for (let p = 0; p < n; p++) {
-        const L = Z.slice(4 * p, 4 * p + 4), f = k => L.map(q => (+q.z[k] || 0) / 100), V = (nm, a) => { const u = new Float32Array(16); a.forEach((x, j) => x.forEach((y, i) => { u[4 * i + j] = y; })); gl.uniform4fv(U[nm], u); }; V('uL', [L.map(q => +q.z.exp || 0), f('con'), f('hi'), f('sh')]); V('uT', [f('wh'), f('bl'), f('temp'), f('tint')]); V('uC', [f('sat'), f('vib'), f('hue'), f('clar')]); V('uD', [f('dehaze'), f('sharp'), L.map(q => q.z.col ? (+q.z.colA || 0) / 100 : 0), f('amt')]);
+        const L = Z.slice(4 * p, 4 * p + 4), f = k => L.map(q => (+q.z[k] || 0) / 100), V = (nm, a) => { const u = new Float32Array(16); a.forEach((x, j) => x.forEach((y, i) => { u[4 * i + j] = y; })); gl.uniform4fv(U[nm], u); }; gl.uniform4fv(U.uS, [0, 1, 2, 3].map(i => L[i] ? (+L[i].z.str || 0) / 100 : 0)); gl.uniform4fv(U.uV, [0, 1, 2, 3].map(i => L[i] && isSel(L[i].z) ? clamp(L[i].M.py, 0.16, 0.78) : 0)); V('uL', [L.map(q => (+q.z.exp || 0) + (+q.z.lum || 0) * LUM_EV), f('con'), f('hi'), f('sh')]); V('uT', [f('wh'), f('bl'), f('temp'), f('tint')]); V('uC', [f('sat'), f('vib'), f('hue'), f('clar')]); V('uD', [f('dehaze'), f('sharp'), L.map(q => q.z.col ? (+q.z.colA || 0) / 100 : 0), f('amt')]);
         const K = new Float32Array(12); L.forEach((q, i) => { if (q.z.col) hex2rgb(q.z.col).forEach((x, j) => { K[3 * i + j] = x / 255; }); }); gl.uniform3fv(U.uK, K); gl.uniform1i(U.uN, L.length); const T = L.map(q => mask(q.M)), last = p === n - 1; let q = null; if (!last) { q = fbT[p & 1]; if (!q || q.w !== w || q.h !== h) { if (q) { gl.deleteTexture(q.t); gl.deleteFramebuffer(q.f); } gl.activeTexture(gl.TEXTURE15); q = fbT[p & 1] = { t: tex(), f: gl.createFramebuffer(), w, h }; gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, w, h, 0, gl.RGBA, gl.UNSIGNED_BYTE, null); gl.bindFramebuffer(gl.FRAMEBUFFER, q.f); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, q.t, 0); } bind(15, null); } bind(0, inT); bind(1, same ? tI : tG); for (let i = 0; i < 4; i++) { const e = T[Math.min(i, T.length - 1)]; bind(2 + i, e.c); bind(6 + i, e.l); bind(10 + i, e.b); }
         if (!last) { gl.bindFramebuffer(gl.FRAMEBUFFER, q.f); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); inT = q.t; } else { gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); }
       }
@@ -3546,7 +3738,7 @@ const locKeyOf = ph => JSON.stringify(S.adj.loc) + '|' + (ph.zoneEditsV || 0) + 
 function locApply(ph, src, guide, out) { const Z = locList(ph, guide); if (!Z.length) return src; return LOC.render(src, guide || src, Z, out && out !== src ? out : null) || src; }
 
 // ===================== app.js (état, aperçu, interactions, export) =====================
-const APP_VERSION = '2.0.0';
+const APP_VERSION = '2.1.0';
 const KEEP_KEYS = ['t1', 't2', 't3', 't4', 'logo', 'logoTint', 'filmText'];
 const S = {
   photos: [], cur: -1, frame: { ...DEF, ...PRESETS[0].p }, layers: [], sel: null,
@@ -3554,7 +3746,7 @@ const S = {
   adj: normAdj({}), fxSub: 'presets', devSub: 'light', fxGroup: 'pop', hslBand: 0, gradeZone: 'sh',
   rt: normRt({}), rtMode: 'face', rtSub: 'auto', rtTool: '', rtShowHair: false, rtSpot: 30, rtBrush: 35,
   fxTool: '', maskTool: '', maskBrush: 35, showMask: false, showDepth: false, split: false, splitX: 0.5,
-  zsel: null, zTool: '', zSub: 'light', zShow: true, oSub: 'del', oTool: '', oBrush: 35, oSel: null,
+  zsel: null, zTool: '', zSub: 'light', zShow: true, oSub: 'del', oTool: '', oBrush: 35, oSel: null, ssel: null, sPar: 'lum', sAdd: '', sShow: false, sLive: '',
 };
 const view = $('#view'), vg = view.getContext('2d'), base = mkCanvas(1, 1), obase = mkCanvas(1, 1);
 let VL = null, VS = 1, comparing = false, raf = 0, baseKey = '', obaseKey = '', splitDrag = false;
@@ -3659,7 +3851,7 @@ function renderView() {
   if (S.tab === 'geo') { VL = null; geoDraw(); return; }
   const P = effFrame(ph), L = layoutFor(...geoDims(ph), P), toks = toksOf(ph), st = $('#stage').getBoundingClientRect();
   const dpr = Math.min(window.devicePixelRatio || 1, 3), [mx, my] = stageGap(), bw = Math.max(40, st.width - 2 * mx), bh = Math.max(40, st.height - 2 * my - stripH());
-  const s0 = Math.min(bw * dpr / L.W, bh * dpr / L.H, 2600 / Math.max(L.W, L.H)), maxS = 2600 / Math.max(L.W, L.H);
+  polWant(S.layers, P); const s0 = Math.min(bw * dpr / L.W, bh * dpr / L.H, 2600 / Math.max(L.W, L.H)), maxS = 2600 / Math.max(L.W, L.H);
   Z.fw = L.W * s0 / dpr; Z.fh = L.H * s0 / dpr;
   let s = Math.min(s0 * Z.z, Math.max(maxS, s0));
   const cw = Math.max(1, Math.round(L.W * s)), ch = Math.max(1, Math.round(L.H * s));
@@ -3728,7 +3920,7 @@ function drawSelection(g, L, s, toks, dpr) {
 // ---------- zoom et déplacement dans l'image (pincer, double-toucher, molette) ----------
 const Z = { z: 1, px: 0, py: 0, rz: 1, fw: 0, fh: 0 }, stageEl = $('#stage'), zp = new Map();
 let zg = null, viewTook = false, tap0 = null, lastTap = null, zT = 0, tapT = 0;
-function viewTap(e) { const ph = curPhoto(); if (!ph || !VL || comparing) return; const q = rtToPhoto(e); if (!q || q.out || q[0] < 0 || q[1] < 0 || q[0] > 1 || q[1] > 1) return; S.tab === 'zones' ? zoneTap(ph, q) : S.tab === 'obj' ? objTap(ph, q) : 0; }
+function viewTap(e) { const ph = curPhoto(); if (!ph || !VL || comparing) return; const q = rtToPhoto(e); if (!q || q.out || q[0] < 0 || q[1] < 0 || q[0] > 1 || q[1] > 1) return; S.tab === 'zones' ? zoneTap(ph, q) : S.tab === 'sel' ? selTap(ph, q) : S.tab === 'obj' ? objTap(ph, q) : 0; }
 function applyZoomCss() {
   view.style.transform = `translate(${Z.px}px, ${Z.py - stripH() / 2}px) scale(${Z.z / (Z.rz || 1)})`;
   const l = $('#zLbl'); if (l) l.textContent = '×' + fmtNum(Math.round(Z.z * 10) / 10);
@@ -3752,7 +3944,7 @@ stageEl.addEventListener('pointerdown', e => {
   zp.set(e.pointerId, { x: e.clientX, y: e.clientY });
   const took = viewTook; viewTook = false;
   if (zp.size === 2) {
-    if ((drag && drag.ly && S.tab === 'sign') || objPinch(e)) return; // pincer une signature ou un élément ajouté
+    if ((drag && drag.ly && S.tab === 'sign') || objPinch(e) || selPinch(e)) return; // pincer une signature, un élément ajouté ou un point du Sélectif
     if (typeof rtCancelStroke === 'function') rtCancelStroke();
     drag = null; ptrs.clear(); tap0 = null; splitDrag = false;
     const [a, b] = [...zp.values()];
@@ -3779,7 +3971,7 @@ const zEnd = e => {
   if (tap0 && !tap0.moved && !tap0.took && Date.now() - tap0.t < 300 && !zp.size) { // double-toucher : ajuster ↔ zoom ×2,5
     const now = Date.now();
     clearTimeout(tapT); if (lastTap && now - lastTap.t < 320 && Math.hypot(e.clientX - lastTap.x, e.clientY - lastTap.y) < 30) { zoomTo(Z.z > 1.05 ? 1 : 2.5, zOrigin(e.clientX, e.clientY)); zoomSettle(); lastTap = null; }
-    else { lastTap = { t: now, x: e.clientX, y: e.clientY }; const q = { clientX: e.clientX, clientY: e.clientY }; if (S.tab === 'zones' || S.tab === 'obj') tapT = setTimeout(() => viewTap(q), e.pointerType === 'mouse' ? 230 : 280); } // un seul toucher : sélection (zones, objets)
+    else { lastTap = { t: now, x: e.clientX, y: e.clientY }; const q = { clientX: e.clientX, clientY: e.clientY }; if (/^(zones|sel|obj)$/.test(S.tab)) tapT = setTimeout(() => viewTap(q), e.pointerType === 'mouse' ? 230 : 280); } // un seul toucher : sélection (zones, objets)
   }
   tap0 = null;
 };
@@ -3862,7 +4054,7 @@ view.addEventListener('pointermove', e => {
 });
 const endPtr = e => {
   if (splitDrag) { splitDrag = false; return; }
-  if (rtPointerUp()) return;
+  if (rtPointerUp(e)) return;
   ptrs.delete(e.pointerId);
   if (!ptrs.size && drag) { drag = null; commit(); invalidate(); renderLayerPos(); }
 };
@@ -3883,7 +4075,7 @@ document.addEventListener('keydown', e => {
   if (!mod && !e.altKey && curPhoto() && !$('#modal').classList.contains('open')) { // R : rogner (comme dans Lightroom)
     if (k === 'r' && S.tab !== 'geo') { setTab('geo'); return; } if (S.tab === 'geo' && geoKeys(e, k)) { e.preventDefault(); return; }
   }
-  if (S.tab === 'obj' && objKeys(e)) { e.preventDefault(); return; } const ly = selLayer(); if (!ly || S.tab !== 'sign') return;
+  if ((S.tab === 'obj' && objKeys(e)) || (S.tab === 'sel' && selKeys(e))) { e.preventDefault(); return; } const ly = selLayer(); if (!ly || S.tab !== 'sign') return;
   if (e.key === 'Delete' || e.key === 'Backspace') { e.preventDefault(); removeLayer(ly.id); return; }
   const st = e.shiftKey ? 0.02 : 0.003, mv = { ArrowLeft: [-st, 0], ArrowRight: [st, 0], ArrowUp: [0, -st], ArrowDown: [0, st] }[e.key];
   if (mv) { e.preventDefault(); materialize(ly); ly.x += mv[0]; ly.y += mv[1]; invalidate(); clearTimeout(keyT); keyT = setTimeout(() => { commit(); renderLayerPos(); }, 400); }
@@ -3914,7 +4106,7 @@ function outName(ph, pattern) {
   return `${n}.${{ png: 'png', tiff: 'tif' }[S.exp.fmt] || 'jpg'}`;
 }
 async function renderOut(ph, img, ui) {
-  const R = outPlan(ph), { P, L } = R, toks = toksOf(ph), fmt = S.exp.fmt; let cv = null, g = null, cut = 0;
+  const R = outPlan(ph), { P, L } = R, toks = toksOf(ph), fmt = S.exp.fmt; let cv = null, g = null, cut = 0; try { await polNeed(polOf(S.layers, P)); } catch (e) { }
   for (let t = 0; t < 7 && !g; t++) {
     cv = mkCanvas(R.W, R.H); const gg = cv.getContext('2d');
     if (gg) { try { gg.fillStyle = '#010203'; gg.fillRect(0, 0, 1, 1); if (gg.getImageData(0, 0, 1, 1).data[3] === 255) g = gg; } catch (e) { } }
@@ -4061,6 +4253,15 @@ function fitStandaloneViewport() {
   // Après la fermeture du clavier, iOS laisse parfois la page décalée : on la remet en place.
   document.addEventListener('focusout', () => setTimeout(() => { if (typing()) return; if (scrollY || scrollX) scrollTo(0, 0); measure(); }, 120));
 }
+// iPhone : si la page se retrouve malgré tout agrandie ou décalée après une saisie, on la remet à sa taille.
+(() => {
+  const vv = window.visualViewport, m = document.querySelector('meta[name="viewport"]'); if (!m || !(IS_IOS || (window.matchMedia && matchMedia('(hover: none)').matches))) return;
+  const base = m.content, typing = () => { const a = document.activeElement; return !!a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName) && !/^(range|checkbox|color|file|button)$/.test(a.type || ''); }; let t = 0, busy = false;
+  const fix = () => { clearTimeout(t); t = setTimeout(() => {
+    if (busy || typing()) return; if (vv && vv.scale > 1.02) { busy = true; m.content = base.replace('initial-scale=1', 'initial-scale=1, minimum-scale=1') + ', user-scalable=no'; setTimeout(() => { m.content = base; busy = false; scrollTo(0, 0); invalidate(); }, 300); }
+    if (scrollX || scrollY || (vv && (vv.offsetTop > 1 || vv.offsetLeft > 1))) scrollTo(0, 0); invalidate(); }, 160); };
+  document.addEventListener('focusout', fix); if (vv) vv.addEventListener('resize', fix); addEventListener('orientationchange', fix); addEventListener('pageshow', fix);
+})();
 $('#btnExportTop').onclick = () => { if (!curPhoto()) { $('#filePhotos').click(); return; } exportPhotos(false); };
 
 // ===================== docs.js (une photo = un document : ses réglages, son cadre, ses signatures et son historique) =====================
@@ -4079,7 +4280,7 @@ function docIn(ph) {
 function onDoc(ph, fn) { const c = S.doc, sel = S.sel; docIn(ph); try { return fn(); } finally { docIn(c); S.sel = sel; } }
 // État passager de l'interface : remis à zéro à chaque changement de photo
 function uiFresh() {
-  S.rtTool = ''; S.fxTool = ''; S.maskTool = ''; S.pickTool = false; S.showMask = false; S.showDepth = false; S.rtShowHair = false; S.zsel = null; S.zTool = ''; S.oTool = ''; S.oSel = null; document.body.classList.remove('picking', 'focusing'); if (S.split) setSplit(false); comparing = false; document.body.classList.remove('comparing'); Z.z = 1; Z.px = Z.py = 0;
+  S.rtTool = ''; S.fxTool = ''; S.maskTool = ''; S.pickTool = false; S.showMask = false; S.showDepth = false; S.rtShowHair = false; S.zsel = null; S.zTool = ''; S.ssel = null; S.sAdd = ''; S.sLive = ''; S.oTool = ''; S.oSel = null; document.body.classList.remove('picking', 'focusing'); if (S.split) setSplit(false); comparing = false; document.body.classList.remove('comparing'); Z.z = 1; Z.px = Z.py = 0;
 }
 
 // ---------- dernières modifications (réutilisables sur les autres photos) ----------
@@ -4091,9 +4292,9 @@ function lookNote() { // mémorise le look de la photo qu'on vient de modifier
   clearTimeout(lookNote.t); lookNote.t = setTimeout(() => LS.set('encadreur.recents', LASTS), 500);
 }
 const lastsOf = () => LASTS.filter(x => !S.doc || x.pid !== S.doc.id), lastLook = () => lastsOf()[0] || null;
-const lookImg = L => { const A = normAdj(L.adj); return !isNeutral(A) || blurOn(A) || locsOn(A); };
+const lookImg = L => { const A = normAdj(L.adj); return !isNeutral(A) || blurOn(A) || locsOn(lookClean(A)); };
 // Retire d'un look ce qui n'a de sens que sur sa photo : point de netteté, objet touché, pinceau
-function lookClean(a) { const A = normAdj(a); if (A.blur) { A.blur.pick = null; A.blur.fx = A.blur.fy = 0.5; } A.loc = A.loc.filter(z => !/^(objet|pinceau)$/.test(z.src)); A.loc.forEach(z => { z.id = 'z' + uid(); }); if (A.ia) A.ia.w = null; return A; }
+function lookClean(a) { const A = normAdj(a); if (A.blur) { A.blur.pick = null; A.blur.fx = A.blur.fy = 0.5; } A.loc = A.loc.filter(z => !/^(objet|pinceau|pt|aire)$/.test(z.src)); A.loc.forEach(z => { z.id = 'z' + uid(); }); if (A.ia) A.ia.w = null; return A; }
 const INC = { img: true, rt: false, frame: false, layers: false, ...LS.get('encadreur.inc', {}) }, INC_N = [['img', 'Filtre et réglages'], ['rt', 'Retouche'], ['frame', 'Cadre'], ['layers', 'Signature']];
 function lookPut(L, inc) {
   if (inc.img) { S.adj = lookClean(L.adj); S.adj.last = L.pid; } if (inc.rt) S.rt = normRt(J2(L.rt)); if (inc.frame) { S.frame = { ...DEF, ...J2(L.frame) }; S.presetId = L.presetId; }
@@ -5079,10 +5280,10 @@ const Z_PRE = {
   fond: [['Assombrir', { exp: -0.7, hi: -10 }], ['Noir et blanc', { sat: -100 }], ['Effacé', { clar: -50, con: -20, sat: -25 }], ['Froid', { temp: -22, exp: -0.2 }], ['Lumineux', { exp: 0.7, sat: -20 }]],
 };
 Z_PRE.gens = Z_PRE.sujet = [['Mettre en avant', { exp: 0.3, clar: 12, vib: 10 }], ['Détacher', { con: 14, clar: 20, sharp: 18 }], ...Z_LIGHT.slice(1, 3)];
-const Z_SUBS = { light: [['exp', -4, 4, 0.05, 'ev'], ['con'], ['hi'], ['sh'], ['wh'], ['bl']], color: [['temp', -100, 100, 1, '', TEMP_TRK], ['tint', -100, 100, 1, '', TINT_TRK], ['sat'], ['vib'], ['hue']], detail: [['clar'], ['dehaze'], ['sharp']], edge: [['fea', 0, 100], ['ext', -100, 100], ['amt', 0, 100]] };
-const zoneSel = () => S.adj.loc.find(z => z.id === S.zsel) || null, zDot = z => ({ ciel: '#5aa9ff', plantes: '#53b86a', sol: '#b58a5a', eau: '#2fb5c4', relief: '#8f8b85', bati: '#c9a27a', visage: '#ffb199', peau: '#ffb199', cheveux: '#9a6a4a', vetements: '#8e7bff', gens: '#ff8fb0', sujet: '#ff8fb0', fond: '#77808f' }[z.src] || '#f2a93b');
+const Z_SUBS = { light: [['exp', -4, 4, 0.05, 'ev'], ['con'], ['hi'], ['sh'], ['wh'], ['bl']], color: [['temp', -100, 100, 1, '', TEMP_TRK], ['tint', -100, 100, 1, '', TINT_TRK], ['sat'], ['vib'], ['hue']], detail: [['clar'], ['str'], ['dehaze'], ['sharp']], edge: [['fea', 0, 100], ['ext', -100, 100], ['amt', 0, 100]] };
+const zoneList = () => S.adj.loc.filter(z => !isSel(z)), zoneSel = () => zoneList().find(z => z.id === S.zsel) || null, zDot = z => ({ ciel: '#5aa9ff', plantes: '#53b86a', sol: '#b58a5a', eau: '#2fb5c4', relief: '#8f8b85', bati: '#c9a27a', visage: '#ffb199', peau: '#ffb199', cheveux: '#9a6a4a', vetements: '#8e7bff', gens: '#ff8fb0', sujet: '#ff8fb0', fond: '#77808f' }[z.src] || '#f2a93b');
 function zoneAdd(src, o) { const ph = curPhoto(); if (!ph) return; const z = zoneNew(src, o); S.adj.loc.push(z); S.zsel = z.id; S.zShow = true; S.zAdd = false; S.zTool = src === 'pinceau' ? 'add' : src === 'couleur' ? 'col' : ''; S.zSub = 'light'; if (semUse(z)) semNeed(ph); if (/^(sujet|fond)$/.test(src)) needSubject(ph); commit(); baseKey = ''; invalidate(); renderZones(); return z; }
-function zoneDel(z) { S.adj.loc = S.adj.loc.filter(q => q !== z); const ph = curPhoto(); if (ph && (ph.zoneEdits || []).some(e => (e.z || 'lz') === z.id)) { ph.zoneEdits = ph.zoneEdits.filter(e => (e.z || 'lz') !== z.id); ph.zoneEditsV = (ph.zoneEditsV || 0) + 1; } S.zsel = null; S.zTool = ''; S.zAdd = !S.adj.loc.length; commit(); invalidate(); renderZones(); }
+function zoneDel(z) { S.adj.loc = S.adj.loc.filter(q => q !== z); const ph = curPhoto(); if (ph && (ph.zoneEdits || []).some(e => (e.z || 'lz') === z.id)) { ph.zoneEdits = ph.zoneEdits.filter(e => (e.z || 'lz') !== z.id); ph.zoneEditsV = (ph.zoneEditsV || 0) + 1; } S.zsel = null; S.zTool = ''; S.zAdd = !zoneList().length; commit(); invalidate(); renderZones(); }
 // Outil au bout du doigt
 function zoneToolOn() { const z = zoneSel(); if (!z) return ''; if (S.zTool === 'add') return 'zbrush'; if (S.zTool === 'erase') return 'zerase'; if (z.src === 'couleur' && S.zTool === 'col') return 'zcol'; return z.src === 'lin' ? 'zlin' : z.src === 'rad' ? 'zrad' : ''; }
 let zDrag = null;
@@ -5104,8 +5305,8 @@ const zoneCancel = () => { zDrag = null; };
 async function zoneTap(ph, q) { // un toucher sur la photo : l'élément sous le doigt
   if (S.zTool && S.zTool !== 'objet') return;
   if (S.zTool === 'objet' || (S.zAdd !== false && !iaHas('zones') && iaHas('objets'))) { if (!iaHas('objets')) return; await zoneObj(ph, q); return; }
-  if (!iaHas('zones')) { if (S.adj.loc.length) return; toast('Activez la sélection automatique, ou choisissez Pinceau, Dégradé, Couleur…'); return; } if (!semOk(ph)) { semNeed(ph); toast('Analyse de la photo en cours…'); return; }
-  const c = zoneAt(ph, q); if (!c) { toast('Rien de reconnu ici : essayez Objet ou Pinceau'); return; } const z = S.adj.loc.find(x => x.src === c); if (z) { S.zsel = z.id; S.zAdd = false; S.zShow = true; S.zTool = ''; invalidate(); renderZones(); } else zoneAdd(c);
+  if (!iaHas('zones')) { if (zoneList().length) return; toast('Activez la sélection automatique, ou choisissez Pinceau, Dégradé, Couleur…'); return; } if (!semOk(ph)) { semNeed(ph); toast('Analyse de la photo en cours…'); return; }
+  const c = zoneAt(ph, q); if (!c) { toast('Rien de reconnu ici : essayez Objet ou Pinceau'); return; } const z = zoneList().find(x => x.src === c); if (z) { S.zsel = z.id; S.zAdd = false; S.zShow = true; S.zTool = ''; invalidate(); renderZones(); } else zoneAdd(c);
 }
 async function zoneObj(ph, q) { // objet touché (contour précis) ; un nouveau toucher sur la même zone l'agrandit ou la réduit
   const z = zoneSel(), same = z && z.src === 'objet' && S.zTool === 'objet', pts = same ? (z.pts || []).concat([[+q[0].toFixed(4), +q[1].toFixed(4), S.zMinus ? 0 : 1]]).slice(-6) : [[+q[0].toFixed(4), +q[1].toFixed(4), 1]]; pill('Sélection de l’objet…');
@@ -5130,7 +5331,7 @@ function packCard(box, u) { // true si le paquet est prêt
   c.innerHTML = `<div class="ia-t"><b>${t}</b><span>${no || d}</span>${IA.err && !IA.busy ? `<span class="err">${IA_ERR[IA.err] || 'Le téléchargement a échoué. Réessayez.'}</span>` : ''}</div>${no ? '' : `<div class="row-btns"><button class="btn pri" data-get="${u}" ${IA.busy ? 'disabled' : ''}>Activer · ${iaMo(iaKinds(u))} Mo, une seule fois</button></div>`}`; const b = c.querySelector('[data-get]'); if (b) b.onclick = () => iaGet(u).then(() => { const ph = curPhoto(); if (u === 'zones' && ph) semNeed(ph); }).catch(() => { }); box.appendChild(c); return false;
 }
 function renderZones() {
-  const box = $('#zoneBody'), ph = curPhoto(), z = zoneSel(), L = S.adj.loc, top = $('.body').scrollTop; box.innerHTML = ''; if (!ph) return; if (!z && S.zAdd == null) S.zAdd = true; const add = !z || S.zAdd === true, need = L.some(q => /^(sujet|fond)$/.test(q.src)); if (need) needSubject(ph); if (iaHas('zones')) semNeed(ph);
+  const box = $('#zoneBody'), ph = curPhoto(), z = zoneSel(), L = zoneList(), top = $('.body').scrollTop; box.innerHTML = ''; if (!ph) return; if (!z && S.zAdd == null) S.zAdd = true; const add = !z || S.zAdd === true, need = L.some(q => /^(sujet|fond)$/.test(q.src)); if (need) needSubject(ph); if (iaHas('zones')) semNeed(ph);
   const bar = document.createElement('div'); bar.className = 'chips zbar'; bar.innerHTML = `${L.length ? `<button class="chip plus${add ? ' on' : ''}" data-add="1">＋ Zone</button>` : ''}${L.map(q => `<button class="chip zc${q === z && !add ? ' on' : ''}${q.on ? '' : ' off'}" data-z="${q.id}"><i class="dotlbl" style="--c:${zDot(q)}"></i>${esc(zoneName(q))}</button>`).join('')}`; if (L.length) box.appendChild(bar);
   bar.querySelectorAll('[data-z]').forEach(b => { b.onclick = () => { S.zsel = b.dataset.z; S.zAdd = false; S.zTool = ''; S.zShow = true; renderZones(); invalidate(); }; }); const pl = bar.querySelector('[data-add]'); if (pl) pl.onclick = () => { S.zAdd = true; S.zsel = null; S.zTool = ''; renderZones(); invalidate(); };
   if (add) {
@@ -5161,6 +5362,130 @@ function renderZones() {
   $('.body').scrollTop = top;
 }
 const ZCOL = ['#b3202a', '#d96b2b', '#e0b13a', '#2f7a45', '#1f8f96', '#1f4fa8', '#5b3fa3', '#c2558f', '#6b4a33', '#f2efe8', '#8a8a8e', '#1b1b1e'];
+
+// ===================== selui.js (outil Sélectif : points et zones à régler du bout du doigt) =====================
+// Un point agit dans un cercle doux, sur les couleurs qui ressemblent à celle touchée. Une zone s'entoure au doigt.
+// Sur la photo : toucher = poser ou choisir · glisser à l'horizontale = régler · à la verticale = changer de réglage · pincer le point = son étendue.
+const SEL_P = [['lum', 'Luminosité', 'L'], ['con', 'Contraste', 'C'], ['sat', 'Saturation', 'S'], ['str', 'Structure', 'St']];
+const selList = () => S.adj.loc.filter(isSel), selSel = () => selList().find(z => z.id === S.ssel) || null, selR4 = v => Math.round(v * 1e4) / 1e4;
+let sDrag = null, sFlash = 0, sHold = 0; const sPin = new Map();
+const selNum = src => 1 + Math.max(0, ...selList().filter(z => z.src === src).map(z => +(/\d+$/.exec(z.n || '') || [0])[0]));
+function selPick(ph, x, y) { // couleur sous le point (moyenne d'un petit carré, photo d'origine)
+  const X = zPix(ph); if (!X) return null; const cx = clamp(x * X.w | 0, 0, X.w - 1), cy = clamp(y * X.h | 0, 0, X.h - 1), m = [0, 0, 0]; let n = 0; for (let j = -3; j <= 3; j++) for (let i = -3; i <= 3; i++) { const u = cx + i, v = cy + j; if (u < 0 || v < 0 || u >= X.w || v >= X.h) continue; const k = 4 * (v * X.w + u); for (let c = 0; c < 3; c++) m[c] += X.d[k + c]; n++; } return m.map(v => Math.round(v / n));
+}
+function selAdd(ph, q) {
+  if (selList().length >= 16) { toast('16 points et zones au maximum'); return; } const z = zoneNew('pt', { n: 'Point ' + selNum('pt'), cx: selR4(q[0]), cy: selR4(q[1]), r: 0.16, tol: 50, pk: selPick(ph, q[0], q[1]) }); S.adj.loc.push(z); S.ssel = z.id; S.sAdd = ''; commit(`${z.n} ajouté`); selShow(750); renderSel(); invalidate(); return z;
+}
+const selShow = ms => { clearTimeout(sFlash); S.sPeek = true; sFlash = setTimeout(() => { S.sPeek = false; invalidate(); }, ms); }; // montre un instant l'étendue du point
+function selDel(z) { S.adj.loc = S.adj.loc.filter(q => q !== z); S.ssel = null; commit(); invalidate(); renderSel(); }
+// Contour simplifié (Douglas-Peucker) : une centaine de points au plus dans l'historique
+function polySimple(P, ph) {
+  const W = ph.w / Math.max(ph.w, ph.h), Hh = ph.h / Math.max(ph.w, ph.h), Q = P.map(p => [p[0] * W, p[1] * Hh]), run = eps => { const keep = new Uint8Array(Q.length), st = [[0, Q.length - 1]]; keep[0] = keep[Q.length - 1] = 1; while (st.length) { const [a, b] = st.pop(), dx = Q[b][0] - Q[a][0], dy = Q[b][1] - Q[a][1], l = Math.hypot(dx, dy) || 1e-9; let m = 0, k = -1; for (let i = a + 1; i < b; i++) { const d = l < 1e-6 ? Math.hypot(Q[i][0] - Q[a][0], Q[i][1] - Q[a][1]) : Math.abs((Q[i][0] - Q[a][0]) * dy - (Q[i][1] - Q[a][1]) * dx) / l; if (d > m) { m = d; k = i; } } if (m > eps) { keep[k] = 1; st.push([a, k], [k, b]); } } return P.filter((_, i) => keep[i]); }; let e = 0.0025, R = run(e); while (R.length > 90) R = run(e *= 1.4); return R.map(p => p.map(selR4));
+}
+function polyMid(P) { let a = 0, x = 0, y = 0; P.forEach((p, i) => { const q = P[(i + 1) % P.length], c = p[0] * q[1] - q[0] * p[1]; a += c; x += (p[0] + q[0]) * c; y += (p[1] + q[1]) * c; }); if (Math.abs(a) < 1e-7) return [P.reduce((s, p) => s + p[0], 0) / P.length, P.reduce((s, p) => s + p[1], 0) / P.length]; return [x / (3 * a), y / (3 * a)]; }
+function selLasso(ph, P) {
+  const R = polySimple(P, ph), xs = R.map(p => p[0]), ys = R.map(p => p[1]); if (R.length < 3 || (Math.max(...xs) - Math.min(...xs)) * (Math.max(...ys) - Math.min(...ys)) < 0.0004) { toast('Entourez une zone plus grande'); return; } const m = polyMid(R);
+  const z = zoneNew('aire', { n: 'Zone ' + selNum('aire'), poly: R, cx: selR4(m[0]), cy: selR4(m[1]), fea: 28 }); S.adj.loc.push(z); S.ssel = z.id; S.sAdd = ''; commit(`${z.n} ajoutée`); selShow(900); renderSel(); invalidate();
+}
+async function selObject(ph, q) { // zone d'un simple toucher : contour trouvé par l'IA des objets
+  pill('Sélection de l’objet…'); try { const r = await samTouch(ph, [[+q[0].toFixed(4), +q[1].toFixed(4), 1]], null, t => pill(t === 'objet' || t === 'essai' ? 'Analyse de la photo, une seule fois…' : 'Sélection de l’objet…')); if (ph !== curPhoto()) return; let n = 0, x = 0, y = 0; for (let i = 0; i < 65536; i++) if (r.m[i] > 127) { n++; x += i % 256 + 0.5; y += (i / 256 | 0) + 0.5; } if (!n) { toast('Rien trouvé ici : entourez la zone au doigt'); return; } const s = 256 / Math.max(ph.w, ph.h);
+    const z = zoneNew('aire', { n: 'Zone ' + selNum('aire'), mk: rleEnc(r.m), cx: selR4(x / n / s / ph.w), cy: selR4(y / n / s / ph.h), fea: 6 }); S.adj.loc.push(z); S.ssel = z.id; S.sAdd = ''; commit(`${z.n} ajoutée`); selShow(900); renderSel(); invalidate(); } catch (e) { iaToast(e); } finally { pill(); }
+}
+
+// ---------- gestes ----------
+const selPx = (ph, x, y) => { const v = photoToView(ph, x, y), p = VL.photo, r = view.getBoundingClientRect(), k = r.width / view.width * VS; return [(p.x + v[0] * p.w) * k + r.left, (p.y + v[1] * p.h) * k + r.top]; };
+const selHit = (ph, e, d) => { let b = null, m = d || 28; selList().forEach(z => { const s = selPx(ph, z.cx, z.cy), l = Math.hypot(s[0] - e.clientX, s[1] - e.clientY) - (z.id === S.ssel ? 6 : 0); if (l < m) { m = l; b = z; } }); return b; };
+const selEdge = (ph, z) => { const M = Math.max(ph.w, ph.h); return [z.cx + z.r * M / ph.w, z.cy]; }; // poignée du rayon
+function selTap(ph, q) { // simple toucher : choisir un point, sinon en poser un nouveau
+  if (S.sAdd === 'aire') { if (iaHas('objets')) selObject(ph, q); else toast('Entourez la zone avec le doigt'); return; } selAdd(ph, q);
+}
+function selDown(e) {
+  const ph = curPhoto(), q = rtToPhoto(e); if (!ph || !q) return false; sPin.clear(); sPin.set(e.pointerId, [e.clientX, e.clientY]); const z = selSel(), at = { x: e.clientX, y: e.clientY, t: Date.now(), q, id: e.pointerId };
+  if (S.sAdd === 'aire') { if (q.out) return false; sDrag = { ...at, m: 'lasso', P: [[q[0], q[1]]] }; invalidate(); return true; }
+  const h = selHit(ph, e); if (h) { sDrag = { ...at, m: 'pt', z: h, o: [h.cx, h.cy], P: h.poly, was: h.id === S.ssel, pk: h.pk }; if (h.id !== S.ssel) { S.ssel = h.id; renderSel(); } invalidate(); return true; }
+  if (z && z.src === 'pt') { const s = selPx(ph, ...selEdge(ph, z)); if (Math.hypot(s[0] - e.clientX, s[1] - e.clientY) < 20) { sDrag = { ...at, m: 'ray', z, r: z.r }; return true; } }
+  if (S.sAdd === 'pt') { if (q.out) return false; sDrag = { ...at, m: 'new' }; invalidate(); return true; }
+  const free = !z || (e.pointerType === 'mouse' && Z.z > 1.01), d = sDrag = free ? { ...at, m: 'idle' } : { ...at, m: 'val', z, ax: '', v: +z[S.sPar] || 0, k: S.sPar }; // rien de choisi : glisser déplace l'image
+  clearTimeout(sHold); sHold = setTimeout(() => { if (sDrag !== d || d.moved || d.ax || d.q.out) return; d.m = 'new'; if (navigator.vibrate) navigator.vibrate(8); invalidate(); }, 380); return true; // doigt maintenu : loupe
+}
+function selPinch(e) { // deux doigts autour du point choisi : son étendue ; ailleurs : zoom
+  const ph = curPhoto(), z = selSel(); if (S.tab !== 'sel' || !z || !ph || z.mk || S.sAdd || zp.size !== 2) return false; const [a, b] = [...zp.values()], c = selPx(ph, z.cx, z.cy), mx = (a.x + b.x) / 2, my = (a.y + b.y) / 2, e1 = z.src === 'pt' ? selPx(ph, ...selEdge(ph, z)) : null, R = Math.max(76, e1 ? Math.hypot(e1[0] - c[0], e1[1] - c[1]) : 110); if (Math.hypot(mx - c[0], my - c[1]) > R) return false;
+  selCancel(); sPin.clear(); [...zp.entries()].forEach(([i, p]) => sPin.set(i, [p.x, p.y])); sDrag = { m: 'pinch', z, d0: Math.hypot(b.x - a.x, b.y - a.y) || 1, r: z.r, P: z.poly, o: [z.cx, z.cy], moved: false }; S.sLive = z.id; invalidate(); return true;
+}
+const selScale = (z, d, k) => { if (z.src === 'pt') z.r = selR4(clamp(d.r * k, 0.02, 1)); else if (d.P) z.poly = d.P.map(p => [selR4(d.o[0] + (p[0] - d.o[0]) * k), selR4(d.o[1] + (p[1] - d.o[1]) * k)]); };
+function selMove(e) {
+  if (!sDrag || !sPin.has(e.pointerId)) return !!sDrag; const d = sDrag, ph = curPhoto(), q = rtToPhoto(e), dx = e.clientX - d.x, dy = e.clientY - d.y; sPin.set(e.pointerId, [e.clientX, e.clientY]); if (!ph || !q) return true;
+  if (d.m === 'pinch') { const [a, b] = [...sPin.values()]; if (!b) return true; d.moved = true; selScale(d.z, d, clamp(Math.hypot(b[0] - a[0], b[1] - a[1]) / d.d0, 0.15, 6)); selHud('Rayon', d.z.src === 'pt' ? Math.round(d.z.r * 100) : null); selSync(); invalidate(); return true; }
+  if (d.m === 'lasso') { const l = d.P[d.P.length - 1]; if (Math.hypot(q[0] - l[0], q[1] - l[1]) > 0.004) { d.P.push([clamp(q[0], 0, 1), clamp(q[1], 0, 1)]); if (Math.hypot(dx, dy) > 12) d.moved = true; invalidate(); } return true; }
+  if (d.m === 'idle') { if (Math.hypot(dx, dy) < 9) return true; clearTimeout(sHold); sDrag = null; sPin.clear(); if (Z.z > 1.01) zg = { mode: 'pan', s: [e.clientX, e.clientY], p0: [Z.px, Z.py] }; return true; }
+  if (d.m === 'new') { d.q = q; if (Math.hypot(dx, dy) > 8) d.moved = true; invalidate(); return true; }
+  if (d.m === 'ray') { const M = Math.max(ph.w, ph.h); d.moved = true; S.sLive = d.z.id; d.z.r = selR4(clamp(Math.hypot((q[0] - d.z.cx) * ph.w / M, (q[1] - d.z.cy) * ph.h / M), 0.02, 1)); selHud('Rayon', Math.round(d.z.r * 100)); selSync(); invalidate(); return true; }
+  if (d.m === 'pt') { if (!d.moved && Math.hypot(dx, dy) < 9) return true; if (d.z.mk) return true; d.moved = true; S.sLive = d.z.id; const ox = clamp(d.o[0] + q[0] - d.q[0], 0, 1), oy = clamp(d.o[1] + q[1] - d.q[1], 0, 1); d.z.cx = selR4(ox); d.z.cy = selR4(oy); if (d.z.src === 'pt') d.z.pk = selPick(ph, ox, oy); else if (d.P) d.z.poly = d.P.map(p => [selR4(p[0] + ox - d.o[0]), selR4(p[1] + oy - d.o[1])]); invalidate(); return true; }
+  if (d.m === 'val') {
+    if (!d.ax) { if (Math.hypot(dx, dy) < 9) return true; d.ax = Math.abs(dy) > Math.abs(dx) * 1.15 ? 'y' : 'x'; d.x = e.clientX; d.y = e.clientY; d.moved = true; if (d.ax === 'y') { d.i = SEL_P.findIndex(p => p[0] === S.sPar); selMenu(d.i); } else { selHud(SEL_P.find(p => p[0] === S.sPar)[1], d.v); } return true; }
+    if (d.ax === 'y') { const i = clamp(d.i + Math.round(dy / 34), 0, 3); if (SEL_P[i][0] !== S.sPar) { S.sPar = SEL_P[i][0]; renderSel(); } selMenu(i); invalidate(); return true; }
+    const v = Math.round(clamp(d.v + dx * 0.45, -100, 100)); if (v !== d.z[S.sPar]) { d.z[S.sPar] = v; selHud(SEL_P.find(p => p[0] === S.sPar)[1], v); selSync(); invalidate(); } return true;
+  } return true;
+}
+function selUp(e) {
+  clearTimeout(sHold); if (!sDrag) return false; const d = sDrag, ph = curPhoto(); if (d.m === 'pinch') { sPin.delete(e && e.pointerId); if (sPin.size > 1) return true; } sDrag = null; sPin.clear(); S.sLive = ''; selHud(); selMenu(-1); if (!ph) return true; const quick = !d.moved && Date.now() - d.t < 420;
+  if (d.m === 'lasso') { if (d.moved && d.P.length > 6) selLasso(ph, d.P); else if (quick) selTap(ph, d.q); invalidate(); return true; }
+  if (d.m === 'new') { if (!d.q.out && d.q[0] >= 0 && d.q[1] >= 0 && d.q[0] <= 1 && d.q[1] <= 1) selAdd(ph, d.q); invalidate(); return true; }
+  if (d.m === 'pt') { if (d.moved) commit(); else if (quick && d.was) selShow(900); invalidate(); if (d.moved) renderSel(); return true; }
+  if ((d.m === 'val' || d.m === 'idle') && !d.moved) { // simple toucher ailleurs : nouveau point (après un court délai, pour laisser passer le double toucher)
+    const now = Date.now(); clearTimeout(tapT); if (!quick) return true; if (lastTap && now - lastTap.t < 320 && Math.hypot(d.x - lastTap.x, d.y - lastTap.y) < 30) { lastTap = null; zoomTo(Z.z > 1.05 ? 1 : 2.5, zOrigin(d.x, d.y)); zoomSettle(); return true; } lastTap = { t: now, x: d.x, y: d.y }; const q = d.q; tapT = setTimeout(() => { if (S.tab === 'sel' && ph === curPhoto() && !q.out && q[0] >= 0 && q[1] >= 0 && q[0] <= 1 && q[1] <= 1) selTap(ph, q); }, e && e.pointerType === 'mouse' ? 230 : 280); return true;
+  }
+  if (d.moved && (d.m !== 'val' || d.ax === 'x')) { commit(); renderSel(); } invalidate(); return true;
+}
+function selCancel() { // un deuxième doigt arrive : on remet tout comme avant
+  clearTimeout(sHold); if (!sDrag) return; const d = sDrag; sDrag = null; sPin.clear(); S.sLive = ''; selHud(); selMenu(-1); if (d.m === 'pt' && d.moved) { d.z.cx = d.o[0]; d.z.cy = d.o[1]; if (d.P) d.z.poly = d.P; if (d.pk) d.z.pk = d.pk; } if (d.m === 'val' && d.ax === 'x') d.z[d.k] = d.v; if (d.m === 'ray' || d.m === 'pinch') { if (d.r != null) d.z.r = d.r; if (d.P) d.z.poly = d.P; } selSync();
+}
+function selKeys(e) {
+  const z = selSel(); if (e.key === 'Escape' && (S.sAdd || z)) { if (S.sAdd) S.sAdd = ''; else S.ssel = null; renderSel(); invalidate(); return true; } if (!z) return false; if (e.key === 'Delete' || e.key === 'Backspace') { selDel(z); return true; }
+  const i = SEL_P.findIndex(p => p[0] === S.sPar), up = { ArrowUp: -1, ArrowDown: 1 }[e.key], lr = { ArrowLeft: -1, ArrowRight: 1 }[e.key]; if (up) { S.sPar = SEL_P[clamp(i + up, 0, 3)][0]; renderSel(); invalidate(); return true; } if (lr) { z[S.sPar] = clamp((+z[S.sPar] || 0) + lr * (e.shiftKey ? 10 : 1), -100, 100); selSync(); invalidate(); clearTimeout(selKeys.t); selKeys.t = setTimeout(() => commit(), 350); return true; } return false;
+}
+
+// ---------- affichage sur la photo ----------
+const selFmt = v => (v > 0 ? '+' : '') + v;
+function selHud(t, v) { const h = $('#selHud'); h.hidden = !t; if (!t) return; h.innerHTML = `<b>${t}</b>${v == null ? '' : `<span>${/^Rayon/.test(t) ? v + ' %' : selFmt(v)}</span>${/^Rayon/.test(t) ? '' : `<i style="--v:${v / 100}"></i>`}`}`; h.classList.toggle('neg', v < 0); }
+function selMenu(i) { const m = $('#selMenu'), z = selSel(); m.hidden = i < 0 || !z; if (m.hidden) return; m.innerHTML = SEL_P.map((p, k) => `<div class="${k === i ? 'on' : ''}"><span>${p[1]}</span><b>${selFmt(+z[p[0]] || 0)}</b></div>`).join(''); }
+function selSync() { const z = selSel(); if (!z) return; $$('#selBody [data-k]').forEach(d => { const k = d.dataset.k, i = d.querySelector('input[type=range]'), v = k === 'r' ? Math.round(z.r * 100) : +z[k] || 0; i.value = v; setFill(i); d.querySelector('output').textContent = (/^(lum|con|sat|str|ext)$/.test(k) ? selFmt(v) : v) + (k === 'r' ? ' %' : ''); }); }
+function selOverlay(g, ph, p, s, md, at) {
+  const cur = selSel(), k = Math.max(1, g.canvas.width / Math.max(1, view.getBoundingClientRect().width)), red = cur && (S.sShow || S.sPeek || (sDrag && /^(ray|pinch)$/.test(sDrag.m)));
+  if (red) { const M = zoneM(ph, cur); if (M) { if (!M.ov) M.ov = tintMask(M.w, M.h, M.a, [255, 40, 90], 0.55); geoOverlay(g, ph, M.ov, [0, 0, 1, 1], p, s); } }
+  g.save(); g.lineJoin = g.lineCap = 'round'; g.shadowColor = 'rgba(0,0,0,.65)'; const path = P => { g.beginPath(); P.forEach((q, i) => { const v = at(q); i ? g.lineTo(...v) : g.moveTo(...v); }); }; const val = sDrag && sDrag.m === 'val' && sDrag.ax === 'x';
+  if (cur && !val) { // étendue du point ou contour de la zone
+    g.shadowBlur = 3 * k; g.strokeStyle = 'rgba(255,255,255,.85)'; g.lineWidth = 1.3 * k; if (cur.src === 'pt') { const M = Math.max(ph.w, ph.h), C = []; for (let i = 0; i <= 60; i++) { const t = i / 60 * 2 * Math.PI; C.push([cur.cx + Math.cos(t) * cur.r * M / ph.w, cur.cy + Math.sin(t) * cur.r * M / ph.h]); } g.setLineDash([5 * k, 5 * k]); path(C); g.stroke(); g.setLineDash([]); const h = at(selEdge(ph, cur)); g.beginPath(); g.arc(h[0], h[1], 5.5 * k, 0, 7); g.fillStyle = '#fff'; g.fill(); }
+    else if (cur.poly) { g.setLineDash([6 * k, 5 * k]); path([...cur.poly, cur.poly[0]]); g.stroke(); g.setLineDash([]); } }
+  selList().forEach(z => { const on = z === cur, c = at([z.cx, z.cy]), r = (on ? 15 : 10) * k, v = +z[S.sPar] || 0; if (val && !on) return; g.globalAlpha = z.on ? 1 : 0.45; g.shadowBlur = 5 * k; g.beginPath(); g.arc(c[0], c[1], r, 0, 7); g.fillStyle = on ? 'rgba(20,20,22,.62)' : 'rgba(20,20,22,.28)'; g.fill(); g.lineWidth = (on ? 2.6 : 2.2) * k; g.strokeStyle = '#fff'; g.stroke(); g.shadowBlur = 0;
+    if (on) { if (v) { g.beginPath(); g.arc(c[0], c[1], r + 4 * k, -Math.PI / 2, -Math.PI / 2 + v / 100 * 2 * Math.PI, v < 0); g.lineWidth = 3.2 * k; g.strokeStyle = v > 0 ? '#f2a93b' : '#6fb7ff'; g.stroke(); } g.fillStyle = '#fff'; g.font = `700 ${(S.sPar === 'str' ? 12 : 14) * k}px ${FONTS.sans}`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(SEL_P.find(q => q[0] === S.sPar)[2], c[0], c[1] + 0.8 * k); }
+    else { g.font = `700 ${10 * k}px ${FONTS.sans}`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = '#fff'; g.fillText((/\d+$/.exec(z.n || '') || [''])[0], c[0], c[1] + 0.6 * k); } }); g.globalAlpha = 1;
+  if (sDrag && sDrag.m === 'lasso' && sDrag.P.length > 1) { g.shadowBlur = 3 * k; g.strokeStyle = '#fff'; g.lineWidth = 2.4 * k; path(sDrag.P); g.stroke(); g.globalAlpha = 0.16; g.fillStyle = '#f2a93b'; g.fill(); g.globalAlpha = 1; }
+  const lp = sDrag && ((sDrag.m === 'pt' && sDrag.moved && sDrag.z.src === 'pt') ? [sDrag.z.cx, sDrag.z.cy] : sDrag.m === 'new' ? sDrag.q : null); if (lp) selLoupe(g, at(lp), k); g.restore();
+}
+function selLoupe(g, c, k) { // loupe au-dessus du doigt : le point visé reste visible
+  const R = 44 * k, W = g.canvas.width, y = c[1] - 92 * k < R + 6 * k ? c[1] + 92 * k : c[1] - 92 * k, x = clamp(c[0], R + 4 * k, W - R - 4 * k), m = 2.4; g.save(); g.shadowBlur = 10 * k; g.beginPath(); g.arc(x, y, R, 0, 7); g.fillStyle = '#000'; g.fill(); g.clip(); g.shadowBlur = 0; g.imageSmoothingEnabled = true; const w = 2 * R / m; g.drawImage(base, c[0] - w / 2, c[1] - w / 2, w, w, x - R, y - R, 2 * R, 2 * R); g.restore(); g.save(); g.shadowBlur = 4 * k; g.strokeStyle = '#fff'; g.lineWidth = 2.4 * k; g.beginPath(); g.arc(x, y, R, 0, 7); g.stroke(); g.lineWidth = 1.4 * k; g.beginPath(); g.moveTo(x - 7 * k, y); g.lineTo(x + 7 * k, y); g.moveTo(x, y - 7 * k); g.lineTo(x, y + 7 * k); g.stroke(); g.restore();
+}
+
+// ---------- panneau ----------
+function renderSel() {
+  const box = $('#selBody'), ph = curPhoto(), z = selSel(), L = selList(), top = $('.body').scrollTop; box.innerHTML = ''; if (!ph) return; const touch = narrow();
+  const bar = document.createElement('div'); bar.className = 'chips zbar'; bar.innerHTML = `<button class="chip plus${S.sAdd === 'pt' || (!L.length && !S.sAdd) ? ' on' : ''}" data-add="pt">＋ Point</button><button class="chip plus${S.sAdd === 'aire' ? ' on' : ''}" data-add="aire">＋ Zone</button>${L.map(q => `<button class="chip zc${q === z && !S.sAdd ? ' on' : ''}${q.on ? '' : ' off'}" data-z="${q.id}"><i class="dotlbl" style="--c:${q.pk ? `rgb(${q.pk.join()})` : '#f2a93b'}"></i>${esc(q.n || 'Point')}</button>`).join('')}`; box.appendChild(bar);
+  bar.querySelectorAll('[data-add]').forEach(b => { b.onclick = () => { const k = b.dataset.add; S.sAdd = S.sAdd === k ? '' : k; if (S.sAdd) S.sShow = false; renderSel(); invalidate(); }; }); bar.querySelectorAll('[data-z]').forEach(b => { b.onclick = () => { S.ssel = b.dataset.z; S.sAdd = ''; selShow(800); renderSel(); invalidate(); }; });
+  const on = bar.querySelector('.zc.on'); if (on) requestAnimationFrame(() => { const r = on.getBoundingClientRect(), b = bar.getBoundingClientRect(); if (r.right > b.right || r.left < b.left) bar.scrollLeft += r.left - b.left - 60; });
+  if (S.sAdd || !z) {
+    const t = S.sAdd === 'aire' ? [`<b>Entourez la zone</b> ${touch ? 'avec le doigt' : 'à la souris'}`, iaHas('objets') ? `Ou ${touch ? 'touchez' : 'cliquez'} simplement un objet : l’IA trouve son contour.` : 'Le bord suit ensuite les contours de la photo.'] : [`<b>${touch ? 'Touchez' : 'Cliquez sur'} la photo</b> à l’endroit à régler`, `Le point agit autour de lui, sur les couleurs proches. ${touch ? 'Gardez le doigt posé' : 'Gardez le bouton appuyé'} pour viser à la loupe.`];
+    box.insertAdjacentHTML('beforeend', `<div class="selhelp"><p>${t[0]}</p><small>${t[1]}</small></div>`); $('.body').scrollTop = top; return;
+  }
+  SEL_P.forEach(([k, n]) => { const d = fxRange(box, n, () => +z[k] || 0, v => { z[k] = v; S.sShow = false; if (S.sPar !== k) { S.sPar = k; box.querySelectorAll('[data-k]').forEach(q => q.classList.toggle('cur', q.dataset.k === k)); } }, -100, 100, 1, '', 0); d.dataset.k = k; d.classList.toggle('cur', S.sPar === k); d.querySelector('label').onclick = () => { S.sPar = k; renderSel(); invalidate(); }; });
+  const h = document.createElement('div'); h.className = 'zhead'; h.innerHTML = `<button class="ib${S.sShow ? ' on' : ''}" data-a="show" title="Voir la partie touchée en rouge">${ICON.mask}</button><button class="ib${z.on ? '' : ' off'}" data-a="on" title="${z.on ? 'Désactiver' : 'Activer'}">${z.on ? ICON.eye : ICON.eyeOff}</button>${z.src === 'aire' ? `<button class="ib${z.inv ? ' on' : ''}" data-a="inv" title="Inverser : tout sauf la zone">${ICON.inv}</button>` : ''}<button class="ib" data-a="dup" title="Dupliquer avec ses réglages">${ICON.copy}</button><button class="ib" data-a="del" title="Supprimer">${ICON.trash}</button>`; h.style.margin = '8px 0 2px'; box.appendChild(h);
+  h.querySelectorAll('[data-a]').forEach(b => { b.onclick = () => { const a = b.dataset.a; if (a === 'show') { S.sShow = !S.sShow; renderSel(); invalidate(); return; } if (a === 'del') return selDel(z); if (a === 'on') z.on = !z.on; if (a === 'inv') { z.inv = !z.inv; S.sShow = true; }
+    if (a === 'dup') { const c = { ...J2(z), id: 'z' + uid(), n: (z.src === 'pt' ? 'Point ' : 'Zone ') + selNum(z.src) }, o = z.cx > 0.85 ? -0.09 : 0.09; if (!c.mk) { c.cx = selR4(clamp(c.cx + o, 0, 1)); if (c.poly) c.poly = c.poly.map(p => [selR4(p[0] + o), p[1]]); else c.pk = selPick(ph, c.cx, c.cy); } S.adj.loc.push(c); S.ssel = c.id; commit(`${c.n} ajouté${c.src === 'aire' ? 'e' : ''}`); selShow(800); } else commit(); invalidate(); renderSel(); }; });
+  const slow = (d, k) => { d.dataset.k = k; const i = d.querySelector('input'), f = i.oninput; let t = 0; i.oninput = () => { S.sLive = z.id; f(); }; const c = i.onchange; i.onchange = () => { S.sLive = ''; clearTimeout(t); c(); selShow(500); invalidate(); }; };
+  if (z.src === 'pt') { slow(fxRange(box, 'Rayon', () => Math.round(z.r * 100), v => { z.r = v / 100; selShow(700); }, 2, 100, 1, 'pct', 16), 'r'); slow(fxRange(box, 'Couleurs proches', () => z.tol, v => { z.tol = v; selShow(700); }, 0, 100, 1, '', 50), 'tol'); box.insertAdjacentHTML('beforeend', '<div class="hint selh">Couleurs proches : à 0, seulement la couleur touchée ; à 100, tout le cercle.</div>'); }
+  else { slow(fxRange(box, 'Adoucir le bord', () => z.fea, v => { z.fea = v; selShow(700); }, 0, 100, 1, '', 28), 'fea'); slow(fxRange(box, 'Étendre', () => z.ext, v => { z.ext = v; selShow(700); }, -100, 100, 1, '', 0), 'ext'); }
+  box.insertAdjacentHTML('beforeend', `<div class="hint selh">${touch ? 'Sur la photo : glissez ↔ pour régler, ↕ pour changer de réglage, pincez le point pour son étendue, touchez ailleurs pour un autre point.' : 'Sur la photo : glissez pour régler, cliquez ailleurs pour un autre point, tirez le petit rond pour l’étendue. Clavier : ← → valeur, ↑ ↓ réglage, Suppr = retirer.'}</div>`); $('.body').scrollTop = top;
+}
 
 // ===================== rtpanel.js (onglet Retouche : Visage / Cheveux) =====================
 const RT_SUBS = {
@@ -5195,7 +5520,7 @@ const RT_FACE_KEYS = Object.keys(RT0).filter(k => !/^(hair|ombre|shine|wig|off|a
 const RT_OFF = [['skin', 'Peau'], ['eyes', 'Yeux'], ['teeth', 'Dents'], ['lips', 'Lèvres'], ['shape', 'Forme'], ['hair', 'Cheveux']];
 
 // ----- détection à la demande -----
-function detectUI() { if (S.tab === 'rt') renderRt(); else if (S.tab === 'zones') renderZones(); else if (S.tab === 'obj') renderObj(); else if (S.tab === 'auto') renderAuto(); else if (S.tab === 'fx' && S.fxSub === 'blur') renderFx(); }
+function detectUI() { if (S.tab === 'rt') renderRt(); else if (S.tab === 'zones') renderZones(); else if (S.tab === 'sel') renderSel(); else if (S.tab === 'obj') renderObj(); else if (S.tab === 'auto') renderAuto(); else if (S.tab === 'fx' && S.fxSub === 'blur') renderFx(); }
 function startDetect(ph, force) {
   if (!ph || ph.faceBusy || (ph.face && !force)) return;
   ph.faceBusy = true; ph.faceErr = ''; detectUI();
@@ -5345,14 +5670,14 @@ function rtToPhoto(e) {
 }
 // Outil actif sur l'aperçu : 'heal' | 'unheal' | 'hair' | 'sub' | 'wb' | 'focus' | 'pick' | z… (zones) | o… (objets) | ''
 function activeTool() {
-  if (S.tab === 'rt' && S.rtTool) return /heal$/.test(S.rtTool) ? S.rtTool : 'hair'; if (S.tab === 'zones') return zoneToolOn(); if (S.tab === 'obj') return objToolOn();
+  if (S.tab === 'rt' && S.rtTool) return /heal$/.test(S.rtTool) ? S.rtTool : 'hair'; if (S.tab === 'zones') return zoneToolOn(); if (S.tab === 'sel') return 'sel'; if (S.tab === 'obj') return objToolOn();
   if (S.tab === 'fx' && S.fxTool === 'wb') return 'wb';
   if (S.tab === 'fx' && S.fxSub === 'blur' && S.maskTool) return 'sub';
   if (S.tab === 'fx' && S.fxSub === 'blur' && S.adj.blur) return S.adj.blur.mode !== 'sub' ? 'focus' : S.pickTool ? 'pick' : '';
   return '';
 }
 function rtPointerDown(e) {
-  const t = activeTool(); if (!t || !curPhoto()) return false; if (t[0] === 'o' && t !== 'obrush' && t !== 'oerase') return objDown(e, t); if (/^z(lin|rad|tap|col)/.test(t)) return zoneDown(e, t);
+  const t = activeTool(); if (!t || !curPhoto()) return false; if (t === 'sel') return selDown(e); if (t[0] === 'o' && t !== 'obrush' && t !== 'oerase') return objDown(e, t); if (/^z(lin|rad|tap|col)/.test(t)) return zoneDown(e, t);
   const q = rtToPhoto(e); if (!q || q.out || q[0] < 0 || q[1] < 0 || q[0] > 1 || q[1] > 1) return true;
   const ph = curPhoto(), md = Math.max(ph.w, ph.h), gd = geoDims(ph), sc = Math.min(...gd) / md; // taille du pinceau : relative à ce qui est affiché
   if (t === 'wb') { pickWhiteBalance(ph, q); return true; }
@@ -5363,15 +5688,15 @@ function rtPointerDown(e) {
   const size = t === 'hair' ? S.rtBrush : t[0] === 'o' ? S.oBrush : S.maskBrush, mode = t === 'hair' ? S.rtTool : t === 'obrush' || t === 'zbrush' ? 'add' : t === 'oerase' || t === 'zerase' ? 'erase' : S.maskTool;
   rtStroke = { t, m: mode, r: (0.006 + size / 100 * 0.06) * sc, pts: [q] }; invalidate(); return true;
 }
-function rtCancelStroke() { rtStroke = null; focusDrag = false; zoneCancel(); objCancel(); invalidate(); }
+function rtCancelStroke() { rtStroke = null; focusDrag = false; zoneCancel(); objCancel(); selCancel(); invalidate(); }
 function rtPointerMove(e) {
-  if (focusDrag) { const q = rtToPhoto(e); if (q) setFocus(q); return true; } if (zoneMove(e) || objMove(e)) return true;
+  if (focusDrag) { const q = rtToPhoto(e); if (q) setFocus(q); return true; } if (zoneMove(e) || objMove(e) || selMove(e)) return true;
   if (!rtStroke) return false; const q = rtToPhoto(e); if (!q) return true; if (rtStroke.t === 'heal') { rtStroke.pts = [q]; invalidate(); return true; }
   const l = rtStroke.pts[rtStroke.pts.length - 1]; if (Math.hypot(q[0] - l[0], q[1] - l[1]) > rtStroke.r * 0.3) { rtStroke.pts.push(q); invalidate(); }
   return true;
 }
-function rtPointerUp() {
-  if (focusDrag) { focusDrag = false; commit(); return true; } if (zoneUp() || objUp()) return true;
+function rtPointerUp(e) {
+  if (focusDrag) { focusDrag = false; commit(); return true; } if (zoneUp() || objUp() || selUp(e)) return true;
   if (!rtStroke) return false; const ph = curPhoto(), st = rtStroke; rtStroke = null;
   if (ph && st.t === 'heal') { (ph.spots = ph.spots || []).push({ x: st.pts[0][0], y: st.pts[0][1], r: st.r }); commit(); renderRt(); }
   else if (ph && st.t[0] === 'o') { objStroke(ph, st); return true; }
@@ -5411,6 +5736,7 @@ function rtOverlay(g, L, s) {
   const ph = curPhoto(); if (!ph) return;
   const p = L.photo, md = Math.max(ph.w, ph.h) * p.w / geoDims(ph)[0], at = q => { const v = photoToView(ph, q[0], q[1]); return [(p.x + v[0] * p.w) * s, (p.y + v[1] * p.h) * s]; }, onRt = S.tab === 'rt', onBlur = S.tab === 'fx' && S.fxSub === 'blur', onMask = onBlur && (S.maskTool || S.showMask), onZ = S.tab === 'zones', onO = S.tab === 'obj';
   if (onBlur && !S.maskTool) { blurOverlay(g, ph, p, s, md, at); if (!onMask) return; } if (onZ) zoneOverlay(g, ph, p, s, md, at); if (onO) objOverlay(g, ph, p, s, md, at);
+  if (S.tab === 'sel') { selOverlay(g, ph, p, s, md, at); return; }
   if (!onRt && !onMask && !onZ && !onO) return;
   if (onRt && S.rtShowHair && ((ph.face && ph.face.faces.length) || semOk(ph)) && rtMasks(ph, ph.prev)) { const ov = ph.hairOv || (ph.hairOv = hairOverlay(ph.rtm)); geoOverlay(g, ph, ov, ph.rtm.rect, p, s); }
   if (onMask) { const ov = maskOverlay(ph); if (ov) geoOverlay(g, ph, ov, [0, 0, 1, 1], p, s); }
@@ -5656,12 +5982,12 @@ function histNames() {
   add('r.', { irisC: 'Teinte des iris', lipC: 'Rouge à lèvres', hairC: 'Couleur des cheveux', ombreC: 'Couleur des pointes', ombre: 'Dégradé de cheveux', ombreP: 'Position du dégradé', ombreS: 'Douceur du dégradé', hairTol: 'Cheveux : sensibilité', hairExt: 'Cheveux : étendue', autoAmt: 'Intensité de la retouche' });
   RT_OFF.forEach(([k, n]) => { N['r.off.' + k] = ['Retouche ' + n.toLowerCase(), 'off']; }); return _hn = N;
 }
-const L_PROP = { size: 'taille', rot: 'rotation', op: 'opacité', blend: 'mode de fusion', color: 'couleur', tint: 'teinte unie', tintColor: 'couleur', text: 'texte', font: 'police', shadow: 'ombre', key: 'fond de l’image', keyT: 'seuil', vis: 'visibilité', anchor: 'ancrage', rel: 'ancrage' };
+const L_PROP = { size: 'taille', rot: 'rotation', op: 'opacité', blend: 'mode de fusion', color: 'couleur', tint: 'teinte unie', tintColor: 'couleur', text: 'texte', font: 'police', sub: 'deuxième ligne', sfont: 'police de la 2e ligne', ss: 'taille de la 2e ligne', sls: 'espacement de la 2e ligne', ls: 'espacement', orn: 'ornement', al: 'alignement', fit: 'largeur de la 2e ligne', up: 'majuscules', sup: 'majuscules de la 2e ligne', bold: 'gras', c2: 'couleur de la 2e ligne', mg: 'marge', shadow: 'ombre', key: 'fond de l’image', keyT: 'seuil', vis: 'visibilité', anchor: 'ancrage', rel: 'ancrage' };
 function histVal(j, kind, path, bip) {
   if (j === undefined) return '—'; const v = JSON.parse(j); if (kind === 'off') return v ? 'désactivée' : 'activée'; if (typeof v === 'boolean') return v ? 'oui' : 'non'; if (v === '' || v == null) return '—';
   if (typeof v === 'number') { const s = v > 0 && bip ? '+' : ''; return kind === 'ev' ? s + fmtNum(v) + ' EV' : kind === 'deg' ? Math.round(v) + '°' : s + fmtNum(v) + (kind === '%' || kind === '°' ? (kind === '°' ? '°' : ' %') : ''); }
   if (path === 'a.blur.shape') return (BLUR_SHAPES.find(s => s[0] === v) || [0, v])[1]; if (path === 'a.blur.def') return (BLUR_DEFS.find(s => s[0] === v) || [0, v])[1]; if (path === 'a.blur.mode') return { sub: 'Sujet', point: 'Point', band: 'Bande' }[v] || v;
-  if (/^l\..*\.blend$/.test(path)) return blendName(v); if (/^l\..*\.font$/.test(path)) return (FONT_OPTS.find(o => o[0] === v) || [0, v])[1]; const c = CTRL[path.slice(2)]; if (path[0] === 'f' && c && c.o) return (c.o.find(o => o[0] === v) || [0, v])[1]; return typeof v === 'string' ? v.slice(0, 26) : '';
+  if (/^l\..*\.blend$/.test(path)) return blendName(v); if (/^l\..*\.s?font$/.test(path)) return (FONT_OPTS.find(o => o[0] === v) || [0, v])[1]; const c = CTRL[path.slice(2)]; if (path[0] === 'f' && c && c.o) return (c.o.find(o => o[0] === v) || [0, v])[1]; return typeof v === 'string' ? v.slice(0, 26) : '';
 }
 function histLabel(d, hint) { // → { n : nom, s : détail }
   const N = histNames(), P = d.map(x => x[0]), g = new Map(d.map(x => [x[0], x])), J = j => j === undefined ? undefined : JSON.parse(j), all = re => P.every(p => re.test(p)), one = re => P.find(p => re.test(p));
@@ -5675,8 +6001,9 @@ function histLabel(d, hint) { // → { n : nom, s : détail }
   }
   if (all(/^z\./) || (all(/^[zp]\./) && one(/^z\./))) {
     const q = one(/^z\.(?!order)/), zid = q ? q.split('.')[1] : '', sr = g.get('z.' + zid + '.src'), z = S.adj.loc.find(x => x.id === zid), nm = zoneName(z || { src: sr ? J(sr[1]) || J(sr[2]) : '' });
+    const sl = /^"(pt|aire)"$/.test((sr && (sr[2] || sr[1])) || '') || (z && isSel(z)); if (sr && sl) { const nn = g.get('z.' + zid + '.n'), t = (nn && (J(nn[2]) || J(nn[1]))) || nm; return { n: `${t} ${sr[2] === undefined ? 'supprimé' : 'ajouté'}${/^Zone/.test(t) ? 'e' : ''}`, s: '' }; }
     if (sr) return { n: sr[2] === undefined ? `Zone supprimée : ${nm}` : `Zone : ${nm}`, s: '' }; if (!q) return { n: 'Ordre des zones', s: '' }; const ks = [...new Set(P.filter(p => p[0] === 'z').map(p => p.split('.')[2]))], N2 = ks.length === 1 && ZONE_N[ks[0]];
-    return { n: `${nm} : ${N2 ? N2.toLowerCase() : ks.every(k => /^(x0|y0|x1|y1|cx|cy|rx|ry|rot)$/.test(k)) ? 'position' : 'réglages'}`, s: N2 && P.length === 1 && typeof J(g.get(q)[2]) === 'number' ? `${fmtNum(J(g.get(q)[1]) || 0)} → ${fmtNum(J(g.get(q)[2]) || 0)}` : '' };
+    return { n: `${nm} : ${N2 ? N2.toLowerCase() : ks.every(k => /^(x0|y0|x1|y1|cx|cy|rx|ry|rot|pk|poly)$/.test(k)) ? 'position' : 'réglages'}`, s: N2 && P.length === 1 && typeof J(g.get(q)[2]) === 'number' ? `${fmtNum(J(g.get(q)[1]) || 0)} → ${fmtNum(J(g.get(q)[2]) || 0)}` : '' };
   }
   if (all(/^g\./)) {
     const ks = [...new Set(P.map(p => p.split('.')[1]))], v = (x, i) => x[i] === undefined ? GEO0[x[0].split('.')[1]] : J(x[i]), f = (k, z) => k === 'ang' ? fmtAng(z) : (z > 0 && k !== 'scl' ? '+' : '') + fmtNum(z) + (k === 'scl' ? ' %' : '');
@@ -5751,7 +6078,8 @@ function vigDraw(ph) {
   return c;
 }
 async function sesDoc(ph) { // historique complet + vignette
-  ph.dirty = false; const R = onDoc(ph, () => ({ base: [...H.base], list: H.list.map(e => ({ ...e })), i: H.i, vig: vigDraw(ph) })), t = Date.now(), old = SES.list.get(ph.id);
+  ph.dirty = false; const D = ph === S.doc ? S : ph.doc; if (D) try { await polNeed(polOf(D.layers, D.frame)); } catch (e) { }
+  const R = onDoc(ph, () => ({ base: [...H.base], list: H.list.map(e => ({ ...e })), i: H.i, vig: vigDraw(ph) })), t = Date.now(), old = SES.list.get(ph.id);
   await SDB.put('docs', { id: ph.id, v: 2, t, base: R.base, list: R.list, i: R.i }); const img = await blobBuf(R.vig, 'image/jpeg', 0.86), n = R.list.slice(0, R.i).filter(e => !e.off).length;
   if (ph.vig) freeCanvas(ph.vig); ph.vig = R.vig; const v = { id: ph.id, t: old && !ph.touched ? old.t : t, tc: old ? old.tc : t, name: ph.name, w: ph.w, h: ph.h, n, size: ph.file.size, fk: ph.fk || '', img }; ph.touched = false; SES.list.set(ph.id, v); await SDB.put('vigs', v);
 }
@@ -5835,6 +6163,171 @@ function renderLib() {
   $('#lAuto').onchange = async e => { SES.on = e.target.checked; if (!SES.on && SES.list.size && !confirm('Désactiver l’enregistrement efface de cet appareil toutes les photos de « Mes photos » et leurs historiques. Continuer ?')) { SES.on = true; e.target.checked = true; return; } LS.set('encadreur.auto', SES.on); if (SES.on) { SES.why = ''; SES.ok = await sesLock(); if (!SES.ok) SES.why = 'onglet'; else S.photos.forEach(p => { p.dirty = true; }); await sesWrite(); } else { SES.ok = false; clearTimeout(SES.timer); await sesClear(); toast('Photos enregistrées effacées de cet appareil'); } renderLib(); };
 }
 $('#btnLib').onclick = () => libShow(!libOn()); $('#libClose').onclick = () => libShow(false);
+
+// ===================== signui.js (onglet Signature : mes signatures, modèles, polices, réglages) =====================
+const SG = { q: LS.get('encadreur.sign', null), saved: LS.get('encadreur.signs', []), fam: 'g', who: 'nom', sub: 'txt' }; if (!Array.isArray(SG.saved)) SG.saved = [];
+// Dernier nom écrit : proposé d'office pour les signatures suivantes
+function sgLast() {
+  if (SG.q && SG.q.t) return SG.q; const L = [...S.layers].reverse().concat(...LASTS.map(x => [...(x.layers || [])].reverse())).find(l => l.type === 'text' && l.text && !/^©?\s*Signature$/i.test(l.text) && !/\{/.test(l.text));
+  return SG.q = { t: L ? String(L.text).replace(/^©\s*/, '').slice(0, 60) : (SG.q && SG.q.t) || '', s: SG.q && SG.q.s != null ? SG.q.s : 'Photographie' };
+}
+const sgKeep = o => { SG.q = { ...sgLast(), ...o }; LS.set('encadreur.sign', SG.q); };
+// Applique un modèle à une signature en gardant son nom, ses couleurs et sa place
+function signMod(ly, id) {
+  const m = SIGN_MODS.find(x => x[0] === id); if (!m) return ly; const { pre, sub, ...o } = m[2]; let t = String(ly.text || ''); if (ly.pre && t.startsWith(ly.pre)) t = t.slice(ly.pre.length);
+  Object.assign(ly, SIGN0, { bold: false, ls: 0 }, o, { mod: id, pre: pre || '', text: (pre || '') + t, sub: sub ? ly.sub || sgLast().s || 'Photographie' : '', c2: ly.c2 || '' }); ly.size = ly.ms ? clamp(ly.size / ly.ms * m[3], 1, 100) : m[3]; ly.ms = m[3]; return ly;
+}
+const signNew = (id, o) => signMod({ ...LAYER_DEF, ...SIGN0, id: uid(), type: 'text', text: sgLast().t || 'Votre nom', color: '#ffffff', shadow: 20, sub: sgLast().s || '', ...o }, id);
+const signUp = ly => { if (!ly.v) Object.assign(ly, { ...SIGN0, al: 'c' }); return ly; }; // signature d'une version précédente
+function addLayer(type, x) {
+  let ly; if (type === 'img') { ly = { ...LAYER_DEF, id: uid(), type, sig: x }; const s = SIGS.get(x); ly.size = s && s.w / s.h > 2.2 ? 30 : 20; } else ly = x && x.type ? { ...J2(x), id: uid() } : signNew(x || 'griffe');
+  S.layers.push(ly); S.sel = ly.id; SG.sub = type === 'img' ? 'pos' : 'txt'; const put = () => { if (!ly.pos || !x || !x.type) placeLayer(ly, VL, VS, toksOf(curPhoto()), 1, 1); }; put();
+  if (S.tab !== 'sign') setTab('sign'); else { $('.body').scrollTop = 0; renderSign(); } commit(type === 'img' ? undefined : `Signature : « ${String(ly.text).split('\n')[0].slice(0, 24)} »`); invalidate();
+}
+function removeLayer(id) { S.layers = S.layers.filter(l => l.id !== id); if (S.sel === id) S.sel = null; commit(); renderSign(); invalidate(); }
+function materialize(ly) {
+  if (!ly.pos || !VL) { ly.pos = null; return; }
+  const A = anchorRect(ly, VL), b = layerBox(ly, VL, VS, toksOf(curPhoto()));
+  if (b) { ly.x = (b.cx - A.x) / A.w; ly.y = (b.cy - A.y) / A.h; } ly.pos = null;
+}
+// Aperçu d'une signature dans une vignette (fond clair si elle est foncée)
+function signTile(ly, w, h) {
+  const d = Math.min(3, window.devicePixelRatio || 1), c = mkCanvas(w * d, h * d), g = c.getContext('2d'), n = parseInt(String(ly.color || '#ffffff').slice(1), 16), dark = (0.299 * (n >> 16) + 0.587 * (n >> 8 & 255) + 0.114 * (n & 255)) < 95; g.fillStyle = dark ? '#dcd8d0' : '#26272c'; g.fillRect(0, 0, c.width, c.height);
+  const t = signSrc({ ...ly, text: fillTokens(ly.text, toksOf(curPhoto())) || ' ', sub: fillTokens(ly.sub, toksOf(curPhoto())) }, Math.max(c.width, c.height)), k = Math.min(c.width * 0.86 / t.width, c.height * 0.76 / t.height); g.imageSmoothingQuality = 'high'; g.drawImage(t, (c.width - t.width * k) / 2, (c.height - t.height * k) / 2, t.width * k, t.height * k); c.style.width = w + 'px'; c.style.height = h + 'px'; return c;
+}
+function sgTile(ly, name, on, go, del) { const b = document.createElement('button'); b.className = 'sgt' + (on ? ' on' : ''); b.title = name; const th = document.createElement('div'); th.className = 'th'; th.appendChild(ly.type === 'img' ? Object.assign(new Image(), { src: SIGS.get(ly.sig).data, alt: '' }) : signTile(ly, 118, 66)); b.appendChild(th); b.insertAdjacentHTML('beforeend', `<span>${esc(name)}</span>`); b.onclick = go; if (del) { const x = document.createElement('span'); x.className = 'del'; x.title = 'Retirer de mes signatures'; x.textContent = '✕'; x.onclick = e => { e.stopPropagation(); del(); }; b.appendChild(x); } return b; }
+// Bande de modèles : ly présent → on le transforme ; sinon on en ajoute un
+function sgModels(box, ly) {
+  const d = document.createElement('div'); d.className = 'sgm'; box.appendChild(d); const draw = () => { const q = sgLast(), top = d.scrollLeft; d.innerHTML = ''; SIGN_MODS.forEach(m => { const t = signNew(m[0], ly ? { text: ly.pre && String(ly.text).startsWith(ly.pre) ? ly.text.slice(ly.pre.length) : ly.text, sub: ly.sub || q.s || 'Photographie', color: ly.color, c2: ly.c2 || '' } : {}); if (!ly && !q.t) t.text = (m[2].pre || '') + 'Votre nom'; d.appendChild(sgTile(t, m[1], ly && ly.mod === m[0], () => { if (!ly) { addLayer('text', m[0]); return; } signUp(ly); signMod(ly, m[0]); commit(`Signature : modèle « ${m[1]} »`); invalidate(); renderSign(); })); }); d.scrollLeft = top; };
+  draw(); d.redraw = draw; const need = SIGN_MODS.flatMap(m => [m[2].font, m[2].sfont || '']); polNeed(need).then(ok => { if (ok && d.isConnected) draw(); }).catch(() => { if (d.isConnected && !box.querySelector('.polko')) box.insertAdjacentHTML('beforeend', `<p class="note polko">${location.protocol === 'file:' ? 'Les polices de signature marchent avec la version en ligne ou installée, pas avec index.html ouvert directement.' : 'Polices indisponibles : vérifiez la connexion, puis revenez dans Signature.'}</p>`); }); return d;
+}
+function sgSaved(box) { // mes signatures : images importées et textes enregistrés
+  const lib = document.createElement('div'); lib.className = 'sgm'; lib.id = 'lib'; const imp = document.createElement('button'); imp.className = 'sgt act'; imp.innerHTML = '<div class="th"><b>+</b></div><span>Importer une image</span>'; imp.title = 'PNG transparent idéal ; un JPG sur fond blanc marche aussi'; imp.onclick = () => $('#fileSig').click(); lib.appendChild(imp);
+  SG.saved.forEach((o, i) => lib.appendChild(sgTile(o, String(o.text).split('\n')[0], false, () => addLayer('text', o), () => { if (!confirm('Retirer cette signature de la liste ?')) return; SG.saved.splice(i, 1); LS.set('encadreur.signs', SG.saved); renderSign(); })));
+  for (const s of SIGS.values()) lib.appendChild(sgTile({ type: 'img', sig: s.id }, s.name, false, () => addLayer('img', s.id), () => { if (!confirm(`Retirer « ${s.name} » de vos signatures ?`)) return; deleteSig(s.id).then(() => { S.layers = S.layers.filter(l => l.sig !== s.id); if (S.frame.logo === s.id) S.frame.logo = ''; if (!selLayer()) S.sel = null; commit(); renderSign(); baseKey = ''; invalidate(); }); }));
+  box.appendChild(lib); polNeed(SG.saved.flatMap(o => [o.font, o.sfont || ''])).then(ok => { if (ok && lib.isConnected && !typingNow()) renderSign(); }).catch(() => { });
+}
+const layName = ly => { const s = ly.type === 'img' ? SIGS.get(ly.sig) : null; return s ? s.name : String(ly.text || 'Texte').split('\n')[0]; };
+function layRows(box) { // signatures posées sur la photo
+  const L = document.createElement('div'); L.className = 'layers'; L.id = 'layers'; [...S.layers].reverse().forEach(ly => {
+    const r = document.createElement('div'), s = ly.type === 'img' ? SIGS.get(ly.sig) : null; r.className = 'lrow' + (ly.id === S.sel ? ' on' : ''); r.dataset.id = ly.id;
+    r.innerHTML = `<div class="lt">${s ? `<img alt="" src="${s.data}">` : 'Aa'}</div><div class="ln">${esc(layName(ly))}<small>${esc(blendName(ly.blend))} · ${Math.round(ly.op)} %</small></div>${layActs(ly)}`; r.onclick = e => layAct(e, ly); L.appendChild(r); }); box.appendChild(L);
+}
+const layActs = ly => `<button class="ib" data-a="vis" title="${ly.vis ? 'Masquer' : 'Afficher'}">${ly.vis ? ICON.eye : ICON.eyeOff}</button><button class="ib" data-a="dup" title="Dupliquer">${ICON.copy}</button><button class="ib" data-a="del" title="Supprimer">${ICON.trash}</button>`;
+function layAct(e, ly) {
+  const b = e.target.closest('[data-a]'), a = b && b.dataset.a; if (a === 'del') { removeLayer(ly.id); return; } if (a === 'vis') { ly.vis = !ly.vis; commit(); } else if (a === 'dup') { const c = { ...J2(ly), id: uid() }; materialize(c); c.x = clamp(c.x - 0.05, 0, 1); c.y = clamp(c.y - 0.05, 0, 1); S.layers.push(c); S.sel = c.id; commit(); } else { S.sel = ly.id; SG.sub = ly.type === 'img' ? 'pos' : 'txt'; $('.body').scrollTop = 0; } renderSign(); invalidate();
+}
+function renderSign() {
+  const box = $('#signBody'), ly = selLayer(), top = $('.body').scrollTop; box.innerHTML = ''; lastText = null; const sec = (t, s) => { box.insertAdjacentHTML('beforeend', `<div class="sec-h">${t}${s ? ` <small>${s}</small>` : ''}</div>`); };
+  if (ly) { renderLayerCtrls(box, ly); $('.body').scrollTop = top; return; }
+  if (S.layers.length) { sec('Sur la photo', 'touchez pour régler'); layRows(box); }
+  sec('Créer ma signature'); const q = sgLast(), f = document.createElement('div'); f.className = 'sgf'; f.innerHTML = '<input type="text" id="sgN" placeholder="Votre nom" aria-label="Votre nom" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="done"><input type="text" id="sgS" placeholder="Deuxième ligne" aria-label="Deuxième ligne" autocomplete="off" spellcheck="false" enterkeyhint="done">'; box.appendChild(f);
+  const n = f.querySelector('#sgN'), s2 = f.querySelector('#sgS'); n.value = q.t; s2.value = q.s; const mods = sgModels(box, null); let t = 0; const up = () => { sgKeep({ t: n.value, s: s2.value }); clearTimeout(t); t = setTimeout(mods.redraw, 140); }; n.oninput = s2.oninput = up; [n, s2].forEach(i => { i.onkeydown = e => { if (e.key === 'Enter') i.blur(); }; });
+  sec('Mes signatures', 'mémorisées sur cet appareil'); sgSaved(box); $('.body').scrollTop = top;
+}
+function lCtl(label, inner, k) { const d = document.createElement('div'); d.className = 'ctl'; d.innerHTML = `<div class="ctl-h"><label>${label}</label>${k ? `<output>${k}</output>` : ''}</div>${inner}`; return d; }
+function lRange(label, ly, k, min, max, step, u = '', sync = '') {
+  const fmt = v => fmtNum(v) + (u ? (u === '%' ? ' %' : u) : '');
+  const d = lCtl(label, `<input type="range" min="${min}" max="${max}" step="${step}" value="${ly[k]}" ${sync ? `data-sync="${sync}"` : ''}>`, fmt(ly[k]));
+  const inp = d.querySelector('input'), out = d.querySelector('output'); setFill(inp); inp._fmt = fmt;
+  inp.oninput = () => {
+    ly[k] = +inp.value; out.textContent = fmt(ly[k]); setFill(inp);
+    if (k === 'mg' && ly.pos) { /* placement collant recalculé au rendu */ }
+    invalidate();
+  };
+  inp.onchange = () => { commit(); if (k === 'op') renderLayerRows(); };
+  return d;
+}
+function lSelect(label, ly, k, opts) {
+  const d = lCtl(label, `<select>${opts.map(([v, n]) => `<option value="${v}" ${ly[k] === v ? 'selected' : ''}>${n}</option>`).join('')}</select>`);
+  const s = d.querySelector('select'); s.onchange = () => { ly[k] = s.value; invalidate(); commit(); renderLayerRows(); }; return d;
+}
+function lSeg(label, ly, k, opts, rebuild) {
+  const d = lCtl(label, `<div class="seg">${opts.map(([v, n]) => `<button data-v="${v}" class="${String(ly[k]) === v ? 'on' : ''}">${n}</button>`).join('')}</div>`);
+  d.querySelectorAll('button').forEach(b => b.onclick = () => { ly[k] = b.dataset.v; invalidate(); commit(); if (rebuild) renderSign(); else d.querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b)); });
+  return d;
+}
+function lToggle(label, ly, k, rebuild) {
+  const d = document.createElement('div'); d.className = 'ctl';
+  d.innerHTML = `<label class="switch"><span>${label}</span><input type="checkbox" ${ly[k] ? 'checked' : ''}></label>`;
+  d.querySelector('input').onchange = e => { ly[k] = e.target.checked; invalidate(); commit(); if (rebuild) renderSign(); };
+  return d;
+}
+function lColor(label, ly, k) { const d = lCtl(label, ''); d.appendChild(colorRow(ly[k], v => { ly[k] = v; invalidate(); }, commit)); return d; }
+function lText(label, ly, k) {
+  const d = lCtl(label, `<textarea rows="2" spellcheck="false"></textarea><div class="tokens" style="margin-top:6px">${TOKENS.slice(0, 4).concat([['fichier', 'Nom du fichier']]).map(([t, n]) => `<button data-k="${t}">${n}</button>`).join('')}</div>`);
+  const i = d.querySelector('textarea'); i.value = ly[k] || '';
+  i.oninput = () => { ly[k] = i.value; invalidate(); }; i.onchange = () => { commit(); renderLayerRows(); }; i.onfocus = () => { lastText = i; };
+  d.querySelectorAll('.tokens button').forEach(b => { b.onpointerdown = e => e.preventDefault(); b.onclick = () => { lastText = i; insertToken(b.dataset.k); }; });
+  return d;
+}
+function posCtrl(ly) {
+  const d = document.createElement('div'); d.className = 'ctl';
+  d.innerHTML = `<div class="ctl-h"><label>Position</label></div><div class="posrow">
+    <div class="grid9">${[-1, 0, 1].map(y => [-1, 0, 1].map(x => `<button data-x="${x}" data-y="${y}" aria-label="Placer"></button>`).join('')).join('')}</div>
+    <div class="ctl"><div class="ctl-h"><label>Marge au bord</label><output>${fmtNum(ly.mg ?? 4)} %</output></div>
+      <input type="range" min="0" max="20" step="0.25" value="${ly.mg ?? 4}">
+      <div class="ctl-h" style="margin-top:8px"><label>Repère</label></div>
+      <div class="seg"><button data-an="photo">Photo</button><button data-an="canvas">Image entière</button></div></div></div>`;
+  d.querySelectorAll('.grid9 button').forEach(b => b.onclick = () => { placeLayer(ly, VL, VS, toksOf(curPhoto()), +b.dataset.x, +b.dataset.y); renderLayerPos(); invalidate(); commit(); });
+  const r = d.querySelector('input[type=range]'), out = d.querySelector('.posrow output'); setFill(r);
+  r.oninput = () => { ly.mg = +r.value; out.textContent = fmtNum(ly.mg) + ' %'; setFill(r); invalidate(); };
+  r.onchange = commit;
+  const segB = d.querySelectorAll('[data-an]');
+  const markA = () => segB.forEach(b => b.classList.toggle('on', b.dataset.an === (ly.anchor || 'photo')));
+  segB.forEach(b => b.onclick = () => { reanchor(ly, VL, VS, toksOf(curPhoto()), b.dataset.an); markA(); syncLayerCtrls(); invalidate(); commit(); });
+  markA(); setTimeout(renderLayerPos);
+  return d;
+}
+function renderLayerPos() {
+  const ly = selLayer(); if (!ly) return;
+  $$('#lctrls .grid9 button').forEach(b => b.classList.toggle('on', !!ly.pos && +b.dataset.x === ly.pos[0] && +b.dataset.y === ly.pos[1]));
+}
+function syncLayerCtrls() {
+  const ly = selLayer(); if (!ly) return;
+  $$('#lctrls [data-sync]').forEach(inp => { const k = inp.dataset.sync; inp.value = ly[k]; setFill(inp); const o = inp.closest('.ctl').querySelector('output'); if (o && inp._fmt) o.textContent = inp._fmt(ly[k]); });
+}
+function syncLayerCtrls() {
+  const ly = selLayer(); if (!ly) return;
+  $$('#signBody [data-sync]').forEach(inp => { const k = inp.dataset.sync; inp.value = ly[k]; setFill(inp); const o = inp.closest('.ctl').querySelector('output'); if (o && inp._fmt) o.textContent = inp._fmt(ly[k]); });
+}
+const renderLayerRows = () => { const ly = selLayer(), n = $('#sgName'); if (ly && n) n.textContent = layName(ly); };
+function renderLayerCtrls(box, ly) {
+  const txt = ly.type === 'text', subs = txt ? [['txt', 'Texte'], ['mod', 'Modèles'], ['pol', 'Police'], ['sty', 'Détails'], ['col', 'Couleur'], ['pos', 'Place']] : [['pos', 'Place'], ['col', 'Couleur et fond']]; if (!subs.some(s => s[0] === SG.sub)) SG.sub = subs[0][0];
+  const h = document.createElement('div'); h.className = 'sgh'; h.innerHTML = `<button class="ib" id="sgBack" title="Toutes les signatures"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 5-7 7 7 7"/></svg></button><b id="sgName">${esc(layName(ly))}</b>${layActs(ly)}`; h.onclick = e => { if (e.target.closest('#sgBack')) { S.sel = null; $('.body').scrollTop = 0; renderSign(); invalidate(); } else if (e.target.closest('[data-a]')) layAct(e, ly); }; box.appendChild(h);
+  const st = document.createElement('div'); st.className = 'subtabs six'; st.innerHTML = subs.map(([k, n]) => `<button data-sub="${k}" class="${SG.sub === k ? 'on' : ''}">${n}</button>`).join(''); st.querySelectorAll('button').forEach(b => { b.onclick = () => { SG.sub = b.dataset.sub; const x = st.scrollLeft; renderSign(); const q = $('#signBody .subtabs'); if (q) q.scrollLeft = x; }; }); box.appendChild(st);
+  const c = document.createElement('div'); c.id = 'lctrls'; box.appendChild(c); const add = el => c.appendChild(el), k = SG.sub, saveAs = () => { const o = J2(ly); delete o.id; materialize(o); o.pos = J2(ly.pos) || null; SG.saved = [o, ...SG.saved.filter(x => signKey(x) !== signKey(o))].slice(0, 24); LS.set('encadreur.signs', SG.saved); toast('Enregistrée dans « Mes signatures »'); };
+  if (k === 'txt') {
+    const d = document.createElement('div'); d.className = 'sgf two'; d.innerHTML = '<label><small>Nom ou texte</small><textarea rows="1" spellcheck="false" autocorrect="off" placeholder="Votre nom"></textarea></label><label><small>Deuxième ligne</small><input type="text" placeholder="Photographie, site, ville…" autocomplete="off" spellcheck="false" enterkeyhint="done"></label>'; add(d);
+    const ta = d.querySelector('textarea'), i = d.querySelector('input'), grow = () => { ta.style.height = '0'; ta.style.height = clamp(ta.scrollHeight + 2, 44, 132) + 'px'; }; ta.value = ly.text || ''; i.value = ly.sub || ''; requestAnimationFrame(grow); lastText = ta; ta.onfocus = () => { lastText = ta; };
+    ta.oninput = () => { ly.text = ta.value; grow(); invalidate(); }; ta.onchange = () => { commit(); renderLayerRows(); if (!/\{/.test(ly.text) && ly.text.trim()) sgKeep({ t: ly.text.replace(/^©\s*/, '') }); };
+    i.onfocus = () => { lastText = i; }; i.oninput = () => { signUp(ly); ly.sub = i.value; invalidate(); }; i.onchange = () => { commit(); if (String(ly.sub || '').trim() && !/\{/.test(ly.sub)) sgKeep({ s: ly.sub }); }; i.onkeydown = e => { if (e.key === 'Enter') i.blur(); };
+    const tk = document.createElement('div'); tk.className = 'tokens'; tk.innerHTML = [['date', 'Date'], ['annee', 'Année'], ['appareil', 'Appareil'], ['reglages', 'Réglages'], ['fichier', 'Nom du fichier']].map(([t, n]) => `<button data-k="${t}">+ ${n}</button>`).join(''); tk.querySelectorAll('button').forEach(b => { b.onpointerdown = e => e.preventDefault(); b.onclick = () => insertToken(b.dataset.k); }); add(tk); fxBtns(c, [['Enregistrer dans « Mes signatures »', saveAs]]);
+  }
+  if (k === 'mod') { sgModels(c, ly); c.insertAdjacentHTML('beforeend', '<p class="note">Le modèle change la police et la mise en page ; votre texte, vos couleurs et la place ne bougent pas.</p>'); }
+  if (k === 'pol') renderFonts(c, ly);
+  if (k === 'sty') {
+    signUp(ly);
+    const o = lCtl('Ornement', `<div class="chips wrap">${ORN.map(([v, n]) => `<button class="chip${(ly.orn || '') === v ? ' on' : ''}" data-v="${v}">${n}</button>`).join('')}</div>`); o.querySelectorAll('[data-v]').forEach(b => { b.onclick = () => { ly.orn = b.dataset.v; invalidate(); commit(`Signature : ${b.textContent.toLowerCase()}`); renderSign(); }; }); add(o); add(lRange('Espacement des lettres', ly, 'ls', 0, 60, 1)); add(lToggle('Majuscules', ly, 'up')); add(lToggle('Gras', ly, 'bold'));
+    if (String(ly.sub || '').trim()) { add(lRange('Taille de la 2e ligne', ly, 'ss', 8, 70, 1, '%')); if (!ly.fit || /^(mono|cachet)$/.test(ly.orn)) add(lRange('Espacement de la 2e ligne', ly, 'sls', 0, 100, 1)); if (!/^(mono|cachet)$/.test(ly.orn)) { add(lToggle('2e ligne à la largeur du nom', ly, 'fit', true)); if (ly.orn !== 'barre') add(lSeg('Alignement', ly, 'al', [['l', 'Gauche'], ['c', 'Centre'], ['r', 'Droite']])); } add(lToggle('2e ligne en majuscules', ly, 'sup')); }
+  }
+  if (k === 'col') {
+    if (txt) { add(lColor('Couleur', ly, 'color')); if (ly.v && (ly.sub || ly.orn)) { const d = document.createElement('div'); d.className = 'ctl'; d.innerHTML = `<label class="switch"><span>Autre couleur pour la 2e ligne et les traits</span><input type="checkbox" ${ly.c2 ? 'checked' : ''}></label>`; d.querySelector('input').onchange = e => { ly.c2 = e.target.checked ? '#d6b25e' : ''; invalidate(); commit(); renderSign(); }; add(d); if (ly.c2) add(lColor('Couleur de la 2e ligne', ly, 'c2')); } }
+    else { add(lSeg('Fond de l’image', ly, 'key', [['none', 'Garder'], ['white', 'Retirer le blanc'], ['black', 'Retirer le noir']], true)); if (ly.key !== 'none') add(lRange('Seuil de détourage', ly, 'keyT', 0, 100, 1)); add(lToggle('Recolorer d’une teinte unie', ly, 'tint', true)); if (ly.tint) add(lColor('Couleur de la signature', ly, 'tintColor')); }
+    add(lRange('Opacité', ly, 'op', 0, 100, 1, '%')); add(lRange('Ombre portée', ly, 'shadow', 0, 100, 1)); add(lSelect('Mode de fusion', ly, 'blend', BLENDS));
+  }
+  if (k === 'pos') { add(lRange('Taille', ly, 'size', 1, 100, 0.5, '%', 'size')); add(lRange('Rotation', ly, 'rot', -180, 180, 0.5, '°', 'rot')); add(posCtrl(ly)); c.insertAdjacentHTML('beforeend', `<p class="note">${narrow() ? 'Sur la photo : glissez la signature, pincez à deux doigts (taille et rotation) ou tirez la poignée orange.' : 'Sur la photo : glissez la signature ou tirez la poignée orange. Molette = taille, Maj + molette = rotation, flèches = déplacement, Suppr = retirer.'}</p>`); }
+}
+const signKey = o => JSON.stringify([o.text, o.sub, o.font, o.sfont, o.orn, o.color, o.c2, o.ls, o.up, o.bold, o.fit]);
+// Polices : chaque vignette montre votre texte
+function renderFonts(box, ly) {
+  const two = !!String(ly.sub || '').trim() || /^(mono|cachet)$/.test(ly.orn || ''); if (!two) SG.who = 'nom'; const pk = SG.who === 'sub' ? 'sfont' : 'font', cur = ly[pk], c0 = (POLN.get(cur) || [0, 0, 'x'])[2];
+  if (SG.famOf !== ly.id + pk) { SG.famOf = ly.id + pk; SG.fam = c0; } const mono = /^(mono|cachet)$/.test(ly.orn || ''), ch = document.createElement('div'); ch.className = 'chips'; ch.innerHTML = (two ? `<div class="who">${[['nom', mono ? 'Initiales' : 'Nom'], ['sub', mono ? 'Texte' : '2e ligne']].map(([v, n]) => `<button data-v="${v}" class="${SG.who === v ? 'on' : ''}">${n}</button>`).join('')}</div>` : '') + POL_CAT.map(([k, n]) => `<button class="chip${SG.fam === k ? ' on' : ''}" data-k="${k}">${n}</button>`).join('');
+  ch.querySelectorAll('[data-v]').forEach(b => { b.onclick = () => { SG.who = b.dataset.v; renderSign(); }; }); ch.querySelectorAll('[data-k]').forEach(b => { b.onclick = () => { SG.fam = b.dataset.k; const x = ch.scrollLeft; renderSign(); const q = $('#lctrls .chips'); if (q) q.scrollLeft = x; }; }); box.appendChild(ch);
+  const g = document.createElement('div'); g.className = 'sgm wrap'; box.appendChild(g); const L = SG.fam === 'x' ? POL_SYS.map(i => [i, FONT_OPTS.find(o => o[0] === i)[1]]) : POL.filter(p => p[2] === SG.fam), nm = String(ly.text || '').split('\n')[0].replace(/^©\s*/, '') || 'Votre nom';
+  const draw = () => { g.innerHTML = ''; L.forEach(([id, n]) => { const t = SG.who === 'sub' ? { ...SIGN0, text: String(ly.sub || nm), font: id, up: ly.sup, ls: Math.min(26, ly.sls || 0) } : { ...SIGN0, text: nm, font: id, up: ly.up, ls: ly.ls || 0, bold: ly.bold }; g.appendChild(sgTile({ ...t, color: ly.color, type: 'text' }, n, cur === id, () => { signUp(ly); ly[pk] = id; ly.mod = ly.mod || ''; polNeed([id]).then(invalidate, () => { }); invalidate(); commit(`Signature : police ${n}`); renderSign(); })); }); };
+  if (L.every(([id]) => !POLN.has(id) || PF.ok.has(id))) draw(); else { g.innerHTML = '<div class="exif"><i class="spin"></i> Chargement des polices…</div>'; polNeed(L.map(p => p[0])).then(() => { if (g.isConnected) draw(); }).catch(() => { if (g.isConnected) g.innerHTML = `<p class="note">${location.protocol === 'file:' ? 'Ces polices marchent avec la version en ligne ou installée, pas avec index.html ouvert directement.' : 'Polices indisponibles : vérifiez la connexion, puis réessayez.'}</p>`; }); }
+}
 
 // ===================== panels.js (interface des onglets) =====================
 const ICON = {
@@ -5920,21 +6413,21 @@ function navGo(k) { // l'outil actif touché une seconde fois replie ses options
 }
 function panelFold(on) { document.body.classList.toggle('fold', on); invalidate(); if (S.tab === 'geo') geoAim(true); }
 function setTab(t) {
-  const was = S.tab; if (was !== t) $('.body').scrollTop = 0; S.tab = t; if (t === 'geo' && was !== 'geo') GS.from = was; if (was === 'geo' && t !== 'geo') geoLeave(); if (was !== t) { S.zTool = ''; S.oTool = ''; if (t === 'zones') { S.zAdd = !S.adj.loc.length; if (!zoneSel() && S.adj.loc.length) S.zsel = S.adj.loc[S.adj.loc.length - 1].id; S.zShow = false; } }
+  const was = S.tab; if (was !== t) $('.body').scrollTop = 0; S.tab = t; if (t === 'geo' && was !== 'geo') GS.from = was; if (was === 'geo' && t !== 'geo') geoLeave(); if (was !== t) { S.zTool = ''; S.oTool = ''; if (t === 'zones') { const L = zoneList(); S.zAdd = !L.length; if (!zoneSel() && L.length) S.zsel = L[L.length - 1].id; S.zShow = false; } S.sAdd = ''; S.sShow = false; if (t === 'sel' && !selSel()) { const L = selList(); S.ssel = L.length ? L[L.length - 1].id : null; } }
   $$('#nav button').forEach(b => { const on = b.dataset.nav === navOf(); b.classList.toggle('on', on); if (on && narrow()) { const r = b.getBoundingClientRect(), n = $('#nav').getBoundingClientRect(); if (r.left < n.left + 8 || r.right > n.right - 8) $('#nav').scrollLeft += r.left - n.left - (n.width - r.width) / 2; } });
   $$('.pane').forEach(p => p.classList.toggle('on', p.id === 'pane-' + t)); $('.panel').classList.toggle('compact', t === 'frames' && S.sub === 'modeles');
-  [['auto', '#autoBody'], ['zones', '#zoneBody'], ['obj', '#objBody'], ['fx', '#fxBody']].forEach(([k, id]) => { if (k !== t) $(id).innerHTML = ''; }); // une seule carte d'IA à la fois dans la page
+  [['auto', '#autoBody'], ['zones', '#zoneBody'], ['sel', '#selBody'], ['obj', '#objBody'], ['fx', '#fxBody'], ['sign', '#signBody']].forEach(([k, id]) => { if (k !== t) $(id).innerHTML = ''; }); // une seule carte d'IA à la fois dans la page
   S.pickTool = false; document.body.classList.toggle('focusing', t === 'fx' && S.fxSub === 'blur' && !!S.adj.blur && S.adj.blur.mode !== 'sub');
-  if (t === 'auto') renderAuto(); if (t === 'zones') renderZones(); if (t === 'obj') renderObj(); if (t === 'rt') renderRt(); if (t === 'fx') renderFx(); if (t === 'frames') renderAdjust(); if (t === 'sign') renderSign(); if (t === 'export') renderExport(); if (t === 'hist') renderHist(); if (t === 'geo') geoEnter(); $('#btnHist').classList.toggle('on', t === 'hist');
+  if (t === 'auto') renderAuto(); if (t === 'zones') renderZones(); if (t === 'sel') renderSel(); if (t === 'obj') renderObj(); if (t === 'rt') renderRt(); if (t === 'fx') renderFx(); if (t === 'frames') renderAdjust(); if (t === 'sign') renderSign(); if (t === 'export') renderExport(); if (t === 'hist') renderHist(); if (t === 'geo') geoEnter(); $('#btnHist').classList.toggle('on', t === 'hist');
   invalidate();
 }
 $$('#nav button').forEach(b => b.onclick = () => navGo(b.dataset.nav));
 function refreshAll() {
-  if (S.tab === 'auto') renderAuto(); if (S.tab === 'zones') renderZones(); if (S.tab === 'obj') renderObj(); if (S.tab === 'rt') renderRt(); if (S.tab === 'fx') renderFx(); if (S.tab === 'sign') renderSign(); if (S.tab === 'export') renderExport(); if (S.tab === 'hist') renderHist(); if (S.tab === 'geo') renderGeo(); if (S.tab === 'frames') renderAdjust(); invalidate();
+  if (S.tab === 'auto') renderAuto(); if (S.tab === 'zones') renderZones(); if (S.tab === 'sel') renderSel(); if (S.tab === 'obj') renderObj(); if (S.tab === 'rt') renderRt(); if (S.tab === 'fx') renderFx(); if (S.tab === 'sign') renderSign(); if (S.tab === 'export') renderExport(); if (S.tab === 'hist') renderHist(); if (S.tab === 'geo') renderGeo(); if (S.tab === 'frames') renderAdjust(); invalidate();
 }
 // Point orange sur les outils qui ont déjà servi pour cette photo
 function navDots() {
-  const ph = curPhoto(), A = S.adj, on = { auto: iaAct(A) || !!A.rec, fx: !!A.fxId, dev: !!ph && !A.fxId && !A.rec && !isNeutral({ ...A, ia: null }), geo: !!(ph && ph.geo && GEOK.some(k => ph.geo[k] !== GEO0[k])), zones: locsOn(A), rt: !!ph && rtOn(S.rt, ph), obj: !!(ph && ph.objs && ph.objs.length), blur: blurOn(A), frames: S.presetId !== 'none', sign: S.layers.length > 0 }; $$('#nav button').forEach(b => b.classList.toggle('used', !!on[b.dataset.nav]));
+  const ph = curPhoto(), A = S.adj, on = { auto: iaAct(A) || !!A.rec, fx: !!A.fxId, dev: !!ph && !A.fxId && !A.rec && !isNeutral({ ...A, ia: null }), geo: !!(ph && ph.geo && GEOK.some(k => ph.geo[k] !== GEO0[k])), zones: locsOn({ loc: zoneList() }), sel: locsOn({ loc: selList() }), rt: !!ph && rtOn(S.rt, ph), obj: !!(ph && ph.objs && ph.objs.length), blur: blurOn(A), frames: S.presetId !== 'none', sign: S.layers.length > 0 }; $$('#nav button').forEach(b => b.classList.toggle('used', !!on[b.dataset.nav]));
 }
 function pill(t) { const p = $('#pill'); p.hidden = !t; if (t) p.querySelector('span').textContent = t; }
 function fullView(on) { document.body.classList.toggle('fullv', on); setTimeout(() => { invalidate(); if (S.tab === 'geo') geoAim(true); }, 30); }
@@ -6101,165 +6594,6 @@ function renderAdjust() {
   if (S.sub === 'texte') box.appendChild(tokenBox());
   keys.filter(k => CTRL[k].g === S.sub).forEach(k => box.appendChild(buildCtrl(k)));
   if (S.sub === 'format') box.insertAdjacentHTML('beforeend', '<div class="ctl"><div class="hint">Les dimensions sont en % du petit côté de la photo : le rendu est identique quelle que soit la résolution. Double-cliquez sur une valeur pour revenir au préréglage.</div></div>');
-}
-
-// ---------- onglet Signature ----------
-function addLayer(type, sigId) {
-  const ly = { ...LAYER_DEF, id: uid(), type };
-  if (type === 'img') { ly.sig = sigId; const s = SIGS.get(sigId); ly.size = s && s.w / s.h > 2.2 ? 30 : 20; }
-  else Object.assign(ly, { text: '© Signature', font: 'script', size: 34, shadow: 25, color: '#ffffff' });
-  S.layers.push(ly); S.sel = ly.id;
-  placeLayer(ly, VL, VS, toksOf(curPhoto()), 1, 1);
-  if (S.tab !== 'sign') setTab('sign'); else renderSign();
-  commit(); invalidate();
-}
-function removeLayer(id) { S.layers = S.layers.filter(l => l.id !== id); if (S.sel === id) S.sel = null; commit(); renderSign(); invalidate(); }
-function materialize(ly) {
-  if (!ly.pos || !VL) { ly.pos = null; return; }
-  const A = anchorRect(ly, VL), b = layerBox(ly, VL, VS, toksOf(curPhoto()));
-  if (b) { ly.x = (b.cx - A.x) / A.w; ly.y = (b.cy - A.y) / A.h; } ly.pos = null;
-}
-function renderSign() {
-  const lib = $('#lib'); lib.innerHTML = '';
-  const imp = document.createElement('button'); imp.className = 'tile act'; imp.innerHTML = '<div class="th">+</div><span>Importer</span>';
-  imp.onclick = () => $('#fileSig').click(); lib.appendChild(imp);
-  const tx = document.createElement('button'); tx.className = 'tile act';
-  tx.innerHTML = `<div class="th" style="font-family:${FONTS.script.replace(/"/g, "'")};font-weight:400">Aa</div><span>Texte</span>`;
-  tx.onclick = () => addLayer('text'); lib.appendChild(tx);
-  for (const s of SIGS.values()) {
-    const b = document.createElement('button'); b.className = 'tile'; b.title = `Ajouter « ${s.name} »`;
-    b.innerHTML = `<div class="th"><img alt="" src="${s.data}"></div><span>${esc(s.name)}</span><span class="del" title="Retirer de la bibliothèque">✕</span>`;
-    b.onclick = e => {
-      if (e.target.closest('.del')) {
-        if (!confirm(`Retirer « ${s.name} » de vos signatures ?`)) return;
-        deleteSig(s.id).then(() => {
-          S.layers = S.layers.filter(l => l.sig !== s.id); if (S.frame.logo === s.id) S.frame.logo = '';
-          if (!selLayer()) S.sel = null; commit(); renderSign(); baseKey = ''; invalidate();
-        });
-        return;
-      }
-      addLayer('img', s.id);
-    };
-    lib.appendChild(b);
-  }
-  const box = $('#layers'); box.innerHTML = '';
-  $('#layersSec').style.display = S.layers.length ? '' : 'none';
-  [...S.layers].reverse().forEach(ly => {
-    const r = document.createElement('div'), s = ly.type === 'img' ? SIGS.get(ly.sig) : null;
-    r.className = 'lrow' + (ly.id === S.sel ? ' on' : '');
-    r.innerHTML = `<div class="lt">${s ? `<img alt="" src="${s.data}">` : 'Aa'}</div>
-      <div class="ln">${esc(s ? s.name : String(ly.text || 'Texte').split('\n')[0])}<small>${esc(blendName(ly.blend))} · ${Math.round(ly.op)} %</small></div>
-      <button class="ib" data-a="vis" title="${ly.vis ? 'Masquer' : 'Afficher'}">${ly.vis ? ICON.eye : ICON.eyeOff}</button>
-      <button class="ib" data-a="dup" title="Dupliquer">${ICON.copy}</button>
-      <button class="ib" data-a="del" title="Supprimer">${ICON.trash}</button>`;
-    r.onclick = e => {
-      const a = e.target.closest('[data-a]')?.dataset.a;
-      if (a === 'del') { removeLayer(ly.id); return; }
-      if (a === 'vis') { ly.vis = !ly.vis; commit(); }
-      else if (a === 'dup') { const c = { ...JSON.parse(JSON.stringify(ly)), id: uid() }; materialize(c); c.x = clamp(c.x - 0.05, 0, 1); c.y = clamp(c.y - 0.05, 0, 1); S.layers.push(c); S.sel = c.id; commit(); }
-      else S.sel = ly.id;
-      renderSign(); invalidate();
-    };
-    box.appendChild(r);
-  });
-  renderLayerCtrls();
-}
-function lCtl(label, inner, k) { const d = document.createElement('div'); d.className = 'ctl'; d.innerHTML = `<div class="ctl-h"><label>${label}</label>${k ? `<output>${k}</output>` : ''}</div>${inner}`; return d; }
-function lRange(label, ly, k, min, max, step, u = '', sync = '') {
-  const fmt = v => fmtNum(v) + (u ? (u === '%' ? ' %' : u) : '');
-  const d = lCtl(label, `<input type="range" min="${min}" max="${max}" step="${step}" value="${ly[k]}" ${sync ? `data-sync="${sync}"` : ''}>`, fmt(ly[k]));
-  const inp = d.querySelector('input'), out = d.querySelector('output'); setFill(inp); inp._fmt = fmt;
-  inp.oninput = () => {
-    ly[k] = +inp.value; out.textContent = fmt(ly[k]); setFill(inp);
-    if (k === 'mg' && ly.pos) { /* placement collant recalculé au rendu */ }
-    invalidate();
-  };
-  inp.onchange = () => { commit(); if (k === 'op') renderLayerRows(); };
-  return d;
-}
-function lSelect(label, ly, k, opts) {
-  const d = lCtl(label, `<select>${opts.map(([v, n]) => `<option value="${v}" ${ly[k] === v ? 'selected' : ''}>${n}</option>`).join('')}</select>`);
-  const s = d.querySelector('select'); s.onchange = () => { ly[k] = s.value; invalidate(); commit(); renderLayerRows(); }; return d;
-}
-function lSeg(label, ly, k, opts, rebuild) {
-  const d = lCtl(label, `<div class="seg">${opts.map(([v, n]) => `<button data-v="${v}" class="${String(ly[k]) === v ? 'on' : ''}">${n}</button>`).join('')}</div>`);
-  d.querySelectorAll('button').forEach(b => b.onclick = () => { ly[k] = b.dataset.v; invalidate(); commit(); if (rebuild) renderLayerCtrls(); else d.querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b)); });
-  return d;
-}
-function lToggle(label, ly, k, rebuild) {
-  const d = document.createElement('div'); d.className = 'ctl';
-  d.innerHTML = `<label class="switch"><span>${label}</span><input type="checkbox" ${ly[k] ? 'checked' : ''}></label>`;
-  d.querySelector('input').onchange = e => { ly[k] = e.target.checked; invalidate(); commit(); if (rebuild) renderLayerCtrls(); };
-  return d;
-}
-function lColor(label, ly, k) { const d = lCtl(label, ''); d.appendChild(colorRow(ly[k], v => { ly[k] = v; invalidate(); }, commit)); return d; }
-function lText(label, ly, k) {
-  const d = lCtl(label, `<textarea rows="2" spellcheck="false"></textarea><div class="tokens" style="margin-top:6px">${TOKENS.slice(0, 4).concat([['fichier', 'Nom du fichier']]).map(([t, n]) => `<button data-k="${t}">${n}</button>`).join('')}</div>`);
-  const i = d.querySelector('textarea'); i.value = ly[k] || '';
-  i.oninput = () => { ly[k] = i.value; invalidate(); }; i.onchange = () => { commit(); renderLayerRows(); }; i.onfocus = () => { lastText = i; };
-  d.querySelectorAll('.tokens button').forEach(b => { b.onpointerdown = e => e.preventDefault(); b.onclick = () => { lastText = i; insertToken(b.dataset.k); }; });
-  return d;
-}
-function posCtrl(ly) {
-  const d = document.createElement('div'); d.className = 'ctl';
-  d.innerHTML = `<div class="ctl-h"><label>Position</label></div><div class="posrow">
-    <div class="grid9">${[-1, 0, 1].map(y => [-1, 0, 1].map(x => `<button data-x="${x}" data-y="${y}" aria-label="Placer"></button>`).join('')).join('')}</div>
-    <div class="ctl"><div class="ctl-h"><label>Marge au bord</label><output>${fmtNum(ly.mg ?? 4)} %</output></div>
-      <input type="range" min="0" max="20" step="0.25" value="${ly.mg ?? 4}">
-      <div class="ctl-h" style="margin-top:8px"><label>Repère</label></div>
-      <div class="seg"><button data-an="photo">Photo</button><button data-an="canvas">Image entière</button></div></div></div>`;
-  d.querySelectorAll('.grid9 button').forEach(b => b.onclick = () => { placeLayer(ly, VL, VS, toksOf(curPhoto()), +b.dataset.x, +b.dataset.y); renderLayerPos(); invalidate(); commit(); });
-  const r = d.querySelector('input[type=range]'), out = d.querySelector('.posrow output'); setFill(r);
-  r.oninput = () => { ly.mg = +r.value; out.textContent = fmtNum(ly.mg) + ' %'; setFill(r); invalidate(); };
-  r.onchange = commit;
-  const segB = d.querySelectorAll('[data-an]');
-  const markA = () => segB.forEach(b => b.classList.toggle('on', b.dataset.an === (ly.anchor || 'photo')));
-  segB.forEach(b => b.onclick = () => { reanchor(ly, VL, VS, toksOf(curPhoto()), b.dataset.an); markA(); syncLayerCtrls(); invalidate(); commit(); });
-  markA(); setTimeout(renderLayerPos);
-  return d;
-}
-function renderLayerPos() {
-  const ly = selLayer(); if (!ly) return;
-  $$('#lctrls .grid9 button').forEach(b => b.classList.toggle('on', !!ly.pos && +b.dataset.x === ly.pos[0] && +b.dataset.y === ly.pos[1]));
-}
-function syncLayerCtrls() {
-  const ly = selLayer(); if (!ly) return;
-  $$('#lctrls [data-sync]').forEach(inp => { const k = inp.dataset.sync; inp.value = ly[k]; setFill(inp); const o = inp.closest('.ctl').querySelector('output'); if (o && inp._fmt) o.textContent = inp._fmt(ly[k]); });
-}
-function renderLayerRows() { const keepSel = S.sel; renderSignRowsOnly(keepSel); }
-function renderSignRowsOnly() {
-  $$('#layers .lrow').forEach((r, i) => {
-    const ly = [...S.layers].reverse()[i]; if (!ly) return; const s = ly.type === 'img' ? SIGS.get(ly.sig) : null;
-    const ln = r.querySelector('.ln'); if (ln) ln.innerHTML = `${esc(s ? s.name : String(ly.text || 'Texte').split('\n')[0])}<small>${esc(blendName(ly.blend))} · ${Math.round(ly.op)} %</small>`;
-  });
-}
-function renderLayerCtrls() {
-  const box = $('#lctrls'); box.innerHTML = ''; const ly = selLayer();
-  if (!ly) {
-    box.innerHTML = S.layers.length ? '<p class="note">Touchez une signature sur la photo (ou dans la liste) pour la régler.</p>'
-      : '<p class="note">Importez votre signature ou votre logo — <b>PNG transparent</b> idéalement ; un JPG sur fond blanc marche aussi grâce à « Retirer le blanc ». Elle reste mémorisée sur cet appareil. Vous pouvez aussi ajouter un <b>texte</b>.</p>';
-    return;
-  }
-  const add = el => box.appendChild(el);
-  if (ly.type === 'text') {
-    add(lText('Texte', ly, 'text')); add(lSelect('Police', ly, 'font', FONT_OPTS)); add(lToggle('Gras', ly, 'bold'));
-    add(lRange('Espacement des lettres', ly, 'ls', 0, 60, 1)); add(lColor('Couleur', ly, 'color'));
-  }
-  add(posCtrl(ly));
-  add(lRange('Taille', ly, 'size', 1, 100, 0.5, '%', 'size'));
-  add(lRange('Opacité', ly, 'op', 0, 100, 1, '%'));
-  add(lRange('Rotation', ly, 'rot', -180, 180, 0.5, '°', 'rot'));
-  add(lSelect('Mode de fusion', ly, 'blend', BLENDS));
-  if (ly.type === 'img') {
-    add(lSeg('Fond de l’image', ly, 'key', [['none', 'Garder'], ['white', 'Retirer le blanc'], ['black', 'Retirer le noir']], true));
-    if (ly.key !== 'none') add(lRange('Seuil de détourage', ly, 'keyT', 0, 100, 1));
-    add(lToggle('Recolorer d’une teinte unie', ly, 'tint', true));
-    if (ly.tint) add(lColor('Couleur de la signature', ly, 'tintColor'));
-  }
-  add(lRange('Ombre portée', ly, 'shadow', 0, 100, 1));
-  const tip = document.createElement('div'); tip.className = 'callout';
-  tip.innerHTML = '<b>Astuce</b> — faites glisser la signature sur l’aperçu, pincez à deux doigts (taille + rotation) ou tirez la poignée orange. Sur ordinateur : molette = taille, Maj + molette = rotation, flèches = déplacement, Suppr = retirer.';
-  add(tip);
 }
 
 // ---------- onglet Export ----------

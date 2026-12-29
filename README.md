@@ -1,8 +1,13 @@
-# Encadreur 2.0 — retouche photo, cadres et signatures
+# Encadreur 2.1 — retouche photo, cadres et signatures
 
 Application web de retouche photo : hors ligne, installable sur iPhone et sur ordinateur, sans compte. **Aucune image n'est envoyée sur Internet** : tout est calculé sur l'appareil, y compris l'IA.
 
 **https://andriamananjarah-dev.github.io/encadreur/**
+
+## Nouveau dans la 2.1
+- **Sélectif** : touchez la photo pour poser un point, puis glissez le doigt ↔ pour régler et ↕ pour passer de la luminosité au contraste, à la saturation ou à la structure. Un point agit dans un cercle doux, sur les couleurs proches de celle touchée ; pincez-le pour changer son étendue, gardez le doigt posé pour viser à la loupe. « ＋ Zone » : entourez une partie de la photo, ou touchez un objet si l'IA des objets est activée.
+- **Signatures** : 18 modèles (griffe, studio, éditorial, mariage, monogramme, cachet, paraphe…) et 49 polices de signature et de studio, affichées avec votre nom ; deuxième ligne, ornement, deuxième couleur, signatures enregistrées dans « Mes signatures ».
+- **iPhone** : la page ne s'agrandit plus quand on écrit dans un champ.
 
 ## Nouveau dans la 2.0
 - **Chaque photo s'ouvre avec des réglages remis à zéro** et garde son propre historique. Au choix : à zéro, garder cadre et signature, ou reprendre la dernière modification.
@@ -21,13 +26,14 @@ Application web de retouche photo : hors ligne, installable sur iPhone et sur or
 - **Réglages** : lumière (dont **Équilibre local** : ombres et hautes lumières sans perdre le contraste), couleur (pipette, balance des blancs auto, protection des tons chair), détail, courbes, TSL, balance des couleurs, effets.
 - **Rogner** (touche R) : formats, règle avec Auto, quarts de tour, miroirs, perspective automatique ou guidée, distorsion, vignettage, franges. La photo d'origine n'est jamais modifiée.
 - **Zones** : réglages limités à une partie de la photo — lumière, couleur, changement de couleur, clarté, voile, netteté — avec des préréglages par élément (ciel dramatique, feuillage d'automne, cheveux roux, vêtement rouge…). Sélection automatique, objet touché, pinceau, dégradé, cercle, couleur, tons clairs ou sombres ; contour adouci, élargi, inversé ou corrigé au pinceau.
+- **Sélectif** : 16 points et zones au maximum, chacun avec luminosité, contraste, saturation, structure, rayon et tolérance des couleurs ; deux points voisins se partagent l'endroit au lieu de s'additionner.
 - **Retouche** : peau (lissage avec texture, teint, éclat, brillance), **imperfections** (automatique avec sensibilité, ou point par point), yeux, dents, lèvres, nez, forme (manuel), cheveux (couleur, dégradé, lissage, brillance ; sélection précise, mèches comprises, avec l'IA des zones), 5 retouches en un geste.
 - **Objets** :
   - **Effacer** : touchez un objet ou une personne (ou peignez), l'ombre part avec ; « Autre résultat » propose une variante ; sélection des personnes en arrière-plan ; « Qualité maximale » en option pour les décors complexes.
   - **Ajouter** : prenez une personne, un animal ou un objet dans une autre photo ; il est détouré, raccordé à la lumière et aux couleurs, avec ombre au sol. Déplacer, tourner, agrandir, retourner, passer derrière le sujet.
 - **Flou d'objectif** : détourage et vraie profondeur par IA, formes de bokeh, déformations, mise au point sur le sujet, une personne, un point ou une bande.
 - **Cadre** : 36 préréglages (bordures, galerie, infos EXIF, flou, pellicule), tout est réglable, styles personnels.
-- **Signature** : PNG ou JPG mémorisés, retrait du fond, 17 modes de fusion, textes libres.
+- **Signature** : modèles et polices de photographe, deuxième ligne, filet, paraphe, cadre, monogramme ou cachet ; image PNG ou JPG avec retrait du fond ; 17 modes de fusion ; tout est mémorisé sur l'appareil.
 - **Historique** (bouton horloge) : chaque opération est nommée ; annuler et rétablir en série, revenir à une étape, ou annuler une seule opération sans toucher aux suivantes.
 - **Export** : JPEG, PNG ou TIFF ; taille d'origine, web, agrandie par IA (×1,5 à ×4) ou au format d'impression (10×15 à A0, 4×3 m, sur mesure) avec dpi et profil sRGB ; par lot (partage iPhone ou .zip).
 
@@ -37,6 +43,7 @@ Chaque outil télécharge ses fichiers une seule fois, depuis ce site ; ensuite 
 | Outil | Téléchargement |
 |---|---|
 | Auto (lumière et couleur) | inclus (0,4 Mo) |
+| Polices de signature | incluses (1,3 Mo) |
 | Visage, silhouette rapide | 16 Mo |
 | Zones | 15 Mo |
 | Objets | 17 Mo |
@@ -58,10 +65,10 @@ Utilisez l'adresse en ligne plutôt que le fichier `index.html` : ouvert directe
 ## Recevoir une mise à jour
 - **iPhone** : fermez complètement l'app (balayez sa carte vers le haut), puis rouvrez-la avec une connexion.
 - **Ordinateur** : rechargez la page.
-- Le travail fait avec les versions 1.6 et 1.7 est repris : chaque photo devient un document de « Mes photos », avec son historique.
+- Le travail fait avec les versions précédentes est repris : chaque photo devient un document de « Mes photos », avec son historique.
 
 ## Modifier ou héberger une copie
-Déposez **tous les fichiers à la racine** d'un dépôt public (aucun sous-dossier), puis **Settings → Pages** → *Deploy from a branch*, `main`, `/ (root)`. Après une modification, changez le numéro dans `sw.js` (`const CACHE = 'encadreur-v2.0.0'`) pour que les appareils déjà installés la reçoivent. Le nom de l'app se change dans `manifest.webmanifest` et dans la balise `<title>` de `index.html`.
+Déposez **tous les fichiers à la racine** d'un dépôt public (aucun sous-dossier), puis **Settings → Pages** → *Deploy from a branch*, `main`, `/ (root)`. Après une modification, changez le numéro dans `sw.js` (`const CACHE = 'encadreur-v2.1.0'`) pour que les appareils déjà installés la reçoivent. Le nom de l'app se change dans `manifest.webmanifest` et dans la balise `<title>` de `index.html`.
 
 ## Bon à savoir
 - **Mes photos** vit dans le navigateur de l'appareil, nulle part ailleurs : ce n'est pas une sauvegarde. Effacer les données du site ou supprimer l'app efface aussi ces photos. Sur un ordinateur partagé, désactivez l'enregistrement automatique.
@@ -70,7 +77,7 @@ Déposez **tous les fichiers à la racine** d'un dépôt public (aucun sous-doss
 - L'aperçu est calculé à 2048 px au plus ; l'export l'est en pleine définition.
 - L'agrandissement redessine des contours plausibles, il ne retrouve pas un détail absent de la photo.
 - Les photos HEIC de l'iPhone sont converties à l'import ; sur PC, Chrome et Edge ne lisent pas le HEIC.
-- Les polices sont celles du système : un texte peut changer un peu d'aspect d'un appareil à l'autre.
+- Les polices de signature sont livrées avec l'app : même rendu partout. Celles de la famille « Système » peuvent changer un peu d'un appareil à l'autre.
 
 ## Licences des composants
 | Usage | Composant | Licence |
@@ -84,6 +91,7 @@ Déposez **tous les fichiers à la racine** d'un dépôt public (aucun sous-doss
 | Effacement, qualité maximale | [LaMa](https://github.com/advimman/lama), © Samsung Research | Apache 2.0 |
 | Lumière et couleur automatiques | [Image-Adaptive-3DLUT](https://github.com/HuiZeng/Image-Adaptive-3DLUT) | Apache 2.0 |
 | Agrandissement | [Real-ESRGAN](https://github.com/xinntao/Real-ESRGAN) (general-x4v3), © 2021 Xintao Wang | BSD 3-Clause |
+| 49 polices de signature | Google Fonts, distribuées par [Fontsource](https://fontsource.org) ; détail et auteurs dans `POLICES.txt` | SIL OFL 1.1 (47), Apache 2.0 (2) |
 | Calcul de secours | [ONNX Runtime Web 1.31.1](https://github.com/microsoft/onnxruntime), © Microsoft | MIT |
 
 Modifications apportées aux modèles : poids convertis en 8 bits (16 bits pour certaines couches) et graphe de calcul simplifié pour tourner dans un navigateur ; les poids d'origine ne sont pas réentraînés.
