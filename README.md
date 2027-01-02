@@ -1,25 +1,21 @@
-# Encadreur 3.0 — retouche photo, cadres et signatures
+# Encadreur 3.1 — retouche photo, cadres et signatures
 
 Application web de retouche photo : hors ligne, installable sur iPhone et sur ordinateur, sans compte. **Aucune image n'est envoyée sur Internet** : tout est calculé sur l'appareil, y compris l'IA.
 
 **https://andriamananjarah-dev.github.io/encadreur/**
 
-## Nouveau dans la 3.0
-- **IA Auto** (Auto) : un bouton reconnaît la scène (portrait, paysage, rue et ville, événement et mariage, ou polyvalent), affiche sa confiance et propose 3 rendus : Naturel, Signature, Artistique. **Tout se traduit en curseurs visibles** : exposition, points noir et blanc, courbe, TSL, roues, zones. Dosage de 0 à 100 %, scène imposable, applicable à toutes les photos ouvertes.
-- **Réglages** : histogramme RVB en direct, **alerte d'écrêtage** sur la photo (touche J), 3 roues de couleur (ombres, tons moyens, hautes lumières).
-- **Zones combinées** : croisez, retirez ou ajoutez une zone à une autre (peau × dégradé, ciel − tons sombres…).
-- **Retouche** : **séparation de fréquence** (les boutons et les rougeurs partent, les ombres et les pores restent) et **Fluidité** (pousser, gonfler, resserrer, rétablir au pinceau).
-- **Reprise** :
-  - calcul à la **définition d'origine**, sur iPhone aussi ; grain et bruit prélevés sur la photo elle-même ;
-  - la mâchoire et le cou suivent l'ouverture de la bouche, les ombres nettes de la photo restent en place, le reflet de l'œil suit la lumière ;
-  - photos classées selon l'ouverture naturelle des yeux de la personne ; une photo de trois quarts peut servir en miroir (↔) ;
-  - **Groupe** : ajoutez les autres photos d'une rafale, chaque personne reçoit un badge vert ou rouge, et **« Zéro œil fermé »** corrige tout le monde d'un coup.
-- **Flou** : diaphragmes à 7 et 9 lames, **aberration chromatique** dans les zones floues, nouveaux rendus prêts.
-- **Export** : préréglages **Instagram 4:5**, **Galerie web client** et **Tirage grand format** (300 dpi), **netteté de sortie** pour l'écran, le papier brillant ou mat, avec essai à 100 %.
-- **Comparer** : vue partagée, côte à côte avec zoom synchronisé, ou yeux à 100 % ; maintenez `\` pour revoir l'original.
-- **Enregistrement automatique** plus sûr quand l'app est quittée juste après une retouche.
+## Nouveau dans la 3.1
+- **Lumières** (nouvel outil) : 42 modèles, posés sur la photo au doigt ou à la souris, 16 au maximum par photo.
+  - **Reflets** : soleil, contre-jour doré, étoile, anamorphique, halo, prisme, projecteur, vintage, néon, lune, rayons de soleil, fuite de lumière, voile, flash. Intensité, taille, éclatement, nombre de rayons et de reflets, étalement, anneau, faisceaux, irisation, couleurs. Si une lampe ou un soleil se détache bien, le reflet se pose dessus tout seul.
+  - **Bokeh** : doré, ville la nuit, bulles, cœurs, étoiles, neige, poussière d'or, lucioles, pastel, hexagones, Noël, étincelles, œil de chat, flocons. Nombre, taille, éclatement, variation, 13 formes, couleurs libres, « Autre tirage ».
+  - **Dégradés** : linéaire, miroir, radial, angulaire, losange, carré, spirale, 4 couleurs, bords ; jusqu'à 8 couleurs avec opacité, fondu ou bandes nettes, répétitions, ondulation, étirement.
+  - Pour tous : **17 modes de fusion**, réglage de l'endroit (partout, **derrière le sujet**, sur le sujet, ciel, zone au choix), modèles personnels.
+- **Masques affinés** : dans Zones › Masque, Cheveux › Sélection, Peau et Flou, **peignez** pour ajouter ou retirer, **élargissez ou rétrécissez**, adoucissez. Le pinceau peut **suivre les contours**, et sa **taille s'affiche sur la photo** (tous les pinceaux de l'app).
+- **Palette de couleurs** : elle ne se ferme plus à chaque choix. Nouvelle palette dans l'app, avec code de couleur, couleurs récentes et **pipette sur la photo** ; celle du téléphone reste accessible.
+- **Cheveux teints** : moins de grain sur les cheveux foncés avec une couleur vive.
 
 ## Versions précédentes
+- **3.0** : IA Auto (scène reconnue, 3 rendus, curseurs visibles), histogramme et alerte d'écrêtage, zones combinées, séparation de fréquence, Fluidité, reprise en pleine définition et « Zéro œil fermé » sur les rafales, aberration chromatique, préréglages d'export et netteté de sortie, comparaison synchronisée.
 - **2.2** : Reprise (yeux, bouche ou visage repris sur les vraies photos de la personne).
 - **2.1** : Sélectif (points et zones au doigt), 18 modèles et 49 polices de signature.
 - **2.0** : « Mes photos » avec historique complet, zones et objets par IA, imperfections, 93 filtres.
@@ -29,7 +25,7 @@ Application web de retouche photo : hors ligne, installable sur iPhone et sur or
 - **Filtres** : 93 rendus avec description et intensité, recherche, favoris, récents, filtres perso à enregistrer, exporter et importer (.json). Les noms de marques indiquent une inspiration, pas un profil officiel.
 - **Réglages** : lumière (dont **Équilibre local** : ombres et hautes lumières sans perdre le contraste), couleur (pipette, balance des blancs auto, protection des tons chair), détail, courbes, TSL, roues de couleur, balance des couleurs, effets ; histogramme et alerte d'écrêtage.
 - **Rogner** (touche R) : formats, règle avec Auto, quarts de tour, miroirs, perspective automatique ou guidée, distorsion, vignettage, franges. La photo d'origine n'est jamais modifiée.
-- **Zones** : réglages limités à une partie de la photo — lumière, couleur, changement de couleur, clarté, voile, netteté — avec des préréglages par élément (ciel dramatique, feuillage d'automne, cheveux roux, vêtement rouge…). Sélection automatique, objet touché, pinceau, dégradé, cercle, couleur, tons clairs ou sombres ; contour adouci, élargi, inversé ou corrigé au pinceau ; zones combinées.
+- **Zones** : réglages limités à une partie de la photo — lumière, couleur, changement de couleur, clarté, voile, netteté — avec des préréglages par élément (ciel dramatique, feuillage d'automne, cheveux roux, vêtement rouge…). Sélection automatique, objet touché, pinceau, dégradé, cercle, couleur, tons clairs ou sombres ; masque peint, élargi, rétréci, adouci ou inversé ; zones combinées.
 - **Sélectif** : 16 points et zones au maximum, chacun avec luminosité, contraste, saturation, structure, rayon et tolérance des couleurs ; deux points voisins se partagent l'endroit au lieu de s'additionner.
 - **Retouche** : peau (lissage avec texture, teint, éclat, brillance), **imperfections** (automatique avec sensibilité, ou point par point), yeux, dents, lèvres, nez, forme (manuel), cheveux (couleur, dégradé, lissage, brillance ; sélection précise, mèches comprises, avec l'IA des zones), séparation de fréquence, fluidité, 5 retouches en un geste.
 - **Reprise** : yeux, bouche ou visage entier repris sur les autres photos de la même personne (un dossier par personne, 12 photos au maximum). Sur une photo de groupe, ajoutez la rafale et laissez « Zéro œil fermé » travailler, ou touchez un visage pour choisir vous-même. Les photos de la rafale ne sont pas conservées, le résultat l'est. La retouche des yeux, des dents et des lèvres suit le nouveau visage.
@@ -37,6 +33,7 @@ Application web de retouche photo : hors ligne, installable sur iPhone et sur or
   - **Effacer** : touchez un objet ou une personne (ou peignez), l'ombre part avec ; « Autre résultat » propose une variante ; sélection des personnes en arrière-plan ; « Qualité maximale » en option pour les décors complexes.
   - **Ajouter** : prenez une personne, un animal ou un objet dans une autre photo ; il est détouré, raccordé à la lumière et aux couleurs, avec ombre au sol. Déplacer, tourner, agrandir, retourner, passer derrière le sujet.
 - **Flou d'objectif** : détourage et vraie profondeur par IA, 8 formes de bokeh, déformations (œil de chat, tourbillon, anamorphique…), aberration chromatique, mise au point sur le sujet, une personne, un point ou une bande.
+- **Lumières** : reflets d'objectif, bokeh et dégradés, attachés à la photo (ils suivent le recadrage) ; glissez pour déplacer, tirez le point orange pour la taille et l'angle.
 - **Cadre** : 36 préréglages (bordures, galerie, infos EXIF, flou, pellicule), tout est réglable, styles personnels.
 - **Signature** : modèles et polices de photographe, deuxième ligne, filet, paraphe, cadre, monogramme ou cachet ; image PNG ou JPG avec retrait du fond ; 17 modes de fusion ; tout est mémorisé sur l'appareil.
 - **Historique** (bouton horloge) : chaque opération est nommée ; annuler et rétablir en série, revenir à une étape, ou annuler une seule opération sans toucher aux suivantes.
@@ -59,6 +56,7 @@ Chaque outil télécharge ses fichiers une seule fois, depuis ce site ; ensuite 
 
 - Il faut un navigateur avec WebGPU : **Chrome ou Edge à jour** sur ordinateur, **iOS 26 ou plus récent** sur iPhone. Sans WebGPU, un ordinateur calcule sur le processeur (7 Mo de plus, nettement plus lent) ; sur un iPhone plus ancien, les filtres, les réglages, la retouche du visage, le pinceau, les dégradés et l'historique fonctionnent, pas l'IA des zones et des objets.
 - L'IA peut se tromper : corrigez le contour au pinceau, ou demandez un autre résultat.
+- **Derrière le sujet** (Lumières) dépend du détourage : il est plus précis avec l'IA du Flou. Pour l'affiner, créez une zone Sujet ou Arrière-plan, peignez-la, puis choisissez cette zone.
 - **IA Auto** se trompe parfois de scène : choisissez-la dans la liste, le rendu est recalculé.
 - **Reprise** donne ses meilleurs résultats avec des photos nettes, une tête tournée à peu près pareil et une lumière proche ; une lumière venant du côté opposé laisse des traces sur un visage entier. Un « ! » signale une photo trop différente. Les lunettes, la frange et la barbe de la photo sont conservées ; si un raccord se voit, essayez une autre photo du dossier.
 - Il n'y a pas de création d'objet à partir d'un texte : cela demanderait un service en ligne. Les éléments ajoutés viennent de vos photos.
@@ -76,7 +74,7 @@ Utilisez l'adresse en ligne plutôt que le fichier `index.html` : ouvert directe
 - Le travail fait avec les versions précédentes est repris : chaque photo devient un document de « Mes photos », avec son historique.
 
 ## Modifier ou héberger une copie
-Déposez **tous les fichiers à la racine** d'un dépôt public (aucun sous-dossier), puis **Settings → Pages** → *Deploy from a branch*, `main`, `/ (root)`. Après une modification, changez le numéro dans `sw.js` (`const CACHE = 'encadreur-v3.0.0'`) pour que les appareils déjà installés la reçoivent. Le nom de l'app se change dans `manifest.webmanifest` et dans la balise `<title>` de `index.html`.
+Déposez **tous les fichiers à la racine** d'un dépôt public (aucun sous-dossier), puis **Settings → Pages** → *Deploy from a branch*, `main`, `/ (root)`. Après une modification, changez le numéro dans `sw.js` (`const CACHE = 'encadreur-v3.1.0'`) pour que les appareils déjà installés la reçoivent. Le nom de l'app se change dans `manifest.webmanifest` et dans la balise `<title>` de `index.html`.
 
 ## Bon à savoir
 - **Mes photos** vit dans le navigateur de l'appareil, nulle part ailleurs : ce n'est pas une sauvegarde. Effacer les données du site ou supprimer l'app efface aussi ces photos. Sur un ordinateur partagé, désactivez l'enregistrement automatique.
