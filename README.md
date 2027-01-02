@@ -1,50 +1,46 @@
-# Encadreur 2.2 — retouche photo, cadres et signatures
+# Encadreur 3.0 — retouche photo, cadres et signatures
 
 Application web de retouche photo : hors ligne, installable sur iPhone et sur ordinateur, sans compte. **Aucune image n'est envoyée sur Internet** : tout est calculé sur l'appareil, y compris l'IA.
 
 **https://andriamananjarah-dev.github.io/encadreur/**
 
-## Nouveau dans la 2.2
-- **Reprise** (Retouche → Reprise) : yeux fermés, sourire raté ? Créez le **dossier d'une personne** avec 3 à 6 bonnes photos d'elle. L'app la reconnaît ensuite sur vos photos et propose, dans la même posture :
-  - **Yeux** : ouverts, grands ouverts, plissés, rieurs… puis réglage de l'ouverture et de la direction du regard ;
-  - **Bouche** : au repos, sourire, éclat de rire, bouche ouverte ;
-  - **Visage entier** : l'expression complète d'une autre photo.
-- Ce sont **ses vrais traits**, pris sur ses propres photos, remis dans la position de la tête, à la lumière et au grain de la photo. Rien n'est inventé, et l'app refuse de prendre les traits de quelqu'un d'autre.
-- Les yeux fermés sont signalés dans Auto et dans Retouche.
+## Nouveau dans la 3.0
+- **IA Auto** (Auto) : un bouton reconnaît la scène (portrait, paysage, rue et ville, événement et mariage, ou polyvalent), affiche sa confiance et propose 3 rendus : Naturel, Signature, Artistique. **Tout se traduit en curseurs visibles** : exposition, points noir et blanc, courbe, TSL, roues, zones. Dosage de 0 à 100 %, scène imposable, applicable à toutes les photos ouvertes.
+- **Réglages** : histogramme RVB en direct, **alerte d'écrêtage** sur la photo (touche J), 3 roues de couleur (ombres, tons moyens, hautes lumières).
+- **Zones combinées** : croisez, retirez ou ajoutez une zone à une autre (peau × dégradé, ciel − tons sombres…).
+- **Retouche** : **séparation de fréquence** (les boutons et les rougeurs partent, les ombres et les pores restent) et **Fluidité** (pousser, gonfler, resserrer, rétablir au pinceau).
+- **Reprise** :
+  - calcul à la **définition d'origine**, sur iPhone aussi ; grain et bruit prélevés sur la photo elle-même ;
+  - la mâchoire et le cou suivent l'ouverture de la bouche, les ombres nettes de la photo restent en place, le reflet de l'œil suit la lumière ;
+  - photos classées selon l'ouverture naturelle des yeux de la personne ; une photo de trois quarts peut servir en miroir (↔) ;
+  - **Groupe** : ajoutez les autres photos d'une rafale, chaque personne reçoit un badge vert ou rouge, et **« Zéro œil fermé »** corrige tout le monde d'un coup.
+- **Flou** : diaphragmes à 7 et 9 lames, **aberration chromatique** dans les zones floues, nouveaux rendus prêts.
+- **Export** : préréglages **Instagram 4:5**, **Galerie web client** et **Tirage grand format** (300 dpi), **netteté de sortie** pour l'écran, le papier brillant ou mat, avec essai à 100 %.
+- **Comparer** : vue partagée, côte à côte avec zoom synchronisé, ou yeux à 100 % ; maintenez `\` pour revoir l'original.
+- **Enregistrement automatique** plus sûr quand l'app est quittée juste après une retouche.
 
-## Nouveau dans la 2.1
-- **Sélectif** : touchez la photo pour poser un point, puis glissez le doigt ↔ pour régler et ↕ pour passer de la luminosité au contraste, à la saturation ou à la structure. Un point agit dans un cercle doux, sur les couleurs proches de celle touchée ; pincez-le pour changer son étendue, gardez le doigt posé pour viser à la loupe. « ＋ Zone » : entourez une partie de la photo, ou touchez un objet si l'IA des objets est activée.
-- **Signatures** : 18 modèles (griffe, studio, éditorial, mariage, monogramme, cachet, paraphe…) et 49 polices de signature et de studio, affichées avec votre nom ; deuxième ligne, ornement, deuxième couleur, signatures enregistrées dans « Mes signatures ».
-- **iPhone** : la page ne s'agrandit plus quand on écrit dans un champ.
-
-## Nouveau dans la 2.0
-- **Chaque photo s'ouvre avec des réglages remis à zéro** et garde son propre historique. Au choix : à zéro, garder cadre et signature, ou reprendre la dernière modification.
-- **Mes photos** : toute image ouverte est enregistrée sur l'appareil avec ses retouches et son historique complet. Rouvrez-la, dupliquez-la ou supprimez-la quand vous voulez.
-- **Dernière modification** : une tuile dans Filtres et Auto réapplique le rendu d'une photo précédente (filtre, et si vous le souhaitez retouche, cadre, signature). « Appliquer à toutes » copie les réglages aux photos ouvertes.
-- **Auto** : lumière et couleur corrigées par IA, 7 améliorations en un geste, suggestions adaptées à la photo.
-- **Zones** : ciel, plantes, sol, eau, relief, bâtiments, personnes, visage, peau, cheveux, vêtements, animaux, véhicules… reconnus tout seuls ; touchez la photo pour choisir. La retouche des cheveux et de la peau utilise la même sélection.
-- **Objets** : effacer ou ajouter des objets et des personnes.
-- **Imperfections** du visage repérées et corrigées avec la texture de la peau voisine ; visages de profil, petits ou mal éclairés mieux détectés.
-- **93 filtres** en 12 familles, dont Tendances, Pellicules et Voyage & cuisine.
-- **Plus de place** : barre d'outils séparée, curseurs sur une ligne, panneau à étirer, à replier (retouchez l'outil actif) ou plein écran.
+## Versions précédentes
+- **2.2** : Reprise (yeux, bouche ou visage repris sur les vraies photos de la personne).
+- **2.1** : Sélectif (points et zones au doigt), 18 modèles et 49 polices de signature.
+- **2.0** : « Mes photos » avec historique complet, zones et objets par IA, imperfections, 93 filtres.
 
 ## Ce qu'elle fait
-- **Auto** : correction de la lumière et des couleurs par IA (dosage de chacune), recettes Auto, Éclat, Portrait, Paysage, Contre-jour, Nuit, Doux ; suggestions : redresser, corriger la dominante, réduire le bruit, réveiller le ciel ou la végétation, éclairer le visage, retouche naturelle, flouter l'arrière-plan, agrandir une petite photo.
+- **Auto** : IA Auto (scène reconnue, 3 rendus, curseurs), correction de la lumière et des couleurs par IA (dosage de chacune), recettes Auto, Éclat, Portrait, Paysage, Contre-jour, Nuit, Doux ; suggestions : redresser, corriger la dominante, réduire le bruit, réveiller le ciel ou la végétation, éclairer le visage, retouche naturelle, flouter l'arrière-plan, agrandir une petite photo.
 - **Filtres** : 93 rendus avec description et intensité, recherche, favoris, récents, filtres perso à enregistrer, exporter et importer (.json). Les noms de marques indiquent une inspiration, pas un profil officiel.
-- **Réglages** : lumière (dont **Équilibre local** : ombres et hautes lumières sans perdre le contraste), couleur (pipette, balance des blancs auto, protection des tons chair), détail, courbes, TSL, balance des couleurs, effets.
+- **Réglages** : lumière (dont **Équilibre local** : ombres et hautes lumières sans perdre le contraste), couleur (pipette, balance des blancs auto, protection des tons chair), détail, courbes, TSL, roues de couleur, balance des couleurs, effets ; histogramme et alerte d'écrêtage.
 - **Rogner** (touche R) : formats, règle avec Auto, quarts de tour, miroirs, perspective automatique ou guidée, distorsion, vignettage, franges. La photo d'origine n'est jamais modifiée.
-- **Zones** : réglages limités à une partie de la photo — lumière, couleur, changement de couleur, clarté, voile, netteté — avec des préréglages par élément (ciel dramatique, feuillage d'automne, cheveux roux, vêtement rouge…). Sélection automatique, objet touché, pinceau, dégradé, cercle, couleur, tons clairs ou sombres ; contour adouci, élargi, inversé ou corrigé au pinceau.
+- **Zones** : réglages limités à une partie de la photo — lumière, couleur, changement de couleur, clarté, voile, netteté — avec des préréglages par élément (ciel dramatique, feuillage d'automne, cheveux roux, vêtement rouge…). Sélection automatique, objet touché, pinceau, dégradé, cercle, couleur, tons clairs ou sombres ; contour adouci, élargi, inversé ou corrigé au pinceau ; zones combinées.
 - **Sélectif** : 16 points et zones au maximum, chacun avec luminosité, contraste, saturation, structure, rayon et tolérance des couleurs ; deux points voisins se partagent l'endroit au lieu de s'additionner.
-- **Retouche** : peau (lissage avec texture, teint, éclat, brillance), **imperfections** (automatique avec sensibilité, ou point par point), yeux, dents, lèvres, nez, forme (manuel), cheveux (couleur, dégradé, lissage, brillance ; sélection précise, mèches comprises, avec l'IA des zones), 5 retouches en un geste.
-- **Reprise** : yeux, bouche ou visage entier repris sur les autres photos de la même personne (un dossier par personne, 12 photos au maximum). Sur une photo de groupe, touchez le visage à corriger. La retouche des yeux, des dents et des lèvres suit le nouveau visage.
+- **Retouche** : peau (lissage avec texture, teint, éclat, brillance), **imperfections** (automatique avec sensibilité, ou point par point), yeux, dents, lèvres, nez, forme (manuel), cheveux (couleur, dégradé, lissage, brillance ; sélection précise, mèches comprises, avec l'IA des zones), séparation de fréquence, fluidité, 5 retouches en un geste.
+- **Reprise** : yeux, bouche ou visage entier repris sur les autres photos de la même personne (un dossier par personne, 12 photos au maximum). Sur une photo de groupe, ajoutez la rafale et laissez « Zéro œil fermé » travailler, ou touchez un visage pour choisir vous-même. Les photos de la rafale ne sont pas conservées, le résultat l'est. La retouche des yeux, des dents et des lèvres suit le nouveau visage.
 - **Objets** :
   - **Effacer** : touchez un objet ou une personne (ou peignez), l'ombre part avec ; « Autre résultat » propose une variante ; sélection des personnes en arrière-plan ; « Qualité maximale » en option pour les décors complexes.
   - **Ajouter** : prenez une personne, un animal ou un objet dans une autre photo ; il est détouré, raccordé à la lumière et aux couleurs, avec ombre au sol. Déplacer, tourner, agrandir, retourner, passer derrière le sujet.
-- **Flou d'objectif** : détourage et vraie profondeur par IA, formes de bokeh, déformations, mise au point sur le sujet, une personne, un point ou une bande.
+- **Flou d'objectif** : détourage et vraie profondeur par IA, 8 formes de bokeh, déformations (œil de chat, tourbillon, anamorphique…), aberration chromatique, mise au point sur le sujet, une personne, un point ou une bande.
 - **Cadre** : 36 préréglages (bordures, galerie, infos EXIF, flou, pellicule), tout est réglable, styles personnels.
 - **Signature** : modèles et polices de photographe, deuxième ligne, filet, paraphe, cadre, monogramme ou cachet ; image PNG ou JPG avec retrait du fond ; 17 modes de fusion ; tout est mémorisé sur l'appareil.
 - **Historique** (bouton horloge) : chaque opération est nommée ; annuler et rétablir en série, revenir à une étape, ou annuler une seule opération sans toucher aux suivantes.
-- **Export** : JPEG, PNG ou TIFF ; taille d'origine, web, agrandie par IA (×1,5 à ×4) ou au format d'impression (10×15 à A0, 4×3 m, sur mesure) avec dpi et profil sRGB ; par lot (partage iPhone ou .zip).
+- **Export** : 3 préréglages, JPEG, PNG ou TIFF ; netteté de sortie ; taille d'origine, web, Instagram 4:5, agrandie par IA (×1,5 à ×4) ou au format d'impression (10×15 à A0, 4×3 m, sur mesure) avec dpi et profil sRGB ; par lot (partage iPhone ou .zip).
 
 ## L'IA locale
 Chaque outil télécharge ses fichiers une seule fois, depuis ce site ; ensuite tout marche hors connexion.
@@ -63,7 +59,8 @@ Chaque outil télécharge ses fichiers une seule fois, depuis ce site ; ensuite 
 
 - Il faut un navigateur avec WebGPU : **Chrome ou Edge à jour** sur ordinateur, **iOS 26 ou plus récent** sur iPhone. Sans WebGPU, un ordinateur calcule sur le processeur (7 Mo de plus, nettement plus lent) ; sur un iPhone plus ancien, les filtres, les réglages, la retouche du visage, le pinceau, les dégradés et l'historique fonctionnent, pas l'IA des zones et des objets.
 - L'IA peut se tromper : corrigez le contour au pinceau, ou demandez un autre résultat.
-- **Reprise** donne ses meilleurs résultats avec des photos nettes, une tête tournée à peu près pareil et une lumière proche. Un « ! » signale une photo trop différente. Les lunettes, la frange et la barbe de la photo sont conservées ; si un raccord se voit, essayez une autre photo du dossier.
+- **IA Auto** se trompe parfois de scène : choisissez-la dans la liste, le rendu est recalculé.
+- **Reprise** donne ses meilleurs résultats avec des photos nettes, une tête tournée à peu près pareil et une lumière proche ; une lumière venant du côté opposé laisse des traces sur un visage entier. Un « ! » signale une photo trop différente. Les lunettes, la frange et la barbe de la photo sont conservées ; si un raccord se voit, essayez une autre photo du dossier.
 - Il n'y a pas de création d'objet à partir d'un texte : cela demanderait un service en ligne. Les éléments ajoutés viennent de vos photos.
 
 ## L'installer sur iPhone
@@ -79,7 +76,7 @@ Utilisez l'adresse en ligne plutôt que le fichier `index.html` : ouvert directe
 - Le travail fait avec les versions précédentes est repris : chaque photo devient un document de « Mes photos », avec son historique.
 
 ## Modifier ou héberger une copie
-Déposez **tous les fichiers à la racine** d'un dépôt public (aucun sous-dossier), puis **Settings → Pages** → *Deploy from a branch*, `main`, `/ (root)`. Après une modification, changez le numéro dans `sw.js` (`const CACHE = 'encadreur-v2.2.0'`) pour que les appareils déjà installés la reçoivent. Le nom de l'app se change dans `manifest.webmanifest` et dans la balise `<title>` de `index.html`.
+Déposez **tous les fichiers à la racine** d'un dépôt public (aucun sous-dossier), puis **Settings → Pages** → *Deploy from a branch*, `main`, `/ (root)`. Après une modification, changez le numéro dans `sw.js` (`const CACHE = 'encadreur-v3.0.0'`) pour que les appareils déjà installés la reçoivent. Le nom de l'app se change dans `manifest.webmanifest` et dans la balise `<title>` de `index.html`.
 
 ## Bon à savoir
 - **Mes photos** vit dans le navigateur de l'appareil, nulle part ailleurs : ce n'est pas une sauvegarde. Effacer les données du site ou supprimer l'app efface aussi ces photos. Sur un ordinateur partagé, désactivez l'enregistrement automatique.
