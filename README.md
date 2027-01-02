@@ -10,7 +10,7 @@ Application web de retouche photo : hors ligne, installable sur iPhone et sur or
   - **Bokeh** : doré, ville la nuit, bulles, cœurs, étoiles, neige, poussière d'or, lucioles, pastel, hexagones, Noël, étincelles, œil de chat, flocons. Nombre, taille, éclatement, variation, 13 formes, couleurs libres, « Autre tirage ».
   - **Dégradés** : linéaire, miroir, radial, angulaire, losange, carré, spirale, 4 couleurs, bords ; jusqu'à 8 couleurs avec opacité, fondu ou bandes nettes, répétitions, ondulation, étirement.
   - Pour tous : **17 modes de fusion**, réglage de l'endroit (partout, **derrière le sujet**, sur le sujet, ciel, zone au choix), modèles personnels.
-- **Masques affinés** : dans Zones › Masque, Cheveux › Sélection, Peau et Flou, **peignez** pour ajouter ou retirer, **élargissez ou rétrécissez**, adoucissez. Le pinceau peut **suivre les contours**, et sa **taille s'affiche sur la photo** (tous les pinceaux de l'app).
+- **Masques affinés** : **peignez** pour ajouter ou retirer dans Zones › Masque, Cheveux › Sélection, Visage › Peau et Flou ; **élargissez, rétrécissez ou adoucissez** les zones et les cheveux. Le pinceau peut **suivre les contours**, et sa **taille s'affiche sur la photo** (tous les pinceaux de l'app).
 - **Palette de couleurs** : elle ne se ferme plus à chaque choix. Nouvelle palette dans l'app, avec code de couleur, couleurs récentes et **pipette sur la photo** ; celle du téléphone reste accessible.
 - **Cheveux teints** : moins de grain sur les cheveux foncés avec une couleur vive.
 
